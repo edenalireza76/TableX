@@ -109,6 +109,10 @@
 					el('span', { text: p.stage + ' ' + p.progress + '%' })
 				]);
 			}
+			if (p && p.status) {
+				// Finished during the current queue: show the result now, not after the whole queue.
+				return el('div', {}, [badge(p.result || p.status), p.target_table_id ? ' → #' + p.target_table_id : '']);
+			}
 			if (tb.tablix_table_id) {
 				var res = tb.last_job && tb.last_job.result ? tb.last_job.result : 'verified';
 				return el('div', {}, [badge(res), ' → #' + tb.tablix_table_id + (tb.sync_mode && tb.sync_mode !== 'none' ? ' (' + tb.sync_mode + ' sync)' : '')]);
@@ -147,7 +151,7 @@
 					el('th', { class: 'check-column' }, [el('input', { type: 'checkbox', value: tb.id, 'data-select': '1' })]),
 					el('td', { text: tb.id }),
 					el('td', { text: tb.name || '(untitled)' }),
-					el('td', { text: tb.rows + ' × ' + tb.cols }),
+					el('td', {}, [el('bdi', { dir: 'ltr', text: tb.rows + ' × ' + tb.cols })]),
 					el('td', { text: bytes(tb.bytes) + (tb.error ? ' — ' + tb.error : '') }),
 					el('td', {}, [statusCell(tb)]),
 					el('td', {}, [actions(tb)])
@@ -340,7 +344,7 @@
 					tbody.appendChild(el('tr', {}, [
 						el('td', { text: String(tb.id) }),
 						el('td', {}, [el('a', { href: cfg.editUrl + tb.id, text: tb.title || '(untitled)' })]),
-						el('td', { text: tb.rows + ' × ' + tb.cols }),
+						el('td', {}, [el('bdi', { dir: 'ltr', text: tb.rows + ' × ' + tb.cols })]),
 						el('td', {}, [el('code', { text: tb.shortcode })]),
 						src,
 						acts

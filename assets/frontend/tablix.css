@@ -1,8 +1,9 @@
+/* Neutral default look. Colors derive from the theme's text color (currentColor), so tables stay readable on light and dark themes. */
 .tablix-wrapper { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 0 1.5em; }
 .tablix-table { width: 100%; border-collapse: collapse; }
-.tablix-table th, .tablix-table td { padding: .5em .75em; border: 1px solid rgba(0,0,0,.12); text-align: start; vertical-align: top; }
-.tablix-table thead th, .tablix-table tfoot th { background: rgba(0,0,0,.04); font-weight: 600; }
-.tablix-striped tbody tr:nth-child(even) { background: rgba(0,0,0,.025); }
-.tablix-hover tbody tr:hover { background: rgba(0,0,0,.05); }
+.tablix-table th, .tablix-table td { padding: .5em .75em; border: 1px solid rgba(128, 128, 128, .35); border-color: color-mix(in srgb, currentColor 22%, transparent); text-align: start; vertical-align: top; }
+.tablix-table thead th, .tablix-table tfoot th { background: rgba(128, 128, 128, .12); background: color-mix(in srgb, currentColor 9%, transparent); font-weight: 600; }
+.tablix-striped tbody tr:nth-child(even) { background: rgba(128, 128, 128, .06); background: color-mix(in srgb, currentColor 4%, transparent); }
+.tablix-hover tbody tr:hover { background: rgba(128, 128, 128, .12); background: color-mix(in srgb, currentColor 8%, transparent); }
 .tablix-scroll-x .tablix-table { width: auto; min-width: 100%; white-space: nowrap; }
 .tablix-table img { max-width: 100%; height: auto; }

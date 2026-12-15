@@ -34,6 +34,8 @@ $tablix_id = isset( $_GET['table'] ) ? absint( $_GET['table'] ) : 0; // phpcs:ig
 		<p><button type="submit" class="button button-primary"><?php esc_html_e( 'Create table', 'tablix' ); ?></button> <span data-ref="create-status"></span></p>
 	</form>
 <?php else : ?>
+	<h1 class="screen-reader-text"><?php esc_html_e( 'Edit Table', 'tablix' ); ?></h1>
+	<hr class="wp-header-end">
 	<div class="tx-head">
 		<input type="text" class="tx-title" data-ref="title" aria-label="<?php esc_attr_e( 'Table title', 'tablix' ); ?>" placeholder="<?php esc_attr_e( 'Table title', 'tablix' ); ?>">
 		<code data-ref="shortcode" title="<?php esc_attr_e( 'Click to copy', 'tablix' ); ?>"></code>

@@ -39,7 +39,8 @@ final class ShortcodeController implements Controller {
 	}
 
 	public function register_assets(): void {
-		wp_register_style( 'tablix', TABLIX_URL . 'assets/frontend/tablix.css', array(), TABLIX_VERSION );
+		$file = TABLIX_PATH . 'assets/frontend/tablix.css';
+		wp_register_style( 'tablix', TABLIX_URL . 'assets/frontend/tablix.css', array(), TABLIX_VERSION . '.' . ( is_readable( $file ) ? filemtime( $file ) : '0' ) );
 	}
 
 	/**

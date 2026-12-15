@@ -3,7 +3,7 @@
  * Plugin Name:       Tablix
  * Plugin URI:        https://example.com/tablix
  * Description:       Advanced Table Experience for WordPress — an independent table platform with lossless TablePress migration, validation and sync.
- * Version:           0.1.0
+ * Version:           0.1.1
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Tablix
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'TABLIX_VERSION', '0.1.0' );
+define( 'TABLIX_VERSION', '0.1.1' );
 define( 'TABLIX_DB_VERSION', 1 );
 define( 'TABLIX_FILE', __FILE__ );
 define( 'TABLIX_PATH', plugin_dir_path( __FILE__ ) );
