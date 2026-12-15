@@ -72,30 +72,106 @@
 
 	/* ------------------------------------------------------------ create page */
 	if (!cfg.tableId) {
-		var form = ref('create-form');
-		form.addEventListener('submit', function (e) {
-			e.preventDefault();
-			var status = ref('create-status');
-			var title = form.title.value;
-			var file = form.csv.files && form.csv.files[0];
-			status.textContent = '…';
-			var make = function (body) {
-				api('tables', 'POST', body).then(function (r) {
-					if (!r.ok) { status.textContent = r.data.message || 'Error'; return; }
-					window.location.href = cfg.editUrl + r.data.id;
+		var D = window.TablixDesignStudio;
+		var TEMPLATES = [
+			{ key: 'blank', icon: '▦', label: 'Blank table', desc: 'Start empty with any size' },
+			{ key: 'comparison', icon: '⚖', label: 'Comparison', desc: 'Compare products or services', data: [['Feature', 'Product A', 'Product B', 'Product C'], ['Price', '$10', '$20', '$30'], ['Free trial', '✓', '✓', '✗'], ['Support', 'Email', '24/7 chat', 'Phone'], ['Rating', '4.5 ★', '4.8 ★', '4.2 ★']], preset: 'rose' },
+			{ key: 'pricing', icon: '$', label: 'Pricing', desc: 'Plans, prices and features', data: [['Plan', 'Price / month', 'Storage', 'Best for'], ['Starter', '$5', '10 GB', 'Personal sites'], ['Business', '$15', '100 GB', 'Small business'], ['Enterprise', '$49', '1 TB', 'High traffic']], preset: 'ocean' },
+			{ key: 'specs', icon: '≡', label: 'Specifications', desc: 'Two-column spec sheet', data: [['Specification', 'Value'], ['Brand', ''], ['Model', ''], ['Weight', ''], ['Dimensions', ''], ['Warranty', '']], preset: 'minimal' },
+			{ key: 'schedule', icon: '◷', label: 'Schedule', desc: 'Weekly timetable', data: [['Time', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'], ['09:00', '', '', '', '', ''], ['11:00', '', '', '', '', ''], ['14:00', '', '', '', '', ''], ['16:00', '', '', '', '', '']], preset: 'emerald' },
+			{ key: 'csv', icon: '⇪', label: 'Import CSV', desc: 'UTF-8 CSV or TSV file' },
+			{ key: 'paste', icon: '⎘', label: 'Paste from Excel', desc: 'Paste cells from Excel or Sheets' }
+		];
+		var chosen = TEMPLATES[0], chosenPreset = '', fileData = null;
+		var tplBox = ref('templates'), extra = ref('template-extra'), status = ref('create-status');
+
+		function renderExtra() {
+			extra.textContent = '';
+			if (chosen.key === 'blank') {
+				extra.appendChild(D.el('div', { class: 'tx-new-size' }, [
+					D.el('label', {}, ['Rows ', D.el('input', { type: 'number', min: 1, max: 1000, value: 5, 'data-ref': 'rows', class: 'small-text' })]),
+					D.el('label', {}, ['Columns ', D.el('input', { type: 'number', min: 1, max: 100, value: 4, 'data-ref': 'cols', class: 'small-text' })])
+				]));
+			} else if (chosen.key === 'csv') {
+				var input = D.el('input', { type: 'file', accept: '.csv,text/csv,.tsv,text/tab-separated-values' });
+				var info = D.el('span', { class: 'tx-muted' });
+				input.addEventListener('change', function () {
+					var file = input.files[0];
+					if (!file) { return; }
+					var reader = new FileReader();
+					reader.onload = function () {
+						var text = String(reader.result), first = text.split(/\r?\n/)[0] || '';
+						var delim = /\.tsv$/i.test(file.name) || (first.indexOf('\t') !== -1 && first.indexOf(',') === -1) ? '\t' : ',';
+						fileData = rect(parseDelimited(text, delim)).filter(function (r, i, all) { return !(i === all.length - 1 && r.join('') === ''); });
+						info.textContent = fileData.length + ' rows × ' + (fileData[0] ? fileData[0].length : 0) + ' columns';
+						if (!ref('new-title').value) { ref('new-title').value = file.name.replace(/\.[^.]+$/, ''); }
+					};
+					reader.readAsText(file, 'UTF-8');
 				});
-			};
-			if (!file) { make({ title: title, rows: parseInt(form.rows.value, 10), cols: parseInt(form.cols.value, 10) }); return; }
-			var reader = new FileReader();
-			reader.onload = function () {
-				var text = String(reader.result);
-				var first = text.split(/\r?\n/)[0] || '';
-				var delim = /\.tsv$/i.test(file.name) || (first.indexOf('\t') !== -1 && first.indexOf(',') === -1) ? '\t' : ',';
-				var data = rect(parseDelimited(text, delim)).filter(function (r, i, all) { return !(i === all.length - 1 && r.join('') === ''); });
-				if (!data.length) { status.textContent = 'Empty file'; return; }
-				make({ title: title || file.name.replace(/\.[^.]+$/, ''), data: data });
-			};
-			reader.readAsText(file, 'UTF-8');
+				extra.appendChild(D.el('div', { class: 'tx-new-file' }, [input, info]));
+			} else if (chosen.key === 'paste') {
+				var ta = D.el('textarea', { rows: 6, class: 'large-text code', 'data-ref': 'paste', placeholder: 'Copy cells in Excel / Google Sheets and paste here (Ctrl+V)' });
+				extra.appendChild(ta);
+			} else {
+				var preview = D.el('table', { class: 'tx-mini-table' });
+				chosen.data.slice(0, 4).forEach(function (r, i) { preview.appendChild(D.el('tr', {}, r.map(function (c) { return D.el(i ? 'td' : 'th', { text: c }); }))); });
+				extra.appendChild(preview);
+			}
+		}
+		TEMPLATES.forEach(function (t) {
+			var b = D.el('button', {
+				type: 'button', role: 'radio', class: 'tx-template' + (t === chosen ? ' is-active' : ''), 'aria-checked': t === chosen ? 'true' : 'false',
+				onclick: function () {
+					chosen = t;
+					Array.prototype.forEach.call(tplBox.children, function (n) { n.classList.remove('is-active'); n.setAttribute('aria-checked', 'false'); });
+					b.classList.add('is-active'); b.setAttribute('aria-checked', 'true');
+					if (t.preset) { selectPreset(t.preset); }
+					renderExtra();
+				}
+			}, [D.el('span', { class: 'tx-template-icon', text: t.icon }), D.el('strong', { text: t.label }), D.el('span', { text: t.desc })]);
+			tplBox.appendChild(b);
+		});
+		renderExtra();
+
+		var presetBox = ref('new-presets');
+		function selectPreset(slug) {
+			chosenPreset = slug;
+			Array.prototype.forEach.call(presetBox.querySelectorAll('.tx-preset'), function (n) { n.classList.toggle('is-active', n.getAttribute('data-slug') === slug); });
+		}
+		Promise.all([api('design/schema'), api('design/preset-previews')]).then(function (res) {
+			presetBox.textContent = '';
+			if (!res[0].ok) { presetBox.textContent = res[0].data.message || 'Error'; return; }
+			chosenPreset = res[0].data.site.preset;
+			res[0].data.presets.forEach(function (p) {
+				var thumb = D.el('div', { class: 'tx-preset-thumb', 'aria-hidden': 'true' });
+				thumb.innerHTML = res[1].data[p.slug] || ''; // Shared renderer output for a fixed sample.
+				presetBox.appendChild(D.el('button', { type: 'button', class: 'tx-preset' + (p.slug === chosenPreset ? ' is-active' : ''), 'data-slug': p.slug, onclick: function () { selectPreset(p.slug); } }, [thumb, D.el('span', { class: 'tx-preset-label', text: p.label })]));
+			});
+		});
+
+		ref('create-btn').addEventListener('click', function () {
+			var body = { title: ref('new-title').value, preset: chosenPreset };
+			if (chosen.key === 'blank') {
+				body.rows = parseInt(extra.querySelector('[data-ref="rows"]').value, 10) || 5;
+				body.cols = parseInt(extra.querySelector('[data-ref="cols"]').value, 10) || 4;
+			} else if (chosen.key === 'csv') {
+				if (!fileData || !fileData.length) { status.textContent = 'Choose a CSV file first.'; return; }
+				body.data = fileData;
+			} else if (chosen.key === 'paste') {
+				var text = extra.querySelector('[data-ref="paste"]').value;
+				var rows = rect(parseDelimited(text, text.indexOf('\t') !== -1 ? '\t' : ','));
+				if (rows.length && rows[rows.length - 1].join('') === '') { rows.pop(); }
+				if (!rows.length) { status.textContent = 'Paste some cells first.'; return; }
+				body.data = rows;
+			} else {
+				body.data = clone(chosen.data);
+			}
+			if (!body.title) { body.title = chosen.label; }
+			status.textContent = 'Creating…';
+			api('tables', 'POST', body).then(function (r) {
+				if (!r.ok) { status.textContent = r.data.message || 'Error'; return; }
+				window.location.href = cfg.editUrl + r.data.id;
+			});
 		});
 		return;
 	}
@@ -492,7 +568,9 @@
 		if (rows() * cols() > 60000) { setStatus('Large table (' + rows() * cols() + ' cells): editing may be slow.', 'warn'); }
 	}
 	function payload() {
-		return { version: S.version, title: S.title, description: S.description, caption: S.caption, data: S.data, settings: S.settings };
+		var p = { version: S.version, title: S.title, description: S.description, caption: S.caption, data: S.data, settings: S.settings };
+		if (S.design) { p.design = S.design; }
+		return p;
 	}
 	function save() {
 		if (S.editing) { commitEdit(); }
@@ -585,6 +663,52 @@
 	});
 	window.addEventListener('beforeunload', function (e) {
 		if (S.dirty) { e.preventDefault(); e.returnValue = ''; }
+	});
+
+	/* ------------------------------------------------------------ tabs + Design Studio */
+	var D = window.TablixDesignStudio;
+	var studioLoaded = false;
+	function showTab(name) {
+		Array.prototype.forEach.call(root.querySelectorAll('.tx-tab'), function (t) {
+			var on = t.getAttribute('data-tab') === name;
+			t.classList.toggle('is-active', on); t.setAttribute('aria-selected', on ? 'true' : 'false');
+		});
+		Array.prototype.forEach.call(root.querySelectorAll('.tx-pane'), function (p) { p.hidden = p.getAttribute('data-pane') !== name; });
+		if (name === 'design') { if (S.editing) { commitEdit(); } loadStudio(); refreshPreview(); }
+	}
+	Array.prototype.forEach.call(root.querySelectorAll('.tx-tab'), function (t) { t.addEventListener('click', function () { showTab(t.getAttribute('data-tab')); }); });
+
+	var designStatus = ref('design-status');
+	var refreshPreview = D.debounce(function () {
+		api('tables/' + cfg.tableId + '/preview', 'POST', payload()).then(function (r) {
+			if (r.ok) { ref('design-preview').innerHTML = r.data.html; } // Shared renderer output (cells filtered with wp_kses_post).
+		});
+	}, 250);
+	var autosave = D.debounce(function () {
+		designStatus.textContent = 'Saving…';
+		api('tables/' + cfg.tableId + '/design', 'PUT', S.design).then(function (r) {
+			designStatus.textContent = r.ok ? 'Design saved ✓' : (r.data.message || 'Error');
+			designStatus.className = 'tx-design-status ' + (r.ok ? 'is-ok' : 'is-error');
+		});
+	}, 700);
+	function loadStudio(force) {
+		if (studioLoaded && !force) { return; }
+		studioLoaded = true;
+		Promise.all([api('design/schema'), api('design/preset-previews'), api('tables/' + cfg.tableId + '/design')]).then(function (res) {
+			if (!res[0].ok || !res[2].ok) { ref('studio').textContent = (res[0].data.message || res[2].data.message || 'Error'); return; }
+			if (!S.design) { S.design = res[2].data.style; }
+			D.mount(ref('studio'), {
+				schema: res[0].data, previews: res[1].data, value: S.design, allowSitePreset: true, api: api,
+				reload: function () { loadStudio(true); },
+				onChange: function (v) { S.design = v; refreshPreview(); autosave(); }
+			});
+		});
+	}
+	Array.prototype.forEach.call(root.querySelectorAll('[data-device]'), function (b) {
+		b.addEventListener('click', function () {
+			Array.prototype.forEach.call(root.querySelectorAll('[data-device]'), function (x) { x.classList.toggle('is-active', x === b); });
+			ref('design-preview').style.width = b.getAttribute('data-device');
+		});
 	});
 
 	setStatus('Loading…');

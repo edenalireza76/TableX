@@ -19,6 +19,7 @@ use Tablix\Core\View;
 use Tablix\Models\Table;
 use Tablix\Models\TableRow;
 use Tablix\Models\TableSetting;
+use Tablix\Services\Design\DesignEngine;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -49,6 +50,8 @@ final class TableRenderer {
 					md5( $table->title . "\0" . $table->description . "\0" . $table->caption ),
 					md5( (string) wp_json_encode( $settings ) ),
 					md5( (string) wp_json_encode( $design ) ),
+					md5( (string) wp_json_encode( get_option( DesignEngine::OPTION_DEFAULTS ) ) ),
+					(string) get_option( 'tablix_render_salt', '0' ),
 					TABLIX_VERSION,
 				)
 			)
@@ -80,6 +83,36 @@ final class TableRenderer {
 	}
 
 	/**
+	 * Render a stored table with a context-specific design override (e.g. an
+	 * Elementor widget). Not transient-cached: the caller's page cache applies.
+	 *
+	 * @param array<string, mixed> $override {preset?, tokens?}
+	 */
+	public function render_table( int $table_id, array $override, string $dom_id ): string {
+		$table = Table::find( $table_id );
+		if ( ! $table || Table::STATUS_PUBLISHED !== $table->status ) {
+			return '';
+		}
+		return (string) apply_filters(
+			'tablix_table_html',
+			$this->render_data(
+				array(
+					'id'              => $table_id,
+					'dom_id'          => $dom_id,
+					'title'           => (string) $table->title,
+					'description'     => (string) $table->description,
+					'caption'         => (string) $table->caption,
+					'rows'            => TableRow::matrix( $table_id ),
+					'settings'        => TableSetting::get_scope( $table_id, TableSetting::SCOPE_CONTENT ),
+					'design'          => TableSetting::get_scope( $table_id, TableSetting::SCOPE_DESIGN ),
+					'design_override' => $override,
+				)
+			),
+			$table_id
+		);
+	}
+
+	/**
 	 * The single rendering path for every context (shortcode, editor preview,
 	 * and later Elementor / Gutenberg). Takes plain data, no DB access.
 	 *
@@ -106,10 +139,37 @@ final class TableRenderer {
 			}
 		}
 
+		// Design: resolved tokens → scoped CSS + wrapper classes (same for every context).
+		$dom_id = (string) ( $data['dom_id'] ?? ( 'tablix-' . $table_id ) );
+		$dom_id = preg_replace( '/[^A-Za-z0-9_-]/', '', $dom_id );
+		$design = (array) ( $data['design'] ?? array() );
+		$tokens = DesignEngine::resolve( (array) ( $design['style'] ?? array() ), (array) ( $data['design_override'] ?? array() ) );
+		$scope  = $dom_id . '-wrapper';
+
+		// Column labels (from the last header row) for the stacked "cards" mobile layout.
+		$labels = array();
+		if ( $head_n > 0 ) {
+			foreach ( $grid[ $head_n - 1 ] as $cell ) {
+				$text = trim( wp_strip_all_tags( (string) $cell['html'] ) );
+				for ( $k = 0; $k < $cell['colspan']; $k++ ) {
+					$labels[ $cell['col'] + $k ] = $text;
+				}
+			}
+		}
+		foreach ( $grid as $r => $row ) {
+			foreach ( $row as $i => $cell ) {
+				$grid[ $r ][ $i ]['label'] = $labels[ $cell['col'] ] ?? '';
+			}
+		}
+
 		return View::render(
 			'frontend/table',
 			array(
 				'id'          => $table_id,
+				'dom_id'      => $dom_id,
+				'scope'       => $scope,
+				'css'         => DesignEngine::css( $scope, $tokens ),
+				'wrapper_classes' => DesignEngine::classes( $tokens ),
 				'title'       => (string) ( $data['title'] ?? '' ),
 				'description' => (string) ( $data['description'] ?? '' ),
 				'caption'     => (string) ( $data['caption'] ?? '' ),
@@ -177,6 +237,7 @@ final class TableRenderer {
 				}
 				$out[] = array(
 					'html'    => $this->cell_html( $cell ),
+					'col'     => $c,
 					'colspan' => $colspan,
 					'rowspan' => $rowspan,
 				);

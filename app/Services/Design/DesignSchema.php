@@ -1,0 +1,251 @@
+<?php
+/**
+ * Design tokens: the single definition used by the Design Studio UI (served
+ * via REST), the Elementor widget controls, sanitization and the CSS builder.
+ *
+ * Empty color = "auto" (derived from the accent color in CSS).
+ *
+ * @package Tablix
+ */
+
+namespace Tablix\Services\Design;
+
+defined( 'ABSPATH' ) || exit;
+
+final class DesignSchema {
+
+	/**
+	 * group => [label, tokens => [key => def]]
+	 * def: type (color|range|select|bool|css), default, label, + min/max/step/unit or options.
+	 *
+	 * @return array<string, array<string, mixed>>
+	 */
+	public static function groups(): array {
+		$align = array(
+			'start'  => __( 'Start', 'tablix' ),
+			'center' => __( 'Center', 'tablix' ),
+			'end'    => __( 'End', 'tablix' ),
+		);
+		return array(
+			'colors'     => array(
+				'label'  => __( 'Colors', 'tablix' ),
+				'tokens' => array(
+					'accent'       => array( 'type' => 'color', 'default' => '#4f46e5', 'label' => __( 'Accent', 'tablix' ) ),
+					'header_bg'    => array( 'type' => 'color', 'default' => '', 'label' => __( 'Header background', 'tablix' ) ),
+					'header_text'  => array( 'type' => 'color', 'default' => '', 'label' => __( 'Header text', 'tablix' ) ),
+					'body_bg'      => array( 'type' => 'color', 'default' => '', 'label' => __( 'Body background', 'tablix' ) ),
+					'body_text'    => array( 'type' => 'color', 'default' => '', 'label' => __( 'Body text', 'tablix' ) ),
+					'stripe_bg'    => array( 'type' => 'color', 'default' => '', 'label' => __( 'Stripe background', 'tablix' ) ),
+					'hover_bg'     => array( 'type' => 'color', 'default' => '', 'label' => __( 'Hover background', 'tablix' ) ),
+					'border_color' => array( 'type' => 'color', 'default' => '', 'label' => __( 'Border color', 'tablix' ) ),
+					'link_color'   => array( 'type' => 'color', 'default' => '', 'label' => __( 'Link color', 'tablix' ) ),
+				),
+			),
+			'typography' => array(
+				'label'  => __( 'Typography', 'tablix' ),
+				'tokens' => array(
+					'font_family'      => array(
+						'type'    => 'select',
+						'default' => 'inherit',
+						'label'   => __( 'Font', 'tablix' ),
+						'options' => array(
+							'inherit'   => __( 'Theme font', 'tablix' ),
+							'system'    => __( 'System UI', 'tablix' ),
+							'serif'     => __( 'Serif', 'tablix' ),
+							'monospace' => __( 'Monospace', 'tablix' ),
+						),
+					),
+					'font_size'        => array( 'type' => 'range', 'default' => 15, 'min' => 11, 'max' => 24, 'step' => 1, 'unit' => 'px', 'label' => __( 'Body size', 'tablix' ) ),
+					'header_font_size' => array( 'type' => 'range', 'default' => 15, 'min' => 11, 'max' => 28, 'step' => 1, 'unit' => 'px', 'label' => __( 'Header size', 'tablix' ) ),
+					'header_weight'    => array(
+						'type'    => 'select',
+						'default' => '700',
+						'label'   => __( 'Header weight', 'tablix' ),
+						'options' => array( '400' => '400', '500' => '500', '600' => '600', '700' => '700', '800' => '800' ),
+					),
+					'line_height'      => array( 'type' => 'range', 'default' => 1.6, 'min' => 1, 'max' => 2.4, 'step' => 0.1, 'unit' => '', 'label' => __( 'Line height', 'tablix' ) ),
+					'text_align'       => array( 'type' => 'select', 'default' => 'start', 'label' => __( 'Body alignment', 'tablix' ), 'options' => $align ),
+					'header_align'     => array( 'type' => 'select', 'default' => 'start', 'label' => __( 'Header alignment', 'tablix' ), 'options' => $align ),
+					'header_transform' => array(
+						'type'    => 'select',
+						'default' => 'none',
+						'label'   => __( 'Header case', 'tablix' ),
+						'options' => array(
+							'none'      => __( 'Normal', 'tablix' ),
+							'uppercase' => __( 'UPPERCASE', 'tablix' ),
+						),
+					),
+				),
+			),
+			'layout'     => array(
+				'label'  => __( 'Layout & borders', 'tablix' ),
+				'tokens' => array(
+					'header_style' => array(
+						'type'    => 'select',
+						'default' => 'gradient',
+						'label'   => __( 'Header style', 'tablix' ),
+						'options' => array(
+							'gradient'  => __( 'Gradient', 'tablix' ),
+							'solid'     => __( 'Solid', 'tablix' ),
+							'soft'      => __( 'Soft tint', 'tablix' ),
+							'underline' => __( 'Underline', 'tablix' ),
+						),
+					),
+					'cell_py'      => array( 'type' => 'range', 'default' => 14, 'min' => 4, 'max' => 32, 'step' => 1, 'unit' => 'px', 'label' => __( 'Cell padding (vertical)', 'tablix' ) ),
+					'cell_px'      => array( 'type' => 'range', 'default' => 18, 'min' => 6, 'max' => 40, 'step' => 1, 'unit' => 'px', 'label' => __( 'Cell padding (horizontal)', 'tablix' ) ),
+					'radius'       => array( 'type' => 'range', 'default' => 14, 'min' => 0, 'max' => 32, 'step' => 1, 'unit' => 'px', 'label' => __( 'Corner radius', 'tablix' ) ),
+					'border_mode'  => array(
+						'type'    => 'select',
+						'default' => 'rows',
+						'label'   => __( 'Borders', 'tablix' ),
+						'options' => array(
+							'rows'  => __( 'Between rows', 'tablix' ),
+							'all'   => __( 'All cells', 'tablix' ),
+							'outer' => __( 'Outline only', 'tablix' ),
+							'none'  => __( 'None', 'tablix' ),
+						),
+					),
+					'border_width' => array( 'type' => 'range', 'default' => 1, 'min' => 0, 'max' => 4, 'step' => 1, 'unit' => 'px', 'label' => __( 'Border width', 'tablix' ) ),
+					'shadow'       => array(
+						'type'    => 'select',
+						'default' => 'soft',
+						'label'   => __( 'Shadow', 'tablix' ),
+						'options' => array(
+							'none'   => __( 'None', 'tablix' ),
+							'soft'   => __( 'Soft', 'tablix' ),
+							'medium' => __( 'Medium', 'tablix' ),
+							'strong' => __( 'Strong', 'tablix' ),
+						),
+					),
+					'width'        => array(
+						'type'    => 'select',
+						'default' => 'full',
+						'label'   => __( 'Width', 'tablix' ),
+						'options' => array(
+							'full' => __( 'Full width', 'tablix' ),
+							'auto' => __( 'Fit content', 'tablix' ),
+						),
+					),
+				),
+			),
+			'effects'    => array(
+				'label'  => __( 'Effects', 'tablix' ),
+				'tokens' => array(
+					'hover_effect'        => array(
+						'type'    => 'select',
+						'default' => 'highlight',
+						'label'   => __( 'Row hover', 'tablix' ),
+						'options' => array(
+							'highlight' => __( 'Highlight', 'tablix' ),
+							'accent'    => __( 'Accent bar', 'tablix' ),
+							'none'      => __( 'None', 'tablix' ),
+						),
+					),
+					'highlight_first_col' => array( 'type' => 'bool', 'default' => false, 'label' => __( 'Emphasize first column', 'tablix' ) ),
+					'sticky_header'       => array( 'type' => 'bool', 'default' => false, 'label' => __( 'Sticky header (with max height)', 'tablix' ) ),
+					'max_height'          => array( 'type' => 'range', 'default' => 0, 'min' => 0, 'max' => 1200, 'step' => 20, 'unit' => 'px', 'label' => __( 'Max height (0 = none)', 'tablix' ) ),
+				),
+			),
+			'responsive' => array(
+				'label'  => __( 'Mobile', 'tablix' ),
+				'tokens' => array(
+					'mobile_mode'     => array(
+						'type'    => 'select',
+						'default' => 'scroll',
+						'label'   => __( 'On small screens', 'tablix' ),
+						'options' => array(
+							'scroll' => __( 'Horizontal scroll', 'tablix' ),
+							'cards'  => __( 'Stack rows as cards', 'tablix' ),
+						),
+					),
+					'breakpoint'      => array( 'type' => 'range', 'default' => 640, 'min' => 360, 'max' => 1024, 'step' => 10, 'unit' => 'px', 'label' => __( 'Breakpoint', 'tablix' ) ),
+					'first_col_sticky' => array( 'type' => 'bool', 'default' => false, 'label' => __( 'Sticky first column when scrolling', 'tablix' ) ),
+				),
+			),
+			'advanced'   => array(
+				'label'  => __( 'Custom CSS', 'tablix' ),
+				'tokens' => array(
+					'custom_css' => array( 'type' => 'css', 'default' => '', 'label' => __( 'CSS (use "selector" for this table)', 'tablix' ) ),
+				),
+			),
+		);
+	}
+
+	/** @return array<string, array<string, mixed>> flat key => def */
+	public static function tokens(): array {
+		static $flat = null;
+		if ( null === $flat ) {
+			$flat = array();
+			foreach ( self::groups() as $group ) {
+				foreach ( $group['tokens'] as $key => $def ) {
+					$flat[ $key ] = $def;
+				}
+			}
+		}
+		return $flat;
+	}
+
+	/** @return array<string, mixed> */
+	public static function defaults(): array {
+		return array_map(
+			static function ( $def ) {
+				return $def['default'];
+			},
+			self::tokens()
+		);
+	}
+
+	/**
+	 * Sanitize a partial token map. Unknown keys are dropped; invalid values removed
+	 * (so they fall back to the preset/default instead of becoming garbage).
+	 *
+	 * @param array<string, mixed> $input
+	 * @return array<string, mixed>
+	 */
+	public static function sanitize( array $input ): array {
+		$out = array();
+		foreach ( self::tokens() as $key => $def ) {
+			if ( ! array_key_exists( $key, $input ) ) {
+				continue;
+			}
+			$v = $input[ $key ];
+			switch ( $def['type'] ) {
+				case 'color':
+					$v = is_string( $v ) ? trim( $v ) : '';
+					if ( '' === $v || 'transparent' === $v ) {
+						$out[ $key ] = $v;
+					} elseif ( sanitize_hex_color( $v ) ) {
+						$out[ $key ] = strtolower( (string) sanitize_hex_color( $v ) );
+					}
+					break;
+				case 'range':
+					if ( is_numeric( $v ) ) {
+						$n           = max( (float) $def['min'], min( (float) $def['max'], (float) $v ) );
+						$out[ $key ] = ( (float) $def['step'] ) < 1 ? round( $n, 2 ) : (int) round( $n );
+					}
+					break;
+				case 'select':
+					if ( isset( $def['options'][ (string) $v ] ) ) {
+						$out[ $key ] = (string) $v;
+					}
+					break;
+				case 'bool':
+					$out[ $key ] = rest_sanitize_boolean( $v );
+					break;
+				case 'css':
+					$out[ $key ] = self::sanitize_css( (string) $v );
+					break;
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * Keep CSS as CSS: no markup, no imports, no script-ish values.
+	 */
+	public static function sanitize_css( string $css ): string {
+		$css = str_replace( '<', '', wp_strip_all_tags( $css ) );
+		$css = preg_replace( '/@import[^;]*;?|expression\s*\(|javascript\s*:|behavior\s*:|-moz-binding/i', '', $css );
+		return trim( substr( (string) $css, 0, 20000 ) );
+	}
+}

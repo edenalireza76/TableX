@@ -36,7 +36,8 @@ final class EditorController extends RestController {
 				'title' => array( 'type' => 'string', 'default' => '' ),
 				'rows'  => array( 'type' => 'integer', 'default' => 3, 'minimum' => 1, 'maximum' => 1000 ),
 				'cols'  => array( 'type' => 'integer', 'default' => 3, 'minimum' => 1, 'maximum' => 100 ),
-				'data'  => array( 'type' => 'array', 'default' => array() ),
+				'data'   => array( 'type' => 'array', 'default' => array() ),
+				'preset' => array( 'type' => 'string', 'default' => '' ),
 			)
 		);
 		$this->route( '/tables/(?P<id>\d+)', 'GET', array( $this, 'show' ) );
@@ -69,7 +70,8 @@ final class EditorController extends RestController {
 				'title' => (string) $request['title'],
 				'rows'  => (int) $request['rows'],
 				'cols'  => (int) $request['cols'],
-				'data'  => (array) $request['data'],
+				'data'   => (array) $request['data'],
+				'preset' => (string) $request['preset'],
 			)
 		);
 	}
@@ -119,6 +121,7 @@ final class EditorController extends RestController {
 			'caption'     => (string) $request['caption'],
 			'data'        => $request['data'],
 			'settings'    => (array) $request['settings'],
+			'design'      => is_array( $request['design'] ) ? $request['design'] : null,
 		);
 	}
 }

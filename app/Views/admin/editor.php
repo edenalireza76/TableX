@@ -12,27 +12,36 @@ $tablix_id = isset( $_GET['table'] ) ? absint( $_GET['table'] ) : 0; // phpcs:ig
 ?>
 <div class="wrap tablix-admin tx-editor-wrap" id="tablix-editor" data-table="<?php echo (int) $tablix_id; ?>">
 <?php if ( ! $tablix_id ) : ?>
-	<h1><?php esc_html_e( 'Add New Table', 'tablix' ); ?></h1>
-	<form class="tx-create" data-ref="create-form">
-		<table class="form-table" role="presentation">
-			<tr>
-				<th scope="row"><label for="tx-new-title"><?php esc_html_e( 'Title', 'tablix' ); ?></label></th>
-				<td><input id="tx-new-title" name="title" type="text" class="regular-text" required></td>
-			</tr>
-			<tr>
-				<th scope="row"><?php esc_html_e( 'Size', 'tablix' ); ?></th>
-				<td>
-					<label><input name="rows" type="number" min="1" max="1000" value="5" class="small-text"> <?php esc_html_e( 'rows', 'tablix' ); ?></label>
-					<label><input name="cols" type="number" min="1" max="100" value="4" class="small-text"> <?php esc_html_e( 'columns', 'tablix' ); ?></label>
-				</td>
-			</tr>
-			<tr>
-				<th scope="row"><label for="tx-new-csv"><?php esc_html_e( 'Or start from a CSV file', 'tablix' ); ?></label></th>
-				<td><input id="tx-new-csv" name="csv" type="file" accept=".csv,text/csv,.tsv,text/tab-separated-values"><p class="description"><?php esc_html_e( 'UTF-8 CSV or TSV. Overrides the size above.', 'tablix' ); ?></p></td>
-			</tr>
-		</table>
-		<p><button type="submit" class="button button-primary"><?php esc_html_e( 'Create table', 'tablix' ); ?></button> <span data-ref="create-status"></span></p>
-	</form>
+	<h1 class="screen-reader-text"><?php esc_html_e( 'Add New Table', 'tablix' ); ?></h1>
+	<hr class="wp-header-end">
+	<div class="tx-new" data-ref="create">
+		<header class="tx-new-hero">
+			<div>
+				<h2><?php esc_html_e( 'Create a new table', 'tablix' ); ?></h2>
+				<p><?php esc_html_e( 'Pick a starting point and a style. Everything can be changed later in the editor and the Design Studio.', 'tablix' ); ?></p>
+			</div>
+		</header>
+
+		<section class="tx-new-step">
+			<h3><span class="tx-step">1</span><?php esc_html_e( 'Start from', 'tablix' ); ?></h3>
+			<div class="tx-templates" data-ref="templates" role="radiogroup" aria-label="<?php esc_attr_e( 'Templates', 'tablix' ); ?>"></div>
+			<div class="tx-template-extra" data-ref="template-extra"></div>
+		</section>
+
+		<section class="tx-new-step">
+			<h3><span class="tx-step">2</span><?php esc_html_e( 'Choose a style', 'tablix' ); ?></h3>
+			<div class="tx-presets tx-presets-row" data-ref="new-presets"><span class="spinner is-active"></span></div>
+		</section>
+
+		<section class="tx-new-step tx-new-final">
+			<h3><span class="tx-step">3</span><?php esc_html_e( 'Name it', 'tablix' ); ?></h3>
+			<div class="tx-new-row">
+				<input type="text" class="tx-new-title" data-ref="new-title" placeholder="<?php esc_attr_e( 'e.g. Best WordPress hosting 2026', 'tablix' ); ?>" aria-label="<?php esc_attr_e( 'Table title', 'tablix' ); ?>">
+				<button type="button" class="button button-primary button-hero" data-ref="create-btn"><?php esc_html_e( 'Create table', 'tablix' ); ?></button>
+			</div>
+			<p class="tx-new-status" data-ref="create-status" aria-live="polite"></p>
+		</section>
+	</div>
 <?php else : ?>
 	<h1 class="screen-reader-text"><?php esc_html_e( 'Edit Table', 'tablix' ); ?></h1>
 	<hr class="wp-header-end">
@@ -44,6 +53,30 @@ $tablix_id = isset( $_GET['table'] ) ? absint( $_GET['table'] ) : 0; // phpcs:ig
 	</div>
 	<div class="notice notice-info inline tablix-hidden" data-ref="source-note"><p></p></div>
 
+	<nav class="tx-tabs" role="tablist">
+		<button type="button" role="tab" class="tx-tab is-active" data-tab="content" aria-selected="true"><?php esc_html_e( 'Content', 'tablix' ); ?></button>
+		<button type="button" role="tab" class="tx-tab" data-tab="design" aria-selected="false"><?php esc_html_e( 'Design Studio', 'tablix' ); ?></button>
+	</nav>
+
+	<section class="tx-pane" data-pane="design" hidden>
+		<div class="tx-design-layout">
+			<div class="tx-studio-host" data-ref="studio"><span class="spinner is-active"></span></div>
+			<div class="tx-preview-pane">
+				<div class="tx-preview-bar">
+					<span class="tx-devices" role="group" aria-label="<?php esc_attr_e( 'Preview width', 'tablix' ); ?>">
+						<button type="button" class="button is-active" data-device="100%"><?php esc_html_e( 'Desktop', 'tablix' ); ?></button>
+						<button type="button" class="button" data-device="768px"><?php esc_html_e( 'Tablet', 'tablix' ); ?></button>
+						<button type="button" class="button" data-device="390px"><?php esc_html_e( 'Mobile', 'tablix' ); ?></button>
+					</span>
+					<span class="tx-design-status" data-ref="design-status" aria-live="polite"></span>
+				</div>
+				<div class="tx-preview-stage" data-ref="stage"><div class="tx-preview-frame" data-ref="design-preview"></div></div>
+				<p class="description"><?php esc_html_e( 'Design changes are saved automatically. The preview uses the exact same renderer as your site.', 'tablix' ); ?></p>
+			</div>
+		</div>
+	</section>
+
+	<section class="tx-pane" data-pane="content">
 	<div class="tx-toolbar" role="toolbar" aria-label="<?php esc_attr_e( 'Table tools', 'tablix' ); ?>">
 		<span class="tx-group">
 			<button type="button" class="button" data-action="undo" title="Ctrl+Z">↶</button>
@@ -107,6 +140,7 @@ $tablix_id = isset( $_GET['table'] ) ? absint( $_GET['table'] ) : 0; // phpcs:ig
 			<p class="description"><?php esc_html_e( 'Shortcuts: Enter edit · Shift+Enter new line · Tab next · Del clear · Ctrl+C/V copy/paste (Excel, Sheets) · Ctrl+Z/Y · Ctrl+S save', 'tablix' ); ?></p>
 		</aside>
 	</div>
+	</section>
 	<dialog class="tablix-dialog" data-ref="dialog">
 		<form method="dialog"><button class="button tablix-dialog-close" aria-label="<?php esc_attr_e( 'Close', 'tablix' ); ?>">×</button></form>
 		<div data-ref="dialog-body"></div>

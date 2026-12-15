@@ -18,7 +18,8 @@ final class AdminController implements Controller {
 
 	private const SLUG_TABLES = 'tablix';
 	private const SLUG_IMPORT = 'tablix-import';
-	private const SLUG_EDIT   = 'tablix-edit';
+	private const SLUG_EDIT     = 'tablix-edit';
+	private const SLUG_SETTINGS = 'tablix-settings';
 
 	public function register( Loader $loader ): void {
 		$loader->action( 'admin_menu', array( $this, 'menu' ) );
@@ -34,12 +35,13 @@ final class AdminController implements Controller {
 		$title   = $editing ? __( 'Edit Table', 'tablix' ) : __( 'Add New', 'tablix' );
 		add_submenu_page( self::SLUG_TABLES, $title, __( 'Add New', 'tablix' ), $cap, self::SLUG_EDIT, array( $this, 'editor_page' ) );
 		add_submenu_page( self::SLUG_TABLES, __( 'Import', 'tablix' ), __( 'Import', 'tablix' ), $cap, self::SLUG_IMPORT, array( $this, 'import_page' ) );
+		add_submenu_page( self::SLUG_TABLES, __( 'Settings', 'tablix' ), __( 'Settings', 'tablix' ), $cap, self::SLUG_SETTINGS, array( $this, 'settings_page' ) );
 	}
 
 	public function assets( string $hook ): void {
 		$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only screen detection.
-		if ( self::SLUG_EDIT === $page ) {
-			$this->editor_assets();
+		if ( self::SLUG_EDIT === $page || self::SLUG_SETTINGS === $page ) {
+			$this->editor_assets( self::SLUG_SETTINGS === $page );
 			return;
 		}
 		if ( ! in_array( $page, array( self::SLUG_TABLES, self::SLUG_IMPORT ), true ) ) {
@@ -75,14 +77,17 @@ final class AdminController implements Controller {
 		);
 	}
 
-	private function editor_assets(): void {
+	private function editor_assets( bool $settings_page = false ): void {
 		$table_id = isset( $_GET['table'] ) ? absint( $_GET['table'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only.
 		wp_enqueue_style( 'tablix-admin', TABLIX_URL . 'assets/admin/admin.css', array(), self::ver( 'assets/admin/admin.css' ) );
 		wp_enqueue_style( 'tablix-editor', TABLIX_URL . 'assets/admin/editor.css', array( 'tablix-admin' ), self::ver( 'assets/admin/editor.css' ) );
 		wp_enqueue_style( 'tablix', TABLIX_URL . 'assets/frontend/tablix.css', array(), self::ver( 'assets/frontend/tablix.css' ) ); // Same CSS as the front end, for previews.
-		wp_enqueue_script( 'tablix-editor', TABLIX_URL . 'assets/admin/editor.js', array(), self::ver( 'assets/admin/editor.js' ), true );
+		wp_enqueue_style( 'tablix-studio', TABLIX_URL . 'assets/admin/studio.css', array( 'tablix-admin' ), self::ver( 'assets/admin/studio.css' ) );
+		wp_enqueue_script( 'tablix-studio', TABLIX_URL . 'assets/admin/design-studio.js', array(), self::ver( 'assets/admin/design-studio.js' ), true );
+		$script = $settings_page ? 'settings' : 'editor';
+		wp_enqueue_script( 'tablix-' . $script, TABLIX_URL . 'assets/admin/' . $script . '.js', array( 'tablix-studio' ), self::ver( 'assets/admin/' . $script . '.js' ), true );
 		wp_add_inline_script(
-			'tablix-editor',
+			'tablix-studio',
 			'window.TablixEditor = ' . wp_json_encode(
 				array(
 					'root'     => esc_url_raw( rest_url( 'tablix/v1/' ) ),
@@ -101,6 +106,11 @@ final class AdminController implements Controller {
 	private static function ver( string $rel ): string {
 		$file = TABLIX_PATH . $rel;
 		return TABLIX_VERSION . ( is_readable( $file ) ? '.' . filemtime( $file ) : '' );
+	}
+
+	public function settings_page(): void {
+		$this->guard();
+		echo View::render( 'admin/settings' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- template escapes its output.
 	}
 
 	public function editor_page(): void {

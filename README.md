@@ -128,8 +128,8 @@ tests/e2e/run-suite.sh 3.5.1
 
 - ✅ **هسته و انتقال TablePress**
 - ✅ **فاز ۱: Table Editor** — جزئیات در [docs/PHASE-1-EDITOR.md](docs/PHASE-1-EDITOR.md)
-- ⏳ **فاز ۲:** Design Studio و Customization
-- ⏳ **فاز ۳:** ویجت Elementor
+- ✅ **فاز ۲:** Design Studio و Customization — جزئیات در [docs/PHASE-2-DESIGN.md](docs/PHASE-2-DESIGN.md)
+- ✅ **فاز ۳:** ویجت Elementor (در انتظار تست داخل المنتور روی سایت واقعی)
 - ⏳ **فاز ۴:** بلاک Gutenberg
 - ⏳ **فاز ۵:** SEO Intelligence
 - ⏳ **فاز ۶:** Responsive Engine

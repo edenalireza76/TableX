@@ -30,7 +30,7 @@ final class TableRevision extends Model {
 	 */
 	public static function prune( int $table_id ): void {
 		global $wpdb;
-		$keep = max( 1, (int) apply_filters( 'tablix_revisions_keep', 25, $table_id ) );
+		$keep = max( 1, (int) apply_filters( 'tablix_revisions_keep', (int) get_option( 'tablix_revisions_keep', 25 ), $table_id ) );
 		$t    = self::table_name();
 		$ids  = $wpdb->get_col( $wpdb->prepare( "SELECT id FROM {$t} WHERE table_id = %d ORDER BY id DESC LIMIT 1000 OFFSET %d", $table_id, $keep ) ); // phpcs:ignore WordPress.DB.PreparedSQL
 		if ( $ids ) {

@@ -88,8 +88,9 @@ final class TableEditor {
 		$title = sanitize_text_field( (string) ( $args['title'] ?? '' ) );
 		$cols  = $this->col_count( $data );
 
-		$id = Transaction::run(
-			function () use ( $data, $title, $cols ) {
+		$preset = (string) ( $args['preset'] ?? '' );
+		$id     = Transaction::run(
+			function () use ( $data, $title, $cols, $preset ) {
 				$table = Table::create_new(
 					array(
 						'title'            => '' !== $title ? $title : __( 'Untitled table', 'tablix' ),
@@ -102,6 +103,9 @@ final class TableEditor {
 				$this->write_rows( $table->id(), $data, array() );
 				foreach ( ContentSettings::defaults( count( $data ), $cols ) as $key => $value ) {
 					TableSetting::put( $table->id(), TableSetting::SCOPE_CONTENT, $key, $value );
+				}
+				if ( '' !== $preset ) {
+					TableSetting::put( $table->id(), TableSetting::SCOPE_DESIGN, 'style', \Tablix\Services\Design\DesignEngine::normalize_style( array( 'preset' => $preset ) ) );
 				}
 				return $table->id();
 			}
@@ -273,7 +277,9 @@ final class TableEditor {
 				'caption'     => $this->kses( (string) ( $payload['caption'] ?? '' ) ),
 				'rows'        => $data,
 				'settings'    => ContentSettings::sanitize( (array) ( $payload['settings'] ?? array() ), count( $data ), $this->col_count( $data ), TableSetting::get_scope( $id, TableSetting::SCOPE_CONTENT ) ),
-				'design'      => TableSetting::get_scope( $id, TableSetting::SCOPE_DESIGN ),
+				'design'      => isset( $payload['design'] ) && is_array( $payload['design'] )
+					? array( 'style' => $payload['design'] )
+					: TableSetting::get_scope( $id, TableSetting::SCOPE_DESIGN ),
 			)
 		);
 	}

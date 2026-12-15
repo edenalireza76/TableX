@@ -8,6 +8,7 @@
 namespace Tablix\Core;
 
 use Tablix\Controllers\Admin\AdminController;
+use Tablix\Controllers\Api\DesignController;
 use Tablix\Controllers\Api\EditorController;
 use Tablix\Controllers\Api\JobsController;
 use Tablix\Services\Editor\TableEditor;
@@ -67,8 +68,10 @@ final class Plugin {
 			'controller.api.jobs',
 			'controller.api.tables',
 			'controller.api.editor',
+			'controller.api.design',
 			'controller.shortcode',
 			'controller.sync_hooks',
+			'controller.elementor',
 		);
 		foreach ( $controllers as $id ) {
 			$controller = $this->container->get( $id );
@@ -106,6 +109,8 @@ final class Plugin {
 		);
 		$c->set( 'renderer', static fn() => new TableRenderer() );
 		$c->set( 'editor', static fn( ServiceContainer $c ) => new TableEditor( $c->get( 'renderer' ) ) );
+		$c->set( 'controller.elementor', static fn( ServiceContainer $c ) => new \Tablix\Integrations\Elementor\ElementorController( $c->get( 'renderer' ) ) );
+		$c->set( 'controller.api.design', static fn( ServiceContainer $c ) => new DesignController( $c->get( 'renderer' ) ) );
 		$c->set( 'controller.api.editor', static fn( ServiceContainer $c ) => new EditorController( $c->get( 'editor' ) ) );
 
 		$c->set( 'controller.admin', static fn() => new AdminController() );

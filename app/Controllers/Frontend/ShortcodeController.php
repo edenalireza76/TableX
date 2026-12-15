@@ -27,7 +27,8 @@ final class ShortcodeController implements Controller {
 
 	public function register( Loader $loader ): void {
 		$loader->action( 'init', array( $this, 'register_shortcodes' ), 20 );
-		$loader->action( 'wp_enqueue_scripts', array( $this, 'register_assets' ) );
+		// Registered on init (not wp_enqueue_scripts) so Elementor's editor/AJAX renders can enqueue it too.
+		$loader->action( 'init', array( $this, 'register_assets' ), 5 );
 	}
 
 	public function register_shortcodes(): void {
