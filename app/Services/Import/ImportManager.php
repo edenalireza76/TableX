@@ -250,24 +250,34 @@ final class ImportManager {
 		);
 	}
 
+	/**
+	 * Copy as many batches as fit in the per-step time budget. The source is
+	 * decoded once per step, so packing batches avoids re-reading a large
+	 * table for every 200 rows. Each batch is still its own transaction.
+	 */
 	private function stage_rows( ImportJob $job, SourceTable $source ): void {
-		$offset   = (int) $job->processed_rows;
-		$batch    = array_slice( $source->data, $offset, (int) $job->batch_size );
 		$staging  = (int) $job->staging_table_id;
-		$next     = $offset + count( $batch );
+		$deadline = microtime( true ) + max( 0.0, (float) apply_filters( 'tablix_import_step_seconds', 3.0 ) ); // 0 = one batch per step.
 
-		Transaction::run(
-			static function () use ( $staging, $offset, $batch, $job, $next, $source ) {
-				TableRow::upsert_batch( $staging, $offset, $batch );
-				$job->update(
-					array(
-						'processed_rows' => $next,
-						'stage'          => $next >= $source->row_count() ? 'settings' : 'rows',
-						'updated_at'     => ImportJob::now(),
-					)
-				);
-			}
-		);
+		do {
+			$offset = (int) $job->processed_rows;
+			$batch  = array_slice( $source->data, $offset, (int) $job->batch_size );
+			$next   = $offset + count( $batch );
+			$done   = $next >= $source->row_count();
+
+			Transaction::run(
+				static function () use ( $staging, $offset, $batch, $job, $next, $done ) {
+					TableRow::upsert_batch( $staging, $offset, $batch );
+					$job->update(
+						array(
+							'processed_rows' => $next,
+							'stage'          => $done ? 'settings' : 'rows',
+							'updated_at'     => ImportJob::now(),
+						)
+					);
+				}
+			);
+		} while ( ! $done && microtime( true ) < $deadline );
 	}
 
 	private function stage_settings( ImportJob $job, SourceAdapterInterface $adapter, SourceTable $source ): void {

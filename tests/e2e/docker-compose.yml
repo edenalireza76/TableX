@@ -1,0 +1,55 @@
+# Tablix test environment. TP_VER selects the TablePress version (1.14 | 2.4.4 | 3.5.1).
+name: tablix-test
+
+x-wp-volumes: &wp-volumes
+  - wp_data:/var/www/html
+  - ../..:/var/www/html/wp-content/plugins/tablix
+  - ./tp/${TP_VER:-3.5.1}/tablepress:/var/www/html/wp-content/plugins/tablepress
+  - ./cases:/tests
+
+services:
+  db:
+    image: mariadb:11.4
+    pull_policy: never
+    environment:
+      MARIADB_DATABASE: wp
+      MARIADB_USER: wp
+      MARIADB_PASSWORD: wp
+      MARIADB_ROOT_PASSWORD: root
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 3s
+      retries: 30
+
+  wp:
+    image: wordpress:php8.2-apache
+    pull_policy: never
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8088:80"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wp
+      WORDPRESS_DB_PASSWORD: wp
+      WORDPRESS_DB_NAME: wp
+      WORDPRESS_DEBUG: "1"
+    volumes: *wp-volumes
+
+  cli:
+    image: wordpress:cli-php8.2
+    pull_policy: never
+    user: "33:33"
+    depends_on:
+      - wp
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wp
+      WORDPRESS_DB_PASSWORD: wp
+      WORDPRESS_DB_NAME: wp
+    volumes: *wp-volumes
+    entrypoint: ["sleep", "infinity"]
+
+volumes:
+  wp_data:

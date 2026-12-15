@@ -75,9 +75,21 @@ final class TablesController extends RestController {
 
 	/** @return array<int, array<string, mixed>> */
 	public function index(): array {
-		$out = array();
-		foreach ( Table::where( array( 'status' => Table::STATUS_PUBLISHED ), 'id DESC', 1000 ) as $table ) {
-			$link  = TableSource::first( array( 'table_id' => $table->id() ) );
+		$out    = array();
+		$tables = Table::where( array( 'status' => Table::STATUS_PUBLISHED ), 'id DESC', 1000 );
+		$links  = array();
+		$ids    = array_map(
+			static function ( Table $t ) {
+				return $t->id();
+			},
+			$tables
+		);
+		// One query for all links instead of one per table.
+		foreach ( TableSource::where( array( 'table_id' => $ids ) ) as $l ) {
+			$links[ (int) $l->table_id ] = $l;
+		}
+		foreach ( $tables as $table ) {
+			$link  = $links[ $table->id() ] ?? null;
 			$out[] = array(
 				'id'          => $table->id(),
 				'title'       => (string) $table->title,
