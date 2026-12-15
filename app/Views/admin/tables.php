@@ -1,27 +1,28 @@
 <?php
 /**
- * Tablix tables list (rendered by admin.js via REST).
+ * TableX tables list (rendered by admin.js via REST).
  *
- * @package Tablix
+ * @package TableX
  */
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<div class="wrap tablix-admin" id="tablix-tables">
-	<h1 class="wp-heading-inline"><?php esc_html_e( 'Tablix Tables', 'tablix' ); ?></h1>
-	<a class="page-title-action" href="<?php echo esc_url( admin_url( 'admin.php?page=tablix-edit' ) ); ?>"><?php esc_html_e( 'Add New', 'tablix' ); ?></a>
-	<a class="page-title-action" href="<?php echo esc_url( admin_url( 'admin.php?page=tablix-import' ) ); ?>"><?php esc_html_e( 'Import from TablePress', 'tablix' ); ?></a>
+<div class="wrap tablex-admin" id="tablex-tables">
+	<?php echo \TableX\Core\View::render( 'admin/partials/header', array( 'current' => 'tables' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- partial escapes its output. ?>
+	<h1 class="wp-heading-inline"><?php esc_html_e( 'All Tables', 'tablex' ); ?></h1>
+	<a class="page-title-action" href="<?php echo esc_url( admin_url( 'admin.php?page=tablex-edit' ) ); ?>"><?php esc_html_e( 'Add New', 'tablex' ); ?></a>
+	<a class="page-title-action" href="<?php echo esc_url( admin_url( 'admin.php?page=tablex-import' ) ); ?>"><?php esc_html_e( 'Import from TablePress', 'tablex' ); ?></a>
 	<hr class="wp-header-end">
 
-	<table class="widefat striped tablix-list">
+	<table class="widefat striped tablex-list">
 		<thead>
 			<tr>
-				<th><?php esc_html_e( 'ID', 'tablix' ); ?></th>
-				<th><?php esc_html_e( 'Title', 'tablix' ); ?></th>
-				<th><?php esc_html_e( 'Size', 'tablix' ); ?></th>
-				<th><?php esc_html_e( 'Shortcode', 'tablix' ); ?></th>
-				<th><?php esc_html_e( 'Source / Sync', 'tablix' ); ?></th>
-				<th><?php esc_html_e( 'Actions', 'tablix' ); ?></th>
+				<th><?php esc_html_e( 'ID', 'tablex' ); ?></th>
+				<th><?php esc_html_e( 'Title', 'tablex' ); ?></th>
+				<th><?php esc_html_e( 'Size', 'tablex' ); ?></th>
+				<th><?php esc_html_e( 'Shortcode', 'tablex' ); ?></th>
+				<th><?php esc_html_e( 'Source / Sync', 'tablex' ); ?></th>
+				<th><?php esc_html_e( 'Actions', 'tablex' ); ?></th>
 			</tr>
 		</thead>
 		<tbody data-ref="rows">

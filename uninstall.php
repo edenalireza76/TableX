@@ -3,34 +3,27 @@
  * Uninstall routine.
  *
  * Data is kept by default. It is removed only when the site owner opted in via
- * the `tablix_remove_data_on_uninstall` option. TablePress data is never touched.
+ * Settings → General ("Delete all TableX data when the plugin is deleted").
+ * TablePress data is never touched.
  *
- * @package Tablix
+ * @package TableX
  */
 
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 
-if ( ! get_option( 'tablix_remove_data_on_uninstall' ) ) {
+if ( ! get_option( 'tablex_remove_data_on_uninstall' ) ) {
 	return;
 }
 
 global $wpdb;
 
-$tablix_tables = array(
-	'tablix_rows',
-	'tablix_table_settings',
-	'tablix_sources',
-	'tablix_import_jobs',
-	'tablix_revisions',
-	'tablix_sync_log',
-	'tablix_design_presets',
-	'tablix_tables',
-);
-
-foreach ( $tablix_tables as $tablix_table ) {
-	$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}{$tablix_table}" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+foreach ( array( 'rows', 'table_settings', 'sources', 'import_jobs', 'revisions', 'sync_log', 'design_presets', 'tables' ) as $tablex_table ) {
+	$wpdb->query( "DROP TABLE IF EXISTS `{$wpdb->prefix}tablex_{$tablex_table}`" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery
 }
 
-delete_option( 'tablix_db_version' );
-delete_option( 'tablix_tablepress_shortcode_compat' );
-delete_option( 'tablix_remove_data_on_uninstall' );
+foreach ( array( 'db_version', 'design_defaults', 'tablepress_shortcode_compat', 'remove_data_on_uninstall', 'revisions_keep', 'render_salt', 'convert_line_breaks', 'cell_shortcodes', 'render_cache', 'legacy_migrated' ) as $tablex_option ) {
+	delete_option( 'tablex_' . $tablex_option );
+}
+
+$wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE '\_transient\_tablex\_%' OR option_name LIKE '\_transient\_timeout\_tablex\_%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+wp_clear_scheduled_hook( 'tablex_auto_sync' );

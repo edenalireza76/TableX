@@ -5,10 +5,10 @@
  *
  * Empty color = "auto" (derived from the accent color in CSS).
  *
- * @package Tablix
+ * @package TableX
  */
 
-namespace Tablix\Services\Design;
+namespace TableX\Services\Design;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -22,150 +22,162 @@ final class DesignSchema {
 	 */
 	public static function groups(): array {
 		$align = array(
-			'start'  => __( 'Start', 'tablix' ),
-			'center' => __( 'Center', 'tablix' ),
-			'end'    => __( 'End', 'tablix' ),
+			'start'  => __( 'Start', 'tablex' ),
+			'center' => __( 'Center', 'tablex' ),
+			'end'    => __( 'End', 'tablex' ),
 		);
 		return array(
 			'colors'     => array(
-				'label'  => __( 'Colors', 'tablix' ),
+				'label'  => __( 'Colors', 'tablex' ),
 				'tokens' => array(
-					'accent'       => array( 'type' => 'color', 'default' => '#4f46e5', 'label' => __( 'Accent', 'tablix' ) ),
-					'header_bg'    => array( 'type' => 'color', 'default' => '', 'label' => __( 'Header background', 'tablix' ) ),
-					'header_text'  => array( 'type' => 'color', 'default' => '', 'label' => __( 'Header text', 'tablix' ) ),
-					'body_bg'      => array( 'type' => 'color', 'default' => '', 'label' => __( 'Body background', 'tablix' ) ),
-					'body_text'    => array( 'type' => 'color', 'default' => '', 'label' => __( 'Body text', 'tablix' ) ),
-					'stripe_bg'    => array( 'type' => 'color', 'default' => '', 'label' => __( 'Stripe background', 'tablix' ) ),
-					'hover_bg'     => array( 'type' => 'color', 'default' => '', 'label' => __( 'Hover background', 'tablix' ) ),
-					'border_color' => array( 'type' => 'color', 'default' => '', 'label' => __( 'Border color', 'tablix' ) ),
-					'link_color'   => array( 'type' => 'color', 'default' => '', 'label' => __( 'Link color', 'tablix' ) ),
+					'accent'       => array( 'type' => 'color', 'default' => '#106b7e', 'label' => __( 'Accent', 'tablex' ) ),
+					'header_bg'    => array( 'type' => 'color', 'default' => '', 'label' => __( 'Header background', 'tablex' ) ),
+					'header_text'  => array( 'type' => 'color', 'default' => '', 'label' => __( 'Header text', 'tablex' ) ),
+					'body_bg'      => array( 'type' => 'color', 'default' => '', 'label' => __( 'Body background', 'tablex' ) ),
+					'body_text'    => array( 'type' => 'color', 'default' => '', 'label' => __( 'Body text', 'tablex' ) ),
+					'stripe_bg'    => array( 'type' => 'color', 'default' => '', 'label' => __( 'Stripe background', 'tablex' ) ),
+					'hover_bg'     => array( 'type' => 'color', 'default' => '', 'label' => __( 'Hover background', 'tablex' ) ),
+					'border_color' => array( 'type' => 'color', 'default' => '', 'label' => __( 'Border color', 'tablex' ) ),
+					'link_color'   => array( 'type' => 'color', 'default' => '', 'label' => __( 'Link color', 'tablex' ) ),
 				),
 			),
 			'typography' => array(
-				'label'  => __( 'Typography', 'tablix' ),
+				'label'  => __( 'Typography', 'tablex' ),
 				'tokens' => array(
 					'font_family'      => array(
 						'type'    => 'select',
 						'default' => 'inherit',
-						'label'   => __( 'Font', 'tablix' ),
+						'label'   => __( 'Font', 'tablex' ),
 						'options' => array(
-							'inherit'   => __( 'Theme font', 'tablix' ),
-							'system'    => __( 'System UI', 'tablix' ),
-							'serif'     => __( 'Serif', 'tablix' ),
-							'monospace' => __( 'Monospace', 'tablix' ),
+							'inherit'   => __( 'Theme font', 'tablex' ),
+							'vazirmatn' => __( 'Vazirmatn (if installed by your theme)', 'tablex' ),
+							'system'    => __( 'System UI', 'tablex' ),
+							'serif'     => __( 'Serif', 'tablex' ),
+							'monospace' => __( 'Monospace', 'tablex' ),
 						),
 					),
-					'font_size'        => array( 'type' => 'range', 'default' => 15, 'min' => 11, 'max' => 24, 'step' => 1, 'unit' => 'px', 'label' => __( 'Body size', 'tablix' ) ),
-					'header_font_size' => array( 'type' => 'range', 'default' => 15, 'min' => 11, 'max' => 28, 'step' => 1, 'unit' => 'px', 'label' => __( 'Header size', 'tablix' ) ),
+					'font_size'        => array( 'type' => 'range', 'default' => 15, 'min' => 11, 'max' => 24, 'step' => 1, 'unit' => 'px', 'label' => __( 'Body size', 'tablex' ) ),
+					'header_font_size' => array( 'type' => 'range', 'default' => 15, 'min' => 11, 'max' => 28, 'step' => 1, 'unit' => 'px', 'label' => __( 'Header size', 'tablex' ) ),
 					'header_weight'    => array(
 						'type'    => 'select',
 						'default' => '700',
-						'label'   => __( 'Header weight', 'tablix' ),
+						'label'   => __( 'Header weight', 'tablex' ),
 						'options' => array( '400' => '400', '500' => '500', '600' => '600', '700' => '700', '800' => '800' ),
 					),
-					'line_height'      => array( 'type' => 'range', 'default' => 1.6, 'min' => 1, 'max' => 2.4, 'step' => 0.1, 'unit' => '', 'label' => __( 'Line height', 'tablix' ) ),
-					'text_align'       => array( 'type' => 'select', 'default' => 'start', 'label' => __( 'Body alignment', 'tablix' ), 'options' => $align ),
-					'header_align'     => array( 'type' => 'select', 'default' => 'start', 'label' => __( 'Header alignment', 'tablix' ), 'options' => $align ),
+					'line_height'      => array( 'type' => 'range', 'default' => 1.6, 'min' => 1, 'max' => 2.4, 'step' => 0.1, 'unit' => '', 'label' => __( 'Line height', 'tablex' ) ),
+					'text_align'       => array( 'type' => 'select', 'default' => 'start', 'label' => __( 'Body alignment', 'tablex' ), 'options' => $align ),
+					'header_align'     => array( 'type' => 'select', 'default' => 'start', 'label' => __( 'Header alignment', 'tablex' ), 'options' => $align ),
 					'header_transform' => array(
 						'type'    => 'select',
 						'default' => 'none',
-						'label'   => __( 'Header case', 'tablix' ),
+						'label'   => __( 'Header case', 'tablex' ),
 						'options' => array(
-							'none'      => __( 'Normal', 'tablix' ),
-							'uppercase' => __( 'UPPERCASE', 'tablix' ),
+							'none'      => __( 'Normal', 'tablex' ),
+							'uppercase' => __( 'UPPERCASE', 'tablex' ),
 						),
 					),
 				),
 			),
 			'layout'     => array(
-				'label'  => __( 'Layout & borders', 'tablix' ),
+				'label'  => __( 'Layout & borders', 'tablex' ),
 				'tokens' => array(
+					'row_layout'   => array(
+						'type'    => 'select',
+						'default' => 'standard',
+						'label'   => __( 'Row layout', 'tablex' ),
+						'options' => array(
+							'standard' => __( 'Standard', 'tablex' ),
+							'floating' => __( 'Floating rows', 'tablex' ),
+							'boxed'    => __( 'Boxed cells', 'tablex' ),
+							'lines'    => __( 'Minimal lines', 'tablex' ),
+						),
+					),
 					'header_style' => array(
 						'type'    => 'select',
 						'default' => 'gradient',
-						'label'   => __( 'Header style', 'tablix' ),
+						'label'   => __( 'Header style', 'tablex' ),
 						'options' => array(
-							'gradient'  => __( 'Gradient', 'tablix' ),
-							'solid'     => __( 'Solid', 'tablix' ),
-							'soft'      => __( 'Soft tint', 'tablix' ),
-							'underline' => __( 'Underline', 'tablix' ),
+							'gradient'  => __( 'Gradient', 'tablex' ),
+							'solid'     => __( 'Solid', 'tablex' ),
+							'soft'      => __( 'Soft tint', 'tablex' ),
+							'underline' => __( 'Underline', 'tablex' ),
 						),
 					),
-					'cell_py'      => array( 'type' => 'range', 'default' => 14, 'min' => 4, 'max' => 32, 'step' => 1, 'unit' => 'px', 'label' => __( 'Cell padding (vertical)', 'tablix' ) ),
-					'cell_px'      => array( 'type' => 'range', 'default' => 18, 'min' => 6, 'max' => 40, 'step' => 1, 'unit' => 'px', 'label' => __( 'Cell padding (horizontal)', 'tablix' ) ),
-					'radius'       => array( 'type' => 'range', 'default' => 14, 'min' => 0, 'max' => 32, 'step' => 1, 'unit' => 'px', 'label' => __( 'Corner radius', 'tablix' ) ),
+					'cell_py'      => array( 'type' => 'range', 'default' => 14, 'min' => 4, 'max' => 32, 'step' => 1, 'unit' => 'px', 'label' => __( 'Cell padding (vertical)', 'tablex' ) ),
+					'cell_px'      => array( 'type' => 'range', 'default' => 18, 'min' => 6, 'max' => 40, 'step' => 1, 'unit' => 'px', 'label' => __( 'Cell padding (horizontal)', 'tablex' ) ),
+					'radius'       => array( 'type' => 'range', 'default' => 14, 'min' => 0, 'max' => 32, 'step' => 1, 'unit' => 'px', 'label' => __( 'Corner radius', 'tablex' ) ),
 					'border_mode'  => array(
 						'type'    => 'select',
 						'default' => 'rows',
-						'label'   => __( 'Borders', 'tablix' ),
+						'label'   => __( 'Borders', 'tablex' ),
 						'options' => array(
-							'rows'  => __( 'Between rows', 'tablix' ),
-							'all'   => __( 'All cells', 'tablix' ),
-							'outer' => __( 'Outline only', 'tablix' ),
-							'none'  => __( 'None', 'tablix' ),
+							'rows'  => __( 'Between rows', 'tablex' ),
+							'all'   => __( 'All cells', 'tablex' ),
+							'outer' => __( 'Outline only', 'tablex' ),
+							'none'  => __( 'None', 'tablex' ),
 						),
 					),
-					'border_width' => array( 'type' => 'range', 'default' => 1, 'min' => 0, 'max' => 4, 'step' => 1, 'unit' => 'px', 'label' => __( 'Border width', 'tablix' ) ),
+					'border_width' => array( 'type' => 'range', 'default' => 1, 'min' => 0, 'max' => 4, 'step' => 1, 'unit' => 'px', 'label' => __( 'Border width', 'tablex' ) ),
 					'shadow'       => array(
 						'type'    => 'select',
 						'default' => 'soft',
-						'label'   => __( 'Shadow', 'tablix' ),
+						'label'   => __( 'Shadow', 'tablex' ),
 						'options' => array(
-							'none'   => __( 'None', 'tablix' ),
-							'soft'   => __( 'Soft', 'tablix' ),
-							'medium' => __( 'Medium', 'tablix' ),
-							'strong' => __( 'Strong', 'tablix' ),
+							'none'   => __( 'None', 'tablex' ),
+							'soft'   => __( 'Soft', 'tablex' ),
+							'medium' => __( 'Medium', 'tablex' ),
+							'strong' => __( 'Strong', 'tablex' ),
 						),
 					),
 					'width'        => array(
 						'type'    => 'select',
 						'default' => 'full',
-						'label'   => __( 'Width', 'tablix' ),
+						'label'   => __( 'Width', 'tablex' ),
 						'options' => array(
-							'full' => __( 'Full width', 'tablix' ),
-							'auto' => __( 'Fit content', 'tablix' ),
+							'full' => __( 'Full width', 'tablex' ),
+							'auto' => __( 'Fit content', 'tablex' ),
 						),
 					),
 				),
 			),
 			'effects'    => array(
-				'label'  => __( 'Effects', 'tablix' ),
+				'label'  => __( 'Effects', 'tablex' ),
 				'tokens' => array(
 					'hover_effect'        => array(
 						'type'    => 'select',
 						'default' => 'highlight',
-						'label'   => __( 'Row hover', 'tablix' ),
+						'label'   => __( 'Row hover', 'tablex' ),
 						'options' => array(
-							'highlight' => __( 'Highlight', 'tablix' ),
-							'accent'    => __( 'Accent bar', 'tablix' ),
-							'none'      => __( 'None', 'tablix' ),
+							'highlight' => __( 'Highlight', 'tablex' ),
+							'accent'    => __( 'Accent bar', 'tablex' ),
+							'none'      => __( 'None', 'tablex' ),
 						),
 					),
-					'highlight_first_col' => array( 'type' => 'bool', 'default' => false, 'label' => __( 'Emphasize first column', 'tablix' ) ),
-					'sticky_header'       => array( 'type' => 'bool', 'default' => false, 'label' => __( 'Sticky header (with max height)', 'tablix' ) ),
-					'max_height'          => array( 'type' => 'range', 'default' => 0, 'min' => 0, 'max' => 1200, 'step' => 20, 'unit' => 'px', 'label' => __( 'Max height (0 = none)', 'tablix' ) ),
+					'highlight_first_col' => array( 'type' => 'bool', 'default' => false, 'label' => __( 'Emphasize first column', 'tablex' ) ),
+					'sticky_header'       => array( 'type' => 'bool', 'default' => false, 'label' => __( 'Sticky header (with max height)', 'tablex' ) ),
+					'max_height'          => array( 'type' => 'range', 'default' => 0, 'min' => 0, 'max' => 1200, 'step' => 20, 'unit' => 'px', 'label' => __( 'Max height (0 = none)', 'tablex' ) ),
 				),
 			),
 			'responsive' => array(
-				'label'  => __( 'Mobile', 'tablix' ),
+				'label'  => __( 'Mobile', 'tablex' ),
 				'tokens' => array(
 					'mobile_mode'     => array(
 						'type'    => 'select',
 						'default' => 'scroll',
-						'label'   => __( 'On small screens', 'tablix' ),
+						'label'   => __( 'On small screens', 'tablex' ),
 						'options' => array(
-							'scroll' => __( 'Horizontal scroll', 'tablix' ),
-							'cards'  => __( 'Stack rows as cards', 'tablix' ),
+							'scroll' => __( 'Horizontal scroll', 'tablex' ),
+							'cards'  => __( 'Stack rows as cards', 'tablex' ),
 						),
 					),
-					'breakpoint'      => array( 'type' => 'range', 'default' => 640, 'min' => 360, 'max' => 1024, 'step' => 10, 'unit' => 'px', 'label' => __( 'Breakpoint', 'tablix' ) ),
-					'first_col_sticky' => array( 'type' => 'bool', 'default' => false, 'label' => __( 'Sticky first column when scrolling', 'tablix' ) ),
+					'breakpoint'      => array( 'type' => 'range', 'default' => 640, 'min' => 360, 'max' => 1024, 'step' => 10, 'unit' => 'px', 'label' => __( 'Breakpoint', 'tablex' ) ),
+					'first_col_sticky' => array( 'type' => 'bool', 'default' => false, 'label' => __( 'Sticky first column when scrolling', 'tablex' ) ),
 				),
 			),
 			'advanced'   => array(
-				'label'  => __( 'Custom CSS', 'tablix' ),
+				'label'  => __( 'Custom CSS', 'tablex' ),
 				'tokens' => array(
-					'custom_css' => array( 'type' => 'css', 'default' => '', 'label' => __( 'CSS (use "selector" for this table)', 'tablix' ) ),
+					'custom_css' => array( 'type' => 'css', 'default' => '', 'label' => __( 'CSS (use "selector" for this table)', 'tablex' ) ),
 				),
 			),
 		);

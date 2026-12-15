@@ -9,18 +9,18 @@
  * DELETE /presets/{id}
  * GET    /settings, PUT /settings       site-wide options
  *
- * @package Tablix
+ * @package TableX
  */
 
-namespace Tablix\Controllers\Api;
+namespace TableX\Controllers\Api;
 
-use Tablix\Models\DesignPreset;
-use Tablix\Models\Table;
-use Tablix\Models\TableSetting;
-use Tablix\Services\Design\DesignEngine;
-use Tablix\Services\Design\DesignSchema;
-use Tablix\Services\Design\Presets;
-use Tablix\Services\Render\TableRenderer;
+use TableX\Models\DesignPreset;
+use TableX\Models\Table;
+use TableX\Models\TableSetting;
+use TableX\Services\Design\DesignEngine;
+use TableX\Services\Design\DesignSchema;
+use TableX\Services\Design\Presets;
+use TableX\Services\Render\TableRenderer;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -58,6 +58,7 @@ final class DesignController extends RestController {
 		$this->route( '/presets/(?P<id>\d+)', 'DELETE', array( $this, 'delete_preset' ) );
 		$this->route( '/settings', 'GET', array( $this, 'get_settings' ) );
 		$this->route( '/settings', 'PUT', array( $this, 'update_settings' ) );
+		$this->route( '/settings/clear-cache', 'POST', array( $this, 'clear_cache' ) );
 	}
 
 	/** @return array<string, mixed> */
@@ -88,7 +89,7 @@ final class DesignController extends RestController {
 	 */
 	public function preset_previews(): array {
 		$rows = array(
-			array( __( 'Plan', 'tablix' ), __( 'Speed', 'tablix' ), __( 'Price', 'tablix' ) ),
+			array( __( 'Plan', 'tablex' ), __( 'Speed', 'tablex' ), __( 'Price', 'tablex' ) ),
 			array( 'Basic', '★★', '$5' ),
 			array( 'Pro', '★★★★', '$12' ),
 			array( 'Max', '★★★★★', '$20' ),
@@ -99,7 +100,7 @@ final class DesignController extends RestController {
 			$out[ $slug ] = $this->renderer->render_data(
 				array(
 					'id'              => 0,
-					'dom_id'          => 'tx-pv-' . ( ++$i ),
+					'dom_id'          => 'tbx-pv-' . ( ++$i ),
 					'rows'            => $rows,
 					'settings'        => array( 'header_rows' => 1, 'striped_rows' => true, 'row_hover' => true ),
 					'design'          => array(),
@@ -118,17 +119,17 @@ final class DesignController extends RestController {
 	public function sample( \WP_REST_Request $request ): array {
 		$design = (array) $request->get_param( 'design' );
 		$rows   = array(
-			array( __( 'Product', 'tablix' ), __( 'Rating', 'tablix' ), __( 'Price', 'tablix' ), __( 'Link', 'tablix' ) ),
-			array( 'Alpha', '4.8 ★', '$19', '<a href="#">' . esc_html__( 'View', 'tablix' ) . '</a>' ),
-			array( 'Beta', '4.5 ★', '$29', '<a href="#">' . esc_html__( 'View', 'tablix' ) . '</a>' ),
-			array( 'Gamma', '4.9 ★', '$39', '<a href="#">' . esc_html__( 'View', 'tablix' ) . '</a>' ),
-			array( 'Delta', '4.2 ★', '$9', '<a href="#">' . esc_html__( 'View', 'tablix' ) . '</a>' ),
+			array( __( 'Product', 'tablex' ), __( 'Rating', 'tablex' ), __( 'Price', 'tablex' ), __( 'Link', 'tablex' ) ),
+			array( 'Alpha', '4.8 ★', '$19', '<a href="#">' . esc_html__( 'View', 'tablex' ) . '</a>' ),
+			array( 'Beta', '4.5 ★', '$29', '<a href="#">' . esc_html__( 'View', 'tablex' ) . '</a>' ),
+			array( 'Gamma', '4.9 ★', '$39', '<a href="#">' . esc_html__( 'View', 'tablex' ) . '</a>' ),
+			array( 'Delta', '4.2 ★', '$9', '<a href="#">' . esc_html__( 'View', 'tablex' ) . '</a>' ),
 		);
 		return array(
 			'html' => $this->renderer->render_data(
 				array(
 					'id'       => 0,
-					'dom_id'   => 'tx-sample',
+					'dom_id'   => 'tbx-sample',
 					'rows'     => $rows,
 					'settings' => array( 'header_rows' => 1, 'striped_rows' => true, 'row_hover' => true ),
 					'design'   => array( 'style' => $design ),
@@ -141,7 +142,7 @@ final class DesignController extends RestController {
 	public function show( \WP_REST_Request $request ) {
 		$id = (int) $request['id'];
 		if ( ! $this->table( $id ) ) {
-			return new \WP_Error( 'tablix_table_not_found', __( 'Table not found.', 'tablix' ), array( 'status' => 404 ) );
+			return new \WP_Error( 'tablex_table_not_found', __( 'Table not found.', 'tablex' ), array( 'status' => 404 ) );
 		}
 		$style = DesignEngine::normalize_style( TableSetting::get_scope( $id, TableSetting::SCOPE_DESIGN )['style'] ?? array() );
 		return array(
@@ -155,7 +156,7 @@ final class DesignController extends RestController {
 		$id    = (int) $request['id'];
 		$table = $this->table( $id );
 		if ( ! $table ) {
-			return new \WP_Error( 'tablix_table_not_found', __( 'Table not found.', 'tablix' ), array( 'status' => 404 ) );
+			return new \WP_Error( 'tablex_table_not_found', __( 'Table not found.', 'tablex' ), array( 'status' => 404 ) );
 		}
 		$style = DesignEngine::normalize_style(
 			array(
@@ -174,7 +175,7 @@ final class DesignController extends RestController {
 	/** @return array<string, mixed> */
 	public function create_preset( \WP_REST_Request $request ) {
 		$name   = sanitize_text_field( (string) $request['name'] );
-		$preset = Presets::create( '' !== $name ? $name : __( 'My preset', 'tablix' ), (array) $request['tokens'] );
+		$preset = Presets::create( '' !== $name ? $name : __( 'My preset', 'tablex' ), (array) $request['tokens'] );
 		return array(
 			'id'    => $preset->id(),
 			'slug'  => (string) $preset->slug,
@@ -186,11 +187,11 @@ final class DesignController extends RestController {
 	public function delete_preset( \WP_REST_Request $request ) {
 		$preset = DesignPreset::find( (int) $request['id'] );
 		if ( ! $preset ) {
-			return new \WP_Error( 'tablix_preset_not_found', __( 'Preset not found.', 'tablix' ), array( 'status' => 404 ) );
+			return new \WP_Error( 'tablex_preset_not_found', __( 'Preset not found.', 'tablex' ), array( 'status' => 404 ) );
 		}
 		$preset->delete();
 		Presets::flush();
-		update_option( 'tablix_render_salt', uniqid( '', true ) ); // Tables using it fall back to the default.
+		update_option( 'tablex_render_salt', uniqid( '', true ) ); // Tables using it fall back to the default.
 		return array( 'deleted' => true );
 	}
 
@@ -198,9 +199,21 @@ final class DesignController extends RestController {
 	public function get_settings(): array {
 		return array(
 			'design_defaults'        => DesignEngine::site_defaults(),
-			'tablepress_compat'      => (bool) get_option( 'tablix_tablepress_shortcode_compat', 1 ),
-			'remove_data_on_uninstall' => (bool) get_option( 'tablix_remove_data_on_uninstall', 0 ),
-			'revisions_keep'         => (int) get_option( 'tablix_revisions_keep', 25 ),
+			'tablepress_compat'      => (bool) get_option( 'tablex_tablepress_shortcode_compat', 1 ),
+			'remove_data_on_uninstall' => (bool) get_option( 'tablex_remove_data_on_uninstall', 0 ),
+			'revisions_keep'         => (int) get_option( 'tablex_revisions_keep', 25 ),
+			'convert_line_breaks'    => (bool) get_option( 'tablex_convert_line_breaks', 1 ),
+			'cell_shortcodes'        => (bool) get_option( 'tablex_cell_shortcodes', 1 ),
+			'render_cache'           => (bool) get_option( 'tablex_render_cache', 1 ),
+			'system'                 => array(
+				'version'    => TABLEX_VERSION,
+				'db_version' => (int) get_option( 'tablex_db_version', 0 ),
+				'wp'         => get_bloginfo( 'version' ),
+				'php'        => PHP_VERSION,
+				'tables'     => Table::count( array( 'status' => Table::STATUS_PUBLISHED ) ),
+				'tablepress' => class_exists( '\TablePress' ),
+				'elementor'  => did_action( 'elementor/loaded' ) > 0,
+			),
 		);
 	}
 
@@ -213,18 +226,42 @@ final class DesignController extends RestController {
 				$defaults['preset'] = Presets::DEFAULT_SLUG;
 			}
 			update_option( DesignEngine::OPTION_DEFAULTS, $defaults );
-			update_option( 'tablix_render_salt', uniqid( '', true ) );
+			update_option( 'tablex_render_salt', uniqid( '', true ) );
 		}
 		if ( array_key_exists( 'tablepress_compat', $p ) ) {
-			update_option( 'tablix_tablepress_shortcode_compat', rest_sanitize_boolean( $p['tablepress_compat'] ) ? 1 : 0 );
+			update_option( 'tablex_tablepress_shortcode_compat', rest_sanitize_boolean( $p['tablepress_compat'] ) ? 1 : 0 );
 		}
 		if ( array_key_exists( 'remove_data_on_uninstall', $p ) ) {
-			update_option( 'tablix_remove_data_on_uninstall', rest_sanitize_boolean( $p['remove_data_on_uninstall'] ) ? 1 : 0 );
+			update_option( 'tablex_remove_data_on_uninstall', rest_sanitize_boolean( $p['remove_data_on_uninstall'] ) ? 1 : 0 );
+		}
+		foreach ( array( 'convert_line_breaks', 'cell_shortcodes', 'render_cache' ) as $flag ) {
+			if ( array_key_exists( $flag, $p ) ) {
+				update_option( 'tablex_' . $flag, rest_sanitize_boolean( $p[ $flag ] ) ? 1 : 0 );
+				update_option( 'tablex_render_salt', uniqid( '', true ) );
+			}
 		}
 		if ( array_key_exists( 'revisions_keep', $p ) ) {
-			update_option( 'tablix_revisions_keep', max( 1, min( 200, absint( $p['revisions_keep'] ) ) ) );
+			update_option( 'tablex_revisions_keep', max( 1, min( 200, absint( $p['revisions_keep'] ) ) ) );
 		}
 		return $this->get_settings();
+	}
+
+	/**
+	 * Drop every cached table render.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public function clear_cache(): array {
+		global $wpdb;
+		update_option( 'tablex_render_salt', uniqid( '', true ) );
+		$deleted = (int) $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			$wpdb->prepare(
+				"DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s",
+				$wpdb->esc_like( '_transient_tablex_out_' ) . '%',
+				$wpdb->esc_like( '_transient_timeout_tablex_out_' ) . '%'
+			)
+		);
+		return array( 'cleared' => true, 'entries' => $deleted );
 	}
 
 	/** @return Table|null */

@@ -3,17 +3,17 @@
  * Stand-in for TablePress' Elementor widget ("tablepress-table"), registered
  * only while TablePress is inactive. Existing Elementor pages store
  * widgetType "tablepress-table" + settings.table_id; this renders the
- * imported Tablix copy of that table so pages keep working after migration.
- * Hidden from the Elementor panel (new tables should use "Tablix Table").
+ * imported TableX copy of that table so pages keep working after migration.
+ * Hidden from the Elementor panel (new tables should use "TableX Table").
  *
- * @package Tablix
+ * @package TableX
  */
 
-namespace Tablix\Integrations\Elementor;
+namespace TableX\Integrations\Elementor;
 
 use Elementor\Controls_Manager;
 use Elementor\Widget_Base;
-use Tablix\Services\Render\TableRenderer;
+use TableX\Services\Render\TableRenderer;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -27,7 +27,7 @@ class TablePressCompatWidget extends Widget_Base {
 	}
 
 	public function get_title() {
-		return __( 'TablePress table (via Tablix)', 'tablix' );
+		return __( 'TablePress table (via TableX)', 'tablex' );
 	}
 
 	public function get_icon() {
@@ -35,7 +35,7 @@ class TablePressCompatWidget extends Widget_Base {
 	}
 
 	public function get_categories() {
-		return array( 'tablix' );
+		return array( 'tablex' );
 	}
 
 	public function show_in_panel() {
@@ -43,17 +43,17 @@ class TablePressCompatWidget extends Widget_Base {
 	}
 
 	public function get_style_depends() {
-		return array( 'tablix' );
+		return array( 'tablex' );
 	}
 
 	protected function register_controls() {
-		$this->start_controls_section( 'section_table', array( 'label' => __( 'Table', 'tablix' ), 'tab' => Controls_Manager::TAB_CONTENT ) );
+		$this->start_controls_section( 'section_table', array( 'label' => __( 'Table', 'tablex' ), 'tab' => Controls_Manager::TAB_CONTENT ) );
 		$this->add_control(
 			'table_id',
 			array(
-				'label'       => __( 'TablePress table ID', 'tablix' ),
+				'label'       => __( 'TablePress table ID', 'tablex' ),
 				'type'        => Controls_Manager::TEXT,
-				'description' => __( 'Rendered from the imported Tablix copy. Replace with the "Tablix Table" widget for full styling controls.', 'tablix' ),
+				'description' => __( 'Rendered from the imported TableX copy. Replace with the "TableX Table" widget for full styling controls.', 'tablex' ),
 			)
 		);
 		$this->end_controls_section();
@@ -62,11 +62,11 @@ class TablePressCompatWidget extends Widget_Base {
 	protected function render() {
 		$s  = $this->get_settings_for_display();
 		$tp = (string) ( ! empty( $s['table_id'] ) ? $s['table_id'] : ( $s['id'] ?? '' ) ); // TablePress also accepted a legacy "id".
-		$id = WidgetData::tablix_id_for( $tp );
+		$id = WidgetData::tablex_id_for( $tp );
 		if ( ! $id ) {
 			return;
 		}
-		wp_enqueue_style( 'tablix' );
+		wp_enqueue_style( 'tablex' );
 		$renderer = self::$renderer ? self::$renderer : new TableRenderer();
 		echo $renderer->render( $id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- shared renderer escapes/sanitizes.
 	}

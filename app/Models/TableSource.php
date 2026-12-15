@@ -1,12 +1,12 @@
 <?php
 /**
- * Link between a Tablix table and its origin (e.g. a TablePress table ID).
+ * Link between a TableX table and its origin (e.g. a TablePress table ID).
  * UNIQUE(source_type, source_id) prevents duplicate imports at DB level.
  *
- * @package Tablix
+ * @package TableX
  */
 
-namespace Tablix\Models;
+namespace TableX\Models;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -20,7 +20,7 @@ final class TableSource extends Model {
 	public const STATUS_CONFLICT = 'conflict';
 	public const STATUS_ORPHANED = 'orphaned'; // Source table was deleted.
 
-	protected static string $table = 'tablix_sources';
+	protected static string $table = 'tablex_sources';
 
 	protected static array $columns = array(
 		'id'                   => 'int',

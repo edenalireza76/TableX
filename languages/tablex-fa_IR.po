@@ -1,0 +1,1703 @@
+# Copyright (C) 2026 alirezamoghimian
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Language: fa_IR\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Project-Id-Version: TableX 0.3.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/tablex\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: Persian\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-15T12:24:11+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: tablex\n"
+
+#. Plugin Name of the plugin
+#: tablex.php
+msgid "TableX"
+msgstr "جدولینو"
+
+#. Plugin URI of the plugin
+#: tablex.php
+msgid "https://github.com/edenalireza76/TableX"
+msgstr "https://github.com/edenalireza76/TableX"
+
+#. Description of the plugin
+#: tablex.php
+msgid "Beautiful, responsive and SEO-friendly tables: a spreadsheet-style editor, a visual Design Studio, an Elementor widget, HTML/CSV import and export, and lossless TablePress migration."
+msgstr "جدول‌های زیبا، واکنش‌گرا و سئو‌پسند: ویرایشگری شبیه اکسل، استودیوی طراحی بصری، ویجت المنتور، ورود و خروج HTML و CSV، و انتقال بدون افت داده از TablePress."
+
+#. Author of the plugin
+#: tablex.php
+msgid "alirezamoghimian"
+msgstr "alirezamoghimian"
+
+#. Author URI of the plugin
+#: tablex.php
+msgid "https://alirezamoghimian.ir"
+msgstr "https://alirezamoghimian.ir"
+
+#: app/Controllers/Admin/AdminController.php:31
+#: app/Views/admin/partials/header.php:22
+msgctxt "plugin name"
+msgid "TableX"
+msgstr "جدولینو"
+
+#: app/Controllers/Admin/AdminController.php:33
+#: app/Views/admin/partials/header.php:13
+#: app/Views/admin/tables.php:12
+msgid "All Tables"
+msgstr "همه جدول‌ها"
+
+#: app/Controllers/Admin/AdminController.php:36
+#: app/Views/admin/editor.php:47
+msgid "Edit Table"
+msgstr "ویرایش جدول"
+
+#: app/Controllers/Admin/AdminController.php:36
+#: app/Controllers/Admin/AdminController.php:37
+#: app/Views/admin/partials/header.php:14
+#: app/Views/admin/tables.php:13
+msgid "Add New"
+msgstr "افزودن جدول"
+
+#: app/Controllers/Admin/AdminController.php:38
+#: app/Views/admin/partials/header.php:15
+#: assets/admin/admin.js:153
+msgid "Import"
+msgstr "درون‌ریزی"
+
+#: app/Controllers/Admin/AdminController.php:39
+#: app/Views/admin/partials/header.php:16
+#: app/Views/admin/settings.php:12
+msgid "Settings"
+msgstr "تنظیمات"
+
+#: app/Controllers/Admin/AdminController.php:63
+msgid "Delete this TableX table? The original TablePress table is not affected. This cannot be undone."
+msgstr "این جدول جدولینو حذف شود؟ جدول اصلی TablePress تغییری نمی‌کند. این کار برگشت‌پذیر نیست."
+
+#: app/Controllers/Admin/AdminController.php:64
+msgid ""
+"Both TablePress and the TableX copy changed.\n"
+"\n"
+"OK = take TablePress content (a revision is saved, design is kept)\n"
+"Cancel = keep TableX content"
+msgstr "هم TablePress و هم نسخه جدولینو تغییر کرده‌اند.\n\nتأیید = محتوای TablePress جایگزین شود (یک نسخه ذخیره می‌شود و طراحی حفظ می‌شود)\nانصراف = محتوای جدولینو بماند"
+
+#: app/Controllers/Admin/AdminController.php:65
+msgid "Already up to date."
+msgstr "جدول به‌روز است."
+
+#: app/Controllers/Admin/AdminController.php:66
+msgid "Select at least one table."
+msgstr "دست‌کم یک جدول انتخاب کنید."
+
+#: app/Controllers/Admin/AdminController.php:67
+msgid "Stopped. Unfinished jobs can be resumed."
+msgstr "متوقف شد. کارهای نیمه‌تمام را می‌توانید ادامه دهید."
+
+#: app/Controllers/Admin/AdminController.php:68
+msgid "Not imported"
+msgstr "درون‌ریزی نشده"
+
+#: app/Controllers/Admin/AdminController.php:69
+msgid "Imported"
+msgstr "درون‌ریزی شده"
+
+#: app/Controllers/Admin/AdminController.php:70
+msgid "Verified"
+msgstr "تأییدشده"
+
+#: app/Controllers/Admin/AdminController.php:71
+msgid "Imported with warnings"
+msgstr "درون‌ریزی شده با هشدار"
+
+#: app/Controllers/Admin/AdminController.php:72
+msgid "Incomplete — not published"
+msgstr "ناقص؛ منتشر نشد"
+
+#: app/Controllers/Admin/AdminController.php:73
+msgid "Failed"
+msgstr "ناموفق"
+
+#: app/Controllers/Admin/AdminController.php:74
+msgid "No TablePress tables were found on this site."
+msgstr "هیچ جدول TablePress در این سایت پیدا نشد."
+
+#: app/Controllers/Admin/AdminController.php:137
+msgid "You do not have permission to access this page."
+msgstr "اجازه دسترسی به این صفحه را ندارید."
+
+#: app/Controllers/Api/DesignController.php:92
+msgid "Plan"
+msgstr "پلن"
+
+#: app/Controllers/Api/DesignController.php:92
+msgid "Speed"
+msgstr "سرعت"
+
+#: app/Controllers/Api/DesignController.php:92
+#: app/Controllers/Api/DesignController.php:122
+msgid "Price"
+msgstr "قیمت"
+
+#: app/Controllers/Api/DesignController.php:122
+msgid "Product"
+msgstr "محصول"
+
+#: app/Controllers/Api/DesignController.php:122
+msgid "Rating"
+msgstr "امتیاز"
+
+#: app/Controllers/Api/DesignController.php:122
+msgid "Link"
+msgstr "لینک"
+
+#: app/Controllers/Api/DesignController.php:123
+#: app/Controllers/Api/DesignController.php:124
+#: app/Controllers/Api/DesignController.php:125
+#: app/Controllers/Api/DesignController.php:126
+msgid "View"
+msgstr "مشاهده"
+
+#: app/Controllers/Api/DesignController.php:145
+#: app/Controllers/Api/DesignController.php:159
+#: app/Controllers/Api/TablesController.php:119
+#: app/Services/Editor/TableEditor.php:384
+msgid "Table not found."
+msgstr "جدول پیدا نشد."
+
+#: app/Controllers/Api/DesignController.php:178
+msgid "My preset"
+msgstr "پیش‌طرح من"
+
+#: app/Controllers/Api/DesignController.php:190
+msgid "Preset not found."
+msgstr "پیش‌طرح پیدا نشد."
+
+#: app/Controllers/Api/JobsController.php:84
+#: app/Services/Import/ImportManager.php:115
+#: app/Services/Import/ImportManager.php:170
+#: app/Services/Import/ImportManager.php:194
+msgid "Import job not found."
+msgstr "کار درون‌ریزی پیدا نشد."
+
+#: app/Controllers/Api/SourcesController.php:34
+#: app/Controllers/Api/SourcesController.php:74
+#: app/Services/Import/ImportManager.php:58
+#: app/Services/Sync/SyncManager.php:50
+msgid "Unknown source type."
+msgstr "نوع منبع ناشناخته است."
+
+#: app/Controllers/Api/TablesController.php:115
+msgid "Deletion must be confirmed."
+msgstr "حذف باید تأیید شود."
+
+#: app/Controllers/Api/TablesController.php:138
+#: app/Services/Import/ImportManager.php:78
+#: app/Services/Sync/SyncManager.php:84
+msgid "This table is not linked to a source."
+msgstr "این جدول به منبعی متصل نیست."
+
+#: app/Integrations/Elementor/TablePressCompatWidget.php:30
+msgid "TablePress table (via TableX)"
+msgstr "جدول TablePress (با جدولینو)"
+
+#: app/Integrations/Elementor/TablePressCompatWidget.php:50
+#: app/Integrations/Elementor/TableWidget.php:65
+#: app/Integrations/Elementor/TableWidget.php:81
+#: app/Views/admin/editor.php:122
+msgid "Table"
+msgstr "جدول"
+
+#: app/Integrations/Elementor/TablePressCompatWidget.php:54
+msgid "TablePress table ID"
+msgstr "شناسه جدول TablePress"
+
+#: app/Integrations/Elementor/TablePressCompatWidget.php:56
+msgid "Rendered from the imported TableX copy. Replace with the \"TableX Table\" widget for full styling controls."
+msgstr "از نسخه درون‌ریزی‌شده در جدولینو نمایش داده می‌شود. برای کنترل کامل ظاهر، ویجت «جدول جدولینو» را جایگزین کنید."
+
+#: app/Integrations/Elementor/TableWidget.php:35
+msgid "TableX Table"
+msgstr "جدول جدولینو"
+
+#: app/Integrations/Elementor/TableWidget.php:56
+msgid "— Select a table —"
+msgstr "— یک جدول انتخاب کنید —"
+
+#: app/Integrations/Elementor/TableWidget.php:69
+msgid "Source"
+msgstr "منبع"
+
+#: app/Integrations/Elementor/TableWidget.php:73
+msgid "Existing TableX table"
+msgstr "جدول موجود جدولینو"
+
+#: app/Integrations/Elementor/TableWidget.php:74
+msgid "Build here in Elementor"
+msgstr "ساخت همین‌جا در المنتور"
+
+#. translators: %s: admin URL
+#: app/Integrations/Elementor/TableWidget.php:88
+#, php-format
+msgid "Edit content in <a href=\"%s\" target=\"_blank\">TableX → All Tables</a>."
+msgstr "محتوا را در <a href=\"%s\" target=\"_blank\">جدولینو ← همه جدول‌ها</a> ویرایش کنید."
+
+#: app/Integrations/Elementor/TableWidget.php:96
+msgid "Table data"
+msgstr "داده‌های جدول"
+
+#: app/Integrations/Elementor/TableWidget.php:100
+msgid "One row per line. Paste cells from Excel / Google Sheets, or separate cells with | or commas. HTML (links, images) is allowed."
+msgstr "هر ردیف در یک خط. خانه‌ها را از اکسل یا گوگل‌شیت پیست کنید یا با | یا کاما جدا کنید. HTML (لینک و تصویر) مجاز است."
+
+#: app/Integrations/Elementor/TableWidget.php:107
+#: app/Views/admin/editor.php:126
+msgid "Header rows"
+msgstr "ردیف‌های سرستون"
+
+#: app/Integrations/Elementor/TableWidget.php:118
+#: app/Views/admin/editor.php:124
+msgid "Caption (accessibility / SEO)"
+msgstr "کپشن (دسترس‌پذیری و سئو)"
+
+#: app/Integrations/Elementor/TableWidget.php:126
+#: app/Views/admin/editor.php:128
+msgid "Striped rows"
+msgstr "ردیف‌های راه‌راه"
+
+#: app/Integrations/Elementor/TableWidget.php:130
+msgid "Table setting"
+msgstr "مطابق تنظیم جدول"
+
+#: app/Integrations/Elementor/TableWidget.php:131
+#: app/Integrations/Elementor/TableWidget.php:219
+msgid "Yes"
+msgstr "بله"
+
+#: app/Integrations/Elementor/TableWidget.php:132
+#: app/Integrations/Elementor/TableWidget.php:220
+msgid "No"
+msgstr "خیر"
+
+#: app/Integrations/Elementor/TableWidget.php:139
+msgid "Table / site default"
+msgstr "پیش‌فرض جدول یا سایت"
+
+#: app/Integrations/Elementor/TableWidget.php:143
+msgid "Style preset"
+msgstr "پیش‌طرح ظاهر"
+
+#: app/Integrations/Elementor/TableWidget.php:147
+msgid "Preset"
+msgstr "پیش‌طرح"
+
+#: app/Integrations/Elementor/TableWidget.php:151
+msgid "Start from a preset, then fine-tune below. Empty fields keep the preset value."
+msgstr "از یک پیش‌طرح شروع کنید و پایین‌تر جزئیات را تنظیم کنید. فیلدهای خالی مقدار پیش‌طرح را نگه می‌دارند."
+
+#: app/Integrations/Elementor/TableWidget.php:167
+msgid "Header typography (Elementor)"
+msgstr "تایپوگرافی سرستون (المنتور)"
+
+#: app/Integrations/Elementor/TableWidget.php:175
+msgid "Body typography (Elementor)"
+msgstr "تایپوگرافی بدنه (المنتور)"
+
+#: app/Integrations/Elementor/TableWidget.php:210
+#: app/Integrations/Elementor/TableWidget.php:218
+msgid "Default"
+msgstr "پیش‌فرض"
+
+#: app/Integrations/Elementor/TableWidget.php:231
+msgid "Use \"selector\" to target this table, e.g. selector td { font-weight: 600; }"
+msgstr "برای هدف گرفتن همین جدول از «selector» استفاده کنید؛ مثلاً selector td { font-weight: 600; }"
+
+#: app/Integrations/Elementor/TableWidget.php:246
+msgid "Add some rows in the \"Table data\" field."
+msgstr "چند ردیف در فیلد «داده‌های جدول» وارد کنید."
+
+#: app/Integrations/Elementor/TableWidget.php:270
+msgid "Select a TableX table in the widget settings."
+msgstr "در تنظیمات ویجت یک جدول جدولینو انتخاب کنید."
+
+#: app/Integrations/Elementor/TableWidget.php:275
+msgid "This table no longer exists."
+msgstr "این جدول دیگر وجود ندارد."
+
+#: app/Services/Design/DesignSchema.php:25
+msgid "Start"
+msgstr "ابتدا"
+
+#: app/Services/Design/DesignSchema.php:26
+msgid "Center"
+msgstr "وسط"
+
+#: app/Services/Design/DesignSchema.php:27
+msgid "End"
+msgstr "انتها"
+
+#: app/Services/Design/DesignSchema.php:31
+msgid "Colors"
+msgstr "رنگ‌ها"
+
+#: app/Services/Design/DesignSchema.php:33
+msgid "Accent"
+msgstr "رنگ اصلی"
+
+#: app/Services/Design/DesignSchema.php:34
+msgid "Header background"
+msgstr "پس‌زمینه سرستون"
+
+#: app/Services/Design/DesignSchema.php:35
+msgid "Header text"
+msgstr "متن سرستون"
+
+#: app/Services/Design/DesignSchema.php:36
+msgid "Body background"
+msgstr "پس‌زمینه بدنه"
+
+#: app/Services/Design/DesignSchema.php:37
+msgid "Body text"
+msgstr "متن بدنه"
+
+#: app/Services/Design/DesignSchema.php:38
+msgid "Stripe background"
+msgstr "پس‌زمینه ردیف‌های راه‌راه"
+
+#: app/Services/Design/DesignSchema.php:39
+msgid "Hover background"
+msgstr "پس‌زمینه هاور"
+
+#: app/Services/Design/DesignSchema.php:40
+msgid "Border color"
+msgstr "رنگ حاشیه"
+
+#: app/Services/Design/DesignSchema.php:41
+msgid "Link color"
+msgstr "رنگ لینک"
+
+#: app/Services/Design/DesignSchema.php:45
+msgid "Typography"
+msgstr "تایپوگرافی"
+
+#: app/Services/Design/DesignSchema.php:50
+msgid "Font"
+msgstr "فونت"
+
+#: app/Services/Design/DesignSchema.php:52
+msgid "Theme font"
+msgstr "فونت قالب"
+
+#: app/Services/Design/DesignSchema.php:53
+msgid "Vazirmatn (if installed by your theme)"
+msgstr "وزیرمتن (اگر قالب شما آن را دارد)"
+
+#: app/Services/Design/DesignSchema.php:54
+msgid "System UI"
+msgstr "فونت سیستم"
+
+#: app/Services/Design/DesignSchema.php:55
+msgid "Serif"
+msgstr "سریف"
+
+#: app/Services/Design/DesignSchema.php:56
+msgid "Monospace"
+msgstr "تک‌فاصله"
+
+#: app/Services/Design/DesignSchema.php:59
+msgid "Body size"
+msgstr "اندازه متن بدنه"
+
+#: app/Services/Design/DesignSchema.php:60
+msgid "Header size"
+msgstr "اندازه متن سرستون"
+
+#: app/Services/Design/DesignSchema.php:64
+msgid "Header weight"
+msgstr "ضخامت متن سرستون"
+
+#: app/Services/Design/DesignSchema.php:67
+msgid "Line height"
+msgstr "فاصله خطوط"
+
+#: app/Services/Design/DesignSchema.php:68
+msgid "Body alignment"
+msgstr "چینش بدنه"
+
+#: app/Services/Design/DesignSchema.php:69
+msgid "Header alignment"
+msgstr "چینش سرستون"
+
+#: app/Services/Design/DesignSchema.php:73
+msgid "Header case"
+msgstr "حالت حروف سرستون"
+
+#: app/Services/Design/DesignSchema.php:75
+msgid "Normal"
+msgstr "عادی"
+
+#: app/Services/Design/DesignSchema.php:76
+msgid "UPPERCASE"
+msgstr "حروف بزرگ"
+
+#: app/Services/Design/DesignSchema.php:82
+msgid "Layout & borders"
+msgstr "چیدمان و حاشیه‌ها"
+
+#: app/Services/Design/DesignSchema.php:87
+msgid "Row layout"
+msgstr "چیدمان ردیف‌ها"
+
+#: app/Services/Design/DesignSchema.php:89
+msgid "Standard"
+msgstr "استاندارد"
+
+#: app/Services/Design/DesignSchema.php:90
+msgid "Floating rows"
+msgstr "ردیف‌های شناور"
+
+#: app/Services/Design/DesignSchema.php:91
+msgid "Boxed cells"
+msgstr "خانه‌های جعبه‌ای"
+
+#: app/Services/Design/DesignSchema.php:92
+msgid "Minimal lines"
+msgstr "خطوط مینیمال"
+
+#: app/Services/Design/DesignSchema.php:98
+msgid "Header style"
+msgstr "سبک سرستون"
+
+#: app/Services/Design/DesignSchema.php:100
+msgid "Gradient"
+msgstr "گرادیان"
+
+#: app/Services/Design/DesignSchema.php:101
+msgid "Solid"
+msgstr "توپُر"
+
+#: app/Services/Design/DesignSchema.php:102
+msgid "Soft tint"
+msgstr "رنگ ملایم"
+
+#: app/Services/Design/DesignSchema.php:103
+msgid "Underline"
+msgstr "زیرخط"
+
+#: app/Services/Design/DesignSchema.php:106
+msgid "Cell padding (vertical)"
+msgstr "فاصله داخلی خانه (عمودی)"
+
+#: app/Services/Design/DesignSchema.php:107
+msgid "Cell padding (horizontal)"
+msgstr "فاصله داخلی خانه (افقی)"
+
+#: app/Services/Design/DesignSchema.php:108
+msgid "Corner radius"
+msgstr "گردی گوشه‌ها"
+
+#: app/Services/Design/DesignSchema.php:112
+msgid "Borders"
+msgstr "حاشیه‌ها"
+
+#: app/Services/Design/DesignSchema.php:114
+msgid "Between rows"
+msgstr "بین ردیف‌ها"
+
+#: app/Services/Design/DesignSchema.php:115
+msgid "All cells"
+msgstr "همه خانه‌ها"
+
+#: app/Services/Design/DesignSchema.php:116
+msgid "Outline only"
+msgstr "فقط دور جدول"
+
+#: app/Services/Design/DesignSchema.php:117
+#: app/Services/Design/DesignSchema.php:126
+#: app/Services/Design/DesignSchema.php:153
+msgid "None"
+msgstr "هیچ"
+
+#: app/Services/Design/DesignSchema.php:120
+msgid "Border width"
+msgstr "ضخامت حاشیه"
+
+#: app/Services/Design/DesignSchema.php:124
+msgid "Shadow"
+msgstr "سایه"
+
+#: app/Services/Design/DesignSchema.php:127
+msgid "Soft"
+msgstr "ملایم"
+
+#: app/Services/Design/DesignSchema.php:128
+msgid "Medium"
+msgstr "متوسط"
+
+#: app/Services/Design/DesignSchema.php:129
+msgid "Strong"
+msgstr "پررنگ"
+
+#: app/Services/Design/DesignSchema.php:135
+msgid "Width"
+msgstr "عرض"
+
+#: app/Services/Design/DesignSchema.php:137
+msgid "Full width"
+msgstr "تمام‌عرض"
+
+#: app/Services/Design/DesignSchema.php:138
+msgid "Fit content"
+msgstr "به اندازه محتوا"
+
+#: app/Services/Design/DesignSchema.php:144
+msgid "Effects"
+msgstr "جلوه‌ها"
+
+#: app/Services/Design/DesignSchema.php:149
+#: app/Views/admin/editor.php:129
+msgid "Row hover"
+msgstr "هاور ردیف"
+
+#: app/Services/Design/DesignSchema.php:151
+msgid "Highlight"
+msgstr "برجسته‌سازی"
+
+#: app/Services/Design/DesignSchema.php:152
+msgid "Accent bar"
+msgstr "نوار رنگی"
+
+#: app/Services/Design/DesignSchema.php:156
+msgid "Emphasize first column"
+msgstr "برجسته کردن ستون اول"
+
+#: app/Services/Design/DesignSchema.php:157
+msgid "Sticky header (with max height)"
+msgstr "سرستون چسبان (با حداکثر ارتفاع)"
+
+#: app/Services/Design/DesignSchema.php:158
+msgid "Max height (0 = none)"
+msgstr "حداکثر ارتفاع (۰ = بدون محدودیت)"
+
+#: app/Services/Design/DesignSchema.php:162
+#: app/Views/admin/editor.php:70
+#: app/Views/admin/settings.php:39
+msgid "Mobile"
+msgstr "موبایل"
+
+#: app/Services/Design/DesignSchema.php:167
+msgid "On small screens"
+msgstr "در صفحه‌های کوچک"
+
+#: app/Services/Design/DesignSchema.php:169
+msgid "Horizontal scroll"
+msgstr "اسکرول افقی"
+
+#: app/Services/Design/DesignSchema.php:170
+msgid "Stack rows as cards"
+msgstr "نمایش ردیف‌ها به صورت کارت"
+
+#: app/Services/Design/DesignSchema.php:173
+msgid "Breakpoint"
+msgstr "نقطه شکست"
+
+#: app/Services/Design/DesignSchema.php:174
+msgid "Sticky first column when scrolling"
+msgstr "ستون اول هنگام اسکرول ثابت بماند"
+
+#: app/Services/Design/DesignSchema.php:178
+msgid "Custom CSS"
+msgstr "CSS سفارشی"
+
+#: app/Services/Design/DesignSchema.php:180
+msgid "CSS (use \"selector\" for this table)"
+msgstr "CSS (برای همین جدول از «selector» استفاده کنید)"
+
+#: app/Services/Design/Presets.php:26
+msgid "TableX Teal"
+msgstr "سبزآبی جدولینو"
+
+#: app/Services/Design/Presets.php:30
+msgid "Aqua Soft"
+msgstr "آبی ملایم"
+
+#: app/Services/Design/Presets.php:34
+msgid "Floating Rows"
+msgstr "ردیف‌های شناور"
+
+#: app/Services/Design/Presets.php:38
+msgid "Boxed Grid"
+msgstr "شبکه جعبه‌ای"
+
+#: app/Services/Design/Presets.php:42
+msgid "Editorial Lines"
+msgstr "خطوط مجله‌ای"
+
+#: app/Services/Design/Presets.php:46
+msgid "Indigo"
+msgstr "نیلی"
+
+#: app/Services/Design/Presets.php:50
+msgid "Ocean"
+msgstr "اقیانوس"
+
+#: app/Services/Design/Presets.php:54
+msgid "Emerald"
+msgstr "زمردی"
+
+#: app/Services/Design/Presets.php:58
+msgid "Sunset"
+msgstr "غروب"
+
+#: app/Services/Design/Presets.php:62
+#: assets/admin/editor.js:86
+msgid "Comparison"
+msgstr "مقایسه"
+
+#: app/Services/Design/Presets.php:66
+msgid "Minimal"
+msgstr "مینیمال"
+
+#: app/Services/Design/Presets.php:70
+msgid "Deep Sea (dark)"
+msgstr "اعماق دریا (تیره)"
+
+#: app/Services/Design/Presets.php:85
+msgid "Midnight (dark)"
+msgstr "نیمه‌شب (تیره)"
+
+#: app/Services/Design/Presets.php:99
+msgid "Paper"
+msgstr "کاغذی"
+
+#: app/Services/Design/Presets.php:103
+msgid "Compact data"
+msgstr "داده فشرده"
+
+#: app/Services/Design/Presets.php:107
+msgid "TablePress Classic"
+msgstr "کلاسیک TablePress"
+
+#: app/Services/Editor/TableEditor.php:98
+msgid "Untitled table"
+msgstr "جدول بدون عنوان"
+
+#: app/Services/Editor/TableEditor.php:137
+msgid "This table was changed by someone else (or by a sync) since you opened it. Reload to see the latest version."
+msgstr "این جدول پس از باز کردن شما توسط فرد دیگری (یا یک همگام‌سازی) تغییر کرده است. برای دیدن آخرین نسخه صفحه را دوباره بارگذاری کنید."
+
+#. translators: %s: table title
+#: app/Services/Editor/TableEditor.php:202
+#, php-format
+msgid "%s (copy)"
+msgstr "%s (کپی)"
+
+#: app/Services/Editor/TableEditor.php:240
+msgid "Revision not found."
+msgstr "نسخه پیدا نشد."
+
+#: app/Services/Editor/TableEditor.php:244
+msgid "Revision data is unreadable."
+msgstr "داده‌های این نسخه خوانا نیست."
+
+#: app/Services/Editor/TableEditor.php:417
+msgid "Table data must be a non-empty list of rows."
+msgstr "داده‌های جدول باید فهرستی غیرخالی از ردیف‌ها باشد."
+
+#: app/Services/Html/HtmlTableParser.php:28
+#: app/Services/Html/HtmlTableParser.php:42
+msgid "No <table> element was found in the HTML."
+msgstr "هیچ تگ <table> در HTML پیدا نشد."
+
+#: app/Services/Html/HtmlTableParser.php:31
+msgid "The PHP DOM extension is required to import HTML."
+msgstr "برای درون‌ریزی HTML، افزونه DOM در PHP لازم است."
+
+#: app/Services/Html/HtmlTableParser.php:71
+msgid "The table has no rows."
+msgstr "جدول هیچ ردیفی ندارد."
+
+#: app/Services/Import/ImportManager.php:70
+msgid "This table has already been imported. Use sync to update it."
+msgstr "این جدول قبلاً درون‌ریزی شده است. برای به‌روزرسانی از همگام‌سازی استفاده کنید."
+
+#: app/Services/Import/ImportManager.php:197
+msgid "Only failed or cancelled jobs can be retried."
+msgstr "فقط کارهای ناموفق یا لغوشده قابل تلاش دوباره هستند."
+
+#: app/Services/Sync/SyncManager.php:120
+msgid "Both the source and the TableX copy changed. Choose which content to keep."
+msgstr "هم منبع و هم نسخه جدولینو تغییر کرده‌اند. انتخاب کنید کدام محتوا بماند."
+
+#. translators: %s: table ID
+#: app/Sources/TablePress/TablePressAdapter.php:150
+#, php-format
+msgid "TablePress table \"%s\" was not found."
+msgstr "جدول «%s» در TablePress پیدا نشد."
+
+#: app/Sources/TablePress/TablePressAdapter.php:176
+msgid "TablePress reports this table as corrupted (invalid JSON). It cannot be imported without data loss."
+msgstr "TablePress این جدول را خراب گزارش می‌کند (JSON نامعتبر). درون‌ریزی آن بدون از دست رفتن داده ممکن نیست."
+
+#: app/Sources/TablePress/TablePressAdapter.php:270
+msgid "The TablePress post for this table is missing."
+msgstr "نوشته TablePress مربوط به این جدول وجود ندارد."
+
+#. translators: %s: JSON error
+#: app/Sources/TablePress/TablePressAdapter.php:274
+#, php-format
+msgid "Table data is not valid JSON (%s). Nothing was imported."
+msgstr "داده‌های جدول JSON معتبر نیست (%s). چیزی درون‌ریزی نشد."
+
+#: app/Views/admin/editor.php:16
+msgid "Add New Table"
+msgstr "افزودن جدول جدید"
+
+#: app/Views/admin/editor.php:21
+msgid "Create a new table"
+msgstr "ساخت جدول جدید"
+
+#: app/Views/admin/editor.php:22
+msgid "Pick a starting point and a style. Everything can be changed later in the editor and the Design Studio."
+msgstr "یک نقطه شروع و یک ظاهر انتخاب کنید. همه چیز را بعداً در ویرایشگر و استودیوی طراحی می‌توانید تغییر دهید."
+
+#: app/Views/admin/editor.php:27
+msgid "Start from"
+msgstr "شروع از"
+
+#: app/Views/admin/editor.php:28
+msgid "Templates"
+msgstr "قالب‌ها"
+
+#: app/Views/admin/editor.php:33
+msgid "Choose a style"
+msgstr "انتخاب ظاهر"
+
+#: app/Views/admin/editor.php:38
+msgid "Name it"
+msgstr "نام‌گذاری"
+
+#: app/Views/admin/editor.php:40
+msgid "e.g. Best WordPress hosting 2026"
+msgstr "مثلاً بهترین هاست وردپرس ۲۰۲۶"
+
+#: app/Views/admin/editor.php:40
+#: app/Views/admin/editor.php:50
+msgid "Table title"
+msgstr "عنوان جدول"
+
+#: app/Views/admin/editor.php:41
+#: app/Views/admin/settings.php:99
+msgid "Create table"
+msgstr "ساخت جدول"
+
+#: app/Views/admin/editor.php:51
+msgid "Click to copy"
+msgstr "برای کپی کلیک کنید"
+
+#: app/Views/admin/editor.php:53
+msgid "Save"
+msgstr "ذخیره"
+
+#: app/Views/admin/editor.php:58
+msgid "Content"
+msgstr "محتوا"
+
+#: app/Views/admin/editor.php:59
+msgid "Design Studio"
+msgstr "استودیوی طراحی"
+
+#: app/Views/admin/editor.php:67
+#: app/Views/admin/settings.php:36
+msgid "Preview width"
+msgstr "عرض پیش‌نمایش"
+
+#: app/Views/admin/editor.php:68
+#: app/Views/admin/settings.php:37
+msgid "Desktop"
+msgstr "دسکتاپ"
+
+#: app/Views/admin/editor.php:69
+#: app/Views/admin/settings.php:38
+msgid "Tablet"
+msgstr "تبلت"
+
+#: app/Views/admin/editor.php:75
+msgid "Design changes are saved automatically. The preview uses the exact same renderer as your site."
+msgstr "تغییرات طراحی خودکار ذخیره می‌شوند. پیش‌نمایش دقیقاً با همان موتور نمایش سایت شما ساخته می‌شود."
+
+#: app/Views/admin/editor.php:81
+msgid "Table tools"
+msgstr "ابزارهای جدول"
+
+#: app/Views/admin/editor.php:87
+msgid "+ Row above"
+msgstr "+ ردیف بالا"
+
+#: app/Views/admin/editor.php:88
+msgid "+ Row below"
+msgstr "+ ردیف پایین"
+
+#: app/Views/admin/editor.php:89
+msgid "− Row"
+msgstr "− ردیف"
+
+#: app/Views/admin/editor.php:90
+msgid "Move rows up"
+msgstr "انتقال ردیف‌ها به بالا"
+
+#: app/Views/admin/editor.php:91
+msgid "Move rows down"
+msgstr "انتقال ردیف‌ها به پایین"
+
+#: app/Views/admin/editor.php:94
+msgid "+ Col left"
+msgstr "+ ستون چپ"
+
+#: app/Views/admin/editor.php:95
+msgid "+ Col right"
+msgstr "+ ستون راست"
+
+#: app/Views/admin/editor.php:96
+msgid "− Col"
+msgstr "− ستون"
+
+#: app/Views/admin/editor.php:97
+msgid "Move columns left"
+msgstr "انتقال ستون‌ها به چپ"
+
+#: app/Views/admin/editor.php:98
+msgid "Move columns right"
+msgstr "انتقال ستون‌ها به راست"
+
+#: app/Views/admin/editor.php:101
+msgid "Hide/show rows"
+msgstr "پنهان/نمایش ردیف‌ها"
+
+#: app/Views/admin/editor.php:102
+msgid "Hide/show cols"
+msgstr "پنهان/نمایش ستون‌ها"
+
+#: app/Views/admin/editor.php:103
+msgid "Merge"
+msgstr "ادغام"
+
+#: app/Views/admin/editor.php:104
+msgid "Unmerge"
+msgstr "جدا کردن"
+
+#: app/Views/admin/editor.php:107
+#: assets/admin/admin.js:146
+msgid "Preview"
+msgstr "پیش‌نمایش"
+
+#: app/Views/admin/editor.php:108
+#: assets/admin/editor.js:662
+msgid "Revisions"
+msgstr "نسخه‌ها"
+
+#: app/Views/admin/editor.php:109
+msgid "Export CSV"
+msgstr "خروجی CSV"
+
+#: app/Views/admin/editor.php:110
+#: assets/admin/editor.js:680
+msgid "Export HTML"
+msgstr "خروجی HTML"
+
+#: app/Views/admin/editor.php:111
+msgid "Duplicate"
+msgstr "تکثیر"
+
+#: app/Views/admin/editor.php:116
+msgid "Table cells. Arrow keys move, Enter edits, Ctrl+V pastes from spreadsheets."
+msgstr "خانه‌های جدول. با کلیدهای جهت جابه‌جا شوید، با Enter ویرایش کنید و با Ctrl+V از اکسل پیست کنید."
+
+#: app/Views/admin/editor.php:118
+msgid "Cell content"
+msgstr "محتوای خانه"
+
+#: app/Views/admin/editor.php:119
+msgid "Table cells. Arrow keys move, type to edit, Ctrl+V pastes from spreadsheets."
+msgstr "خانه‌های جدول. با کلیدهای جهت جابه‌جا شوید، برای ویرایش تایپ کنید و با Ctrl+V از اکسل پیست کنید."
+
+#: app/Views/admin/editor.php:123
+msgid "Description"
+msgstr "توضیحات"
+
+#: app/Views/admin/editor.php:125
+msgid "Structure"
+msgstr "ساختار"
+
+#: app/Views/admin/editor.php:127
+msgid "Footer rows"
+msgstr "ردیف‌های پاورقی"
+
+#: app/Views/admin/editor.php:130
+msgid "Horizontal scrolling"
+msgstr "اسکرول افقی"
+
+#: app/Views/admin/editor.php:131
+msgid "Show title"
+msgstr "نمایش عنوان"
+
+#: app/Views/admin/editor.php:132
+msgid "Title position"
+msgstr "جایگاه عنوان"
+
+#: app/Views/admin/editor.php:132
+#: app/Views/admin/editor.php:134
+msgid "Above"
+msgstr "بالا"
+
+#: app/Views/admin/editor.php:132
+#: app/Views/admin/editor.php:134
+msgid "Below"
+msgstr "پایین"
+
+#: app/Views/admin/editor.php:133
+msgid "Show description"
+msgstr "نمایش توضیحات"
+
+#: app/Views/admin/editor.php:134
+msgid "Description position"
+msgstr "جایگاه توضیحات"
+
+#: app/Views/admin/editor.php:135
+msgid "Extra CSS classes"
+msgstr "کلاس‌های CSS اضافه"
+
+#: app/Views/admin/editor.php:136
+msgid "Interactive features (stored for an upcoming release)"
+msgstr "امکانات تعاملی (برای نسخه‌های بعدی ذخیره می‌شود)"
+
+#: app/Views/admin/editor.php:137
+msgid "Enable interactive features"
+msgstr "فعال‌سازی امکانات تعاملی"
+
+#: app/Views/admin/editor.php:138
+msgid "Sorting"
+msgstr "مرتب‌سازی"
+
+#: app/Views/admin/editor.php:139
+msgid "Search"
+msgstr "جستجو"
+
+#: app/Views/admin/editor.php:140
+msgid "Pagination"
+msgstr "صفحه‌بندی"
+
+#: app/Views/admin/editor.php:141
+msgid "Rows per page"
+msgstr "ردیف در هر صفحه"
+
+#: app/Views/admin/editor.php:142
+msgid "Shortcuts: Enter edit · Shift+Enter new line · Tab next · Del clear · Ctrl+C/V copy/paste (Excel, Sheets) · Ctrl+Z/Y · Ctrl+S save"
+msgstr "میان‌برها: Enter ویرایش · Shift+Enter خط جدید · Tab خانه بعد · Del پاک کردن · Ctrl+C/V کپی و پیست (اکسل، شیت) · Ctrl+Z/Y · Ctrl+S ذخیره"
+
+#: app/Views/admin/editor.php:147
+#: app/Views/admin/import.php:60
+msgid "Close"
+msgstr "بستن"
+
+#: app/Views/admin/import.php:12
+#: app/Views/admin/tables.php:14
+msgid "Import from TablePress"
+msgstr "درون‌ریزی از TablePress"
+
+#: app/Views/admin/import.php:13
+msgid "TablePress data is only read, never modified. Every table is copied to a hidden staging area, validated cell by cell, and only then published."
+msgstr "داده‌های TablePress فقط خوانده می‌شوند و هرگز تغییر نمی‌کنند. هر جدول ابتدا در فضای موقت کپی، سپس خانه‌به‌خانه بررسی و در پایان منتشر می‌شود."
+
+#: app/Views/admin/import.php:19
+msgid "Resume"
+msgstr "ادامه"
+
+#: app/Views/admin/import.php:24
+msgid "Search tables…"
+msgstr "جستجوی جدول‌ها…"
+
+#: app/Views/admin/import.php:26
+msgid "After import:"
+msgstr "پس از درون‌ریزی:"
+
+#: app/Views/admin/import.php:28
+msgid "One-time import (independent copy)"
+msgstr "درون‌ریزی یک‌باره (نسخه مستقل)"
+
+#: app/Views/admin/import.php:29
+msgid "Manual sync"
+msgstr "همگام‌سازی دستی"
+
+#: app/Views/admin/import.php:30
+msgid "Automatic sync"
+msgstr "همگام‌سازی خودکار"
+
+#: app/Views/admin/import.php:33
+msgid "Import selected"
+msgstr "درون‌ریزی موارد انتخاب‌شده"
+
+#: app/Views/admin/import.php:34
+msgid "Stop"
+msgstr "توقف"
+
+#: app/Views/admin/import.php:45
+msgid "Select all"
+msgstr "انتخاب همه"
+
+#: app/Views/admin/import.php:46
+#: app/Views/admin/tables.php:20
+msgid "ID"
+msgstr "شناسه"
+
+#: app/Views/admin/import.php:47
+msgid "Name"
+msgstr "نام"
+
+#: app/Views/admin/import.php:48
+#: app/Views/admin/tables.php:22
+#: assets/admin/editor.js:641
+msgid "Size"
+msgstr "اندازه"
+
+#: app/Views/admin/import.php:49
+msgid "Data"
+msgstr "حجم"
+
+#: app/Views/admin/import.php:50
+msgid "Status"
+msgstr "وضعیت"
+
+#: app/Views/admin/import.php:51
+#: app/Views/admin/tables.php:25
+msgid "Actions"
+msgstr "عملیات"
+
+#: app/Views/admin/partials/header.php:23
+msgid "Installed version"
+msgstr "نسخه نصب‌شده"
+
+#. translators: %s: plugin version number
+#: app/Views/admin/partials/header.php:26
+#, php-format
+msgid "v%s"
+msgstr "نسخه %s"
+
+#: app/Views/admin/partials/header.php:30
+msgid "TableX sections"
+msgstr "بخش‌های جدولینو"
+
+#: app/Views/admin/settings.php:16
+msgid "Settings sections"
+msgstr "بخش‌های تنظیمات"
+
+#: app/Views/admin/settings.php:17
+#: app/Views/admin/settings.php:29
+msgid "Default design"
+msgstr "طراحی پیش‌فرض"
+
+#: app/Views/admin/settings.php:18
+#: app/Views/admin/settings.php:50
+msgid "General"
+msgstr "عمومی"
+
+#: app/Views/admin/settings.php:19
+#: app/Views/admin/settings.php:68
+msgid "Rendering & performance"
+msgstr "نمایش و کارایی"
+
+#: app/Views/admin/settings.php:20
+msgid "HTML tools"
+msgstr "ابزارهای HTML"
+
+#: app/Views/admin/settings.php:21
+msgid "About"
+msgstr "درباره"
+
+#: app/Views/admin/settings.php:30
+msgid "Applies to every table that has no design of its own. Changes save automatically."
+msgstr "روی همه جدول‌هایی که طراحی اختصاصی ندارند اعمال می‌شود. تغییرات خودکار ذخیره می‌شوند."
+
+#: app/Views/admin/settings.php:52
+msgid "TablePress compatibility"
+msgstr "سازگاری با TablePress"
+
+#: app/Views/admin/settings.php:52
+msgid "When TablePress is deactivated, keep [table id=…] shortcodes and TablePress Elementor widgets working with the imported copies."
+msgstr "وقتی TablePress غیرفعال است، شورت‌کدهای [table id=…] و ویجت‌های المنتور TablePress با نسخه‌های درون‌ریزی‌شده کار کنند."
+
+#: app/Views/admin/settings.php:56
+msgid "Revisions kept per table"
+msgstr "تعداد نسخه‌های نگه‌داری‌شده برای هر جدول"
+
+#: app/Views/admin/settings.php:56
+msgid "A revision is stored before every save, sync and restore. Older ones are removed."
+msgstr "پیش از هر ذخیره، همگام‌سازی و بازگردانی یک نسخه ذخیره می‌شود. نسخه‌های قدیمی‌تر حذف می‌شوند."
+
+#: app/Views/admin/settings.php:60
+msgid "Delete all TableX data when the plugin is deleted"
+msgstr "حذف همه داده‌های جدولینو هنگام حذف افزونه"
+
+#: app/Views/admin/settings.php:60
+msgid "Off by default. TablePress data is never touched."
+msgstr "به‌صورت پیش‌فرض خاموش است. داده‌های TablePress هرگز دست نمی‌خورند."
+
+#: app/Views/admin/settings.php:70
+msgid "Convert line breaks in cells"
+msgstr "تبدیل شکست خط در خانه‌ها"
+
+#: app/Views/admin/settings.php:70
+msgid "Line breaks typed in a cell are shown as new lines (same as TablePress)."
+msgstr "خط‌های جدید داخل خانه به همان شکل نمایش داده می‌شوند (مثل TablePress)."
+
+#: app/Views/admin/settings.php:74
+msgid "Run shortcodes inside cells"
+msgstr "اجرای شورت‌کد داخل خانه‌ها"
+
+#: app/Views/admin/settings.php:74
+msgid "Tables with shortcodes are never cached, so their output stays current."
+msgstr "جدول‌های دارای شورت‌کد هیچ‌وقت کش نمی‌شوند تا خروجی‌شان همیشه به‌روز بماند."
+
+#: app/Views/admin/settings.php:78
+msgid "Cache rendered tables"
+msgstr "کش کردن جدول‌های نمایش‌داده‌شده"
+
+#: app/Views/admin/settings.php:78
+msgid "Stores the finished HTML of each table. The cache refreshes itself whenever a table or a design changes."
+msgstr "HTML نهایی هر جدول ذخیره می‌شود و با هر تغییر جدول یا طراحی خودکار تازه می‌شود."
+
+#: app/Views/admin/settings.php:82
+msgid "Clear table cache"
+msgstr "پاک کردن کش جدول‌ها"
+
+#: app/Views/admin/settings.php:82
+msgid "Rarely needed. Use it after changing theme CSS that affects tables."
+msgstr "به‌ندرت لازم است. پس از تغییر CSS قالب که روی جدول‌ها اثر دارد از آن استفاده کنید."
+
+#: app/Views/admin/settings.php:83
+msgid "Clear cache"
+msgstr "پاک کردن کش"
+
+#: app/Views/admin/settings.php:85
+msgid "Front-end CSS loads only on pages that contain a table. No JavaScript is added to your site."
+msgstr "CSS نمایش فقط در صفحه‌هایی که جدول دارند بارگذاری می‌شود. هیچ جاوااسکریپتی به سایت شما اضافه نمی‌شود."
+
+#: app/Views/admin/settings.php:92
+msgid "Create a table from HTML"
+msgstr "ساخت جدول از HTML"
+
+#: app/Views/admin/settings.php:93
+msgid "Paste the HTML of a <table> (from a website, Word, or an old post). Header, footer, merged cells, links and images are kept."
+msgstr "کد HTML یک <table> را (از یک سایت، ورد یا یک نوشته قدیمی) پیست کنید. سرستون، پاورقی، خانه‌های ادغام‌شده، لینک‌ها و تصاویر حفظ می‌شوند."
+
+#: app/Views/admin/settings.php:95
+#: app/Views/admin/tables.php:21
+msgid "Title"
+msgstr "عنوان"
+
+#: app/Views/admin/settings.php:97
+msgid "HTML code"
+msgstr "کد HTML"
+
+#: app/Views/admin/settings.php:100
+msgid "To get the HTML of an existing table, open it and use \"Export HTML\" in the editor."
+msgstr "برای گرفتن HTML یک جدول موجود، آن را باز کنید و در ویرایشگر روی «خروجی HTML» بزنید."
+
+#: app/Views/admin/settings.php:106
+msgid "About TableX"
+msgstr "درباره جدولینو"
+
+#. translators: %s: author name
+#: app/Views/admin/settings.php:112
+#, php-format
+msgid "Made by %s."
+msgstr "ساخته‌شده توسط %s."
+
+#: app/Views/admin/tables.php:23
+msgid "Shortcode"
+msgstr "شورت‌کد"
+
+#: app/Views/admin/tables.php:24
+msgid "Source / Sync"
+msgstr "منبع / همگام‌سازی"
+
+#. translators: %d: import job number
+#: assets/admin/admin.js:71
+#, js-format
+msgid "Job #%d"
+msgstr "کار شماره %d"
+
+#. translators: %s: checksum
+#: assets/admin/admin.js:76
+#, js-format
+msgid "Source SHA-256: %s"
+msgstr "SHA-256 منبع: %s"
+
+#. translators: %s: checksum
+#: assets/admin/admin.js:78
+#, js-format
+msgid "TableX SHA-256: %s"
+msgstr "SHA-256 جدولینو: %s"
+
+#. translators: %d: number of cells
+#: assets/admin/admin.js:87
+#, js-format
+msgid "(%d cells differ)"
+msgstr "(%d خانه متفاوت است)"
+
+#. translators: %1$d: row number, %2$d: column number
+#: assets/admin/admin.js:92
+#, js-format
+msgid "Row %1$d, column %2$d"
+msgstr "ردیف %1$d، ستون %2$d"
+
+#. translators: %d: row number
+#: assets/admin/admin.js:94
+#, js-format
+msgid "Row %d"
+msgstr "ردیف %d"
+
+#. translators: %s: sync mode
+#: assets/admin/admin.js:136
+#, js-format
+msgid "(%s sync)"
+msgstr "(همگام‌سازی %s)"
+
+#: assets/admin/admin.js:148
+msgid "Report"
+msgstr "گزارش"
+
+#: assets/admin/admin.js:151
+#: assets/admin/admin.js:357
+msgid "Sync now"
+msgstr "همگام‌سازی اکنون"
+
+#: assets/admin/admin.js:153
+msgid "Retry"
+msgstr "تلاش دوباره"
+
+#: assets/admin/admin.js:184
+msgid "TablePress:"
+msgstr "TablePress:"
+
+#. translators: %1$d: number of tables, %2$s: TablePress version, %3$s: table scheme version, %4$s: how TablePress is read
+#: assets/admin/admin.js:186
+#, js-format
+msgid "%1$d tables · v%2$s · scheme %3$s · %4$s"
+msgstr "%1$d جدول · نسخه %2$s · ساختار %3$s · %4$s"
+
+#: assets/admin/admin.js:186
+msgid "active (official API)"
+msgstr "فعال (API رسمی)"
+
+#: assets/admin/admin.js:186
+msgid "inactive (read-only direct adapter)"
+msgstr "غیرفعال (خواندن مستقیم و فقط‌خواندنی)"
+
+#: assets/admin/admin.js:192
+#: assets/admin/admin.js:215
+#: assets/admin/admin.js:320
+#: assets/admin/admin.js:338
+#: assets/admin/editor.js:155
+#: assets/admin/editor.js:191
+#: assets/admin/editor.js:631
+#: assets/admin/editor.js:639
+#: assets/admin/editor.js:653
+#: assets/admin/editor.js:667
+#: assets/admin/editor.js:675
+#: assets/admin/editor.js:709
+#: assets/admin/editor.js:751
+#: assets/admin/editor.js:759
+#: assets/admin/editor.js:777
+msgid "Something went wrong. Reload the page and try again."
+msgstr "مشکلی پیش آمد. صفحه را دوباره بارگذاری کنید و دوباره امتحان کنید."
+
+#. translators: %d: number of jobs
+#: assets/admin/admin.js:206
+#, js-format
+msgid "%d unfinished import job(s)."
+msgstr "%d کار درون‌ریزی نیمه‌تمام."
+
+#. translators: %d: number of rows
+#: assets/admin/admin.js:227
+#, js-format
+msgid "Showing the first %d rows (raw cell content shown as text)."
+msgstr "نمایش %d ردیف اول (محتوای خام خانه‌ها به صورت متن)."
+
+#. translators: %s: list of option names
+#: assets/admin/admin.js:231
+#, js-format
+msgid "Kept verbatim, not yet mapped: %s"
+msgstr "بدون تغییر نگه داشته شد و هنوز نگاشت نشده: %s"
+
+#: assets/admin/admin.js:343
+msgid "Sync mode"
+msgstr "حالت همگام‌سازی"
+
+#: assets/admin/admin.js:355
+msgid "Edit"
+msgstr "ویرایش"
+
+#: assets/admin/admin.js:360
+msgid "Delete"
+msgstr "حذف"
+
+#: assets/admin/design-studio.js:42
+msgid "Design presets"
+msgstr "پیش‌طرح‌های طراحی"
+
+#. translators: %s: preset name
+#: assets/admin/design-studio.js:47
+#, js-format
+msgid "Site default (%s)"
+msgstr "پیش‌فرض سایت (%s)"
+
+#: assets/admin/design-studio.js:57
+msgid "Apply this preset and reset your custom changes?"
+msgstr "این پیش‌طرح اعمال شود و تغییرات سفارشی شما بازنشانی شود؟"
+
+#: assets/admin/design-studio.js:63
+msgid "Delete preset"
+msgstr "حذف پیش‌طرح"
+
+#. translators: %s: preset name
+#: assets/admin/design-studio.js:67
+#, js-format
+msgid "Delete the preset \"%s\"? Tables using it fall back to the default."
+msgstr "پیش‌طرح «%s» حذف شود؟ جدول‌هایی که از آن استفاده می‌کنند به پیش‌فرض برمی‌گردند."
+
+#: assets/admin/design-studio.js:78
+msgid "Save as preset"
+msgstr "ذخیره به عنوان پیش‌طرح"
+
+#: assets/admin/design-studio.js:80
+msgid "Preset name"
+msgstr "نام پیش‌طرح"
+
+#: assets/admin/design-studio.js:88
+msgid "Reset customizations"
+msgstr "بازنشانی تغییرات سفارشی"
+
+#: assets/admin/design-studio.js:110
+msgid "Reset to preset"
+msgstr "بازگشت به مقدار پیش‌طرح"
+
+#: assets/admin/design-studio.js:139
+msgid "selector td { font-weight: 600; }"
+msgstr "selector td { font-weight: 600; }"
+
+#: assets/admin/design-studio.js:150
+msgid "Style presets"
+msgstr "پیش‌طرح‌های ظاهر"
+
+#: assets/admin/design-studio.js:153
+msgid "Customize"
+msgstr "سفارشی‌سازی"
+
+#: assets/admin/editor.js:85
+msgid "Blank table"
+msgstr "جدول خالی"
+
+#: assets/admin/editor.js:85
+msgid "Start empty with any size"
+msgstr "شروع خالی با هر اندازه"
+
+#: assets/admin/editor.js:86
+msgid "Compare products or services"
+msgstr "مقایسه محصولات یا خدمات"
+
+#: assets/admin/editor.js:87
+msgid "Pricing"
+msgstr "قیمت‌گذاری"
+
+#: assets/admin/editor.js:87
+msgid "Plans, prices and features"
+msgstr "پلن‌ها، قیمت‌ها و امکانات"
+
+#: assets/admin/editor.js:88
+msgid "Specifications"
+msgstr "مشخصات فنی"
+
+#: assets/admin/editor.js:88
+msgid "Two-column spec sheet"
+msgstr "برگه مشخصات دوستونه"
+
+#: assets/admin/editor.js:89
+msgid "Schedule"
+msgstr "برنامه زمانی"
+
+#: assets/admin/editor.js:89
+msgid "Weekly timetable"
+msgstr "برنامه هفتگی"
+
+#: assets/admin/editor.js:90
+msgid "Import CSV"
+msgstr "درون‌ریزی CSV"
+
+#: assets/admin/editor.js:90
+msgid "UTF-8 CSV or TSV file"
+msgstr "فایل CSV یا TSV با کدگذاری UTF-8"
+
+#: assets/admin/editor.js:91
+msgid "Paste from Excel"
+msgstr "پیست از اکسل"
+
+#: assets/admin/editor.js:91
+msgid "Paste cells from Excel or Sheets"
+msgstr "پیست خانه‌ها از اکسل یا گوگل‌شیت"
+
+#: assets/admin/editor.js:92
+msgid "From HTML"
+msgstr "از HTML"
+
+#: assets/admin/editor.js:92
+msgid "Paste the code of an HTML table"
+msgstr "کد یک جدول HTML را پیست کنید"
+
+#: assets/admin/editor.js:101
+msgid "Rows"
+msgstr "ردیف‌ها"
+
+#: assets/admin/editor.js:102
+msgid "Columns"
+msgstr "ستون‌ها"
+
+#. translators: %1$d: rows, %2$d: columns
+#: assets/admin/editor.js:116
+#, js-format
+msgid "%1$d rows × %2$d columns"
+msgstr "%1$d ردیف × %2$d ستون"
+
+#: assets/admin/editor.js:123
+msgid "<table><thead><tr><th>…</th></tr></thead><tbody><tr><td>…</td></tr></tbody></table>"
+msgstr "<table><thead><tr><th>…</th></tr></thead><tbody><tr><td>…</td></tr></tbody></table>"
+
+#: assets/admin/editor.js:125
+msgid "Copy cells in Excel / Google Sheets and paste here (Ctrl+V)"
+msgstr "خانه‌ها را در اکسل یا گوگل‌شیت کپی کنید و اینجا پیست کنید (Ctrl+V)"
+
+#: assets/admin/editor.js:170
+msgid "Choose a CSV file first."
+msgstr "ابتدا یک فایل CSV انتخاب کنید."
+
+#: assets/admin/editor.js:176
+msgid "Paste some cells first."
+msgstr "ابتدا چند خانه پیست کنید."
+
+#: assets/admin/editor.js:182
+msgid "Creating…"
+msgstr "در حال ساخت…"
+
+#: assets/admin/editor.js:186
+#: assets/admin/settings.js:117
+msgid "Paste HTML that contains a <table> element."
+msgstr "HTML‌ای پیست کنید که تگ <table> داشته باشد."
+
+#: assets/admin/editor.js:227
+msgid "● unsaved changes"
+msgstr "● تغییرات ذخیره‌نشده"
+
+#: assets/admin/editor.js:288
+msgid "A table needs at least one row."
+msgstr "جدول دست‌کم به یک ردیف نیاز دارد."
+
+#: assets/admin/editor.js:305
+msgid "A table needs at least one column."
+msgstr "جدول دست‌کم به یک ستون نیاز دارد."
+
+#: assets/admin/editor.js:338
+msgid "Merging keeps only the top-left cell content. Continue?"
+msgstr "با ادغام فقط محتوای خانه بالا-ابتدا حفظ می‌شود. ادامه می‌دهید؟"
+
+#. translators: %d: maximum number of cells
+#: assets/admin/editor.js:545
+#, js-format
+msgid "Pasting would exceed the editor limit of %d cells."
+msgstr "این پیست از سقف %d خانه ویرایشگر بیشتر می‌شود."
+
+#. translators: %1$d: rows, %2$d: columns
+#: assets/admin/editor.js:553
+#, js-format
+msgid "Pasted %1$d × %2$d (unsaved)"
+msgstr "%1$d × %2$d پیست شد (ذخیره‌نشده)"
+
+#: assets/admin/editor.js:575
+msgid "Shortcode copied"
+msgstr "شورت‌کد کپی شد"
+
+#. translators: %1$s: source plugin, %2$s: source table ID, %3$s: sync mode, %4$s: link status
+#: assets/admin/editor.js:588
+#, js-format
+msgid "Linked to %1$s table #%2$s (sync: %3$s, %4$s). Edits made here are detected as a conflict at the next sync; you will be asked which version to keep."
+msgstr "متصل به جدول شماره %2$s در %1$s (همگام‌سازی: %3$s، %4$s). تغییرات اینجا در همگام‌سازی بعدی به عنوان تعارض شناسایی می‌شوند و از شما پرسیده می‌شود کدام نسخه بماند."
+
+#. translators: %d: number of cells
+#: assets/admin/editor.js:592
+#, js-format
+msgid "Large table (%d cells): editing may be slow."
+msgstr "جدول بزرگ (%d خانه): ویرایش ممکن است کند باشد."
+
+#: assets/admin/editor.js:602
+#: assets/admin/editor.js:749
+#: assets/admin/settings.js:32
+msgid "Saving…"
+msgstr "در حال ذخیره…"
+
+#: assets/admin/editor.js:605
+msgid "Conflict: changed elsewhere"
+msgstr "تعارض: جای دیگری تغییر کرده است"
+
+#. translators: %d: HTTP status code
+#: assets/admin/editor.js:610
+#, js-format
+msgid "Error %d"
+msgstr "خطای %d"
+
+#. translators: %s: time
+#: assets/admin/editor.js:617
+#, js-format
+msgid "Saved at %s"
+msgstr "ذخیره شد در %s"
+
+#: assets/admin/editor.js:618
+msgid "Saved. Some HTML was removed by the security filter."
+msgstr "ذخیره شد. بخشی از HTML توسط فیلتر امنیتی حذف شد."
+
+#: assets/admin/editor.js:641
+msgid "Date (UTC)"
+msgstr "تاریخ (UTC)"
+
+#: assets/admin/editor.js:641
+msgid "Reason"
+msgstr "دلیل"
+
+#: assets/admin/editor.js:641
+msgid "Author"
+msgstr "نویسنده"
+
+#: assets/admin/editor.js:643
+msgid "No revisions yet. A revision is stored before every save and sync."
+msgstr "هنوز نسخه‌ای وجود ندارد. پیش از هر ذخیره و همگام‌سازی یک نسخه ذخیره می‌شود."
+
+#: assets/admin/editor.js:649
+msgid "Restore"
+msgstr "بازگردانی"
+
+#: assets/admin/editor.js:651
+msgid "You have unsaved changes that will be discarded. Continue?"
+msgstr "تغییرات ذخیره‌نشده‌ای دارید که از بین می‌روند. ادامه می‌دهید؟"
+
+#: assets/admin/editor.js:655
+msgid "Revision restored (the previous state was saved as a revision)"
+msgstr "نسخه بازگردانی شد (وضعیت قبلی به عنوان یک نسخه ذخیره شد)"
+
+#: assets/admin/editor.js:670
+#: assets/admin/editor.js:703
+msgid "Exported the last saved version (save first to include unsaved changes)"
+msgstr "آخرین نسخه ذخیره‌شده خروجی گرفته شد (برای شامل شدن تغییرات، ابتدا ذخیره کنید)"
+
+#: assets/admin/editor.js:681
+msgid "Copy the code below into any page or email, or download a standalone HTML file that includes the styles."
+msgstr "کد زیر را در هر صفحه یا ایمیلی کپی کنید، یا یک فایل HTML مستقل همراه با استایل‌ها دانلود کنید."
+
+#: assets/admin/editor.js:685
+msgid "Copy code"
+msgstr "کپی کد"
+
+#: assets/admin/editor.js:688
+msgid "Copied"
+msgstr "کپی شد"
+
+#: assets/admin/editor.js:694
+msgid "Download .html"
+msgstr "دانلود ‎.html"
+
+#: assets/admin/editor.js:707
+msgid "Duplicate the last saved version? Unsaved changes are not included."
+msgstr "از آخرین نسخه ذخیره‌شده کپی گرفته شود؟ تغییرات ذخیره‌نشده شامل نمی‌شوند."
+
+#: assets/admin/editor.js:751
+msgid "Design saved"
+msgstr "طراحی ذخیره شد"
+
+#: assets/admin/editor.js:775
+msgid "Loading…"
+msgstr "در حال بارگذاری…"
+
+#: assets/admin/settings.js:33
+msgid "Settings saved"
+msgstr "تنظیمات ذخیره شد"
+
+#: assets/admin/settings.js:33
+msgid "Could not save. Reload the page and try again."
+msgstr "ذخیره نشد. صفحه را دوباره بارگذاری کنید و دوباره امتحان کنید."
+
+#: assets/admin/settings.js:58
+msgid "Version"
+msgstr "نسخه"
+
+#: assets/admin/settings.js:59
+msgid "Database version"
+msgstr "نسخه پایگاه داده"
+
+#: assets/admin/settings.js:60
+msgid "WordPress"
+msgstr "وردپرس"
+
+#: assets/admin/settings.js:61
+msgid "PHP"
+msgstr "PHP"
+
+#: assets/admin/settings.js:62
+msgid "Tables"
+msgstr "جدول‌ها"
+
+#: assets/admin/settings.js:63
+msgid "TablePress"
+msgstr "TablePress"
+
+#: assets/admin/settings.js:63
+msgid "Active"
+msgstr "فعال"
+
+#: assets/admin/settings.js:63
+#: assets/admin/settings.js:64
+msgid "Not active"
+msgstr "غیرفعال"
+
+#: assets/admin/settings.js:64
+msgid "Elementor"
+msgstr "المنتور"
+
+#: assets/admin/settings.js:64
+msgid "Active (TableX widget available)"
+msgstr "فعال (ویجت جدولینو در دسترس است)"
+
+#: assets/admin/settings.js:73
+msgid "Could not load settings."
+msgstr "تنظیمات بارگذاری نشد."
+
+#. translators: %d: number of cache entries
+#: assets/admin/settings.js:112
+#, js-format
+msgid "Cache cleared (%d entries removed)."
+msgstr "کش پاک شد (%d مورد حذف شد)."
+
+#: assets/admin/settings.js:112
+msgid "Could not clear the cache."
+msgstr "کش پاک نشد."
+
+#: assets/admin/settings.js:119
+msgid "Creating table…"
+msgstr "در حال ساخت جدول…"
+
+#: assets/admin/settings.js:122
+msgid "Could not create the table."
+msgstr "جدول ساخته نشد."

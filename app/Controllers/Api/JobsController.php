@@ -8,13 +8,13 @@
  * POST /jobs/{id}/cancel
  * POST /jobs/{id}/retry
  *
- * @package Tablix
+ * @package TableX
  */
 
-namespace Tablix\Controllers\Api;
+namespace TableX\Controllers\Api;
 
-use Tablix\Models\ImportJob;
-use Tablix\Services\Import\ImportManager;
+use TableX\Models\ImportJob;
+use TableX\Services\Import\ImportManager;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -81,7 +81,7 @@ final class JobsController extends RestController {
 	/** @return array<string, mixed>|\WP_Error */
 	public function show( \WP_REST_Request $request ) {
 		$job = ImportJob::find( (int) $request['id'] );
-		return $job ? $job->to_public() : new \WP_Error( 'tablix_job_not_found', __( 'Import job not found.', 'tablix' ), array( 'status' => 404 ) );
+		return $job ? $job->to_public() : new \WP_Error( 'tablex_job_not_found', __( 'Import job not found.', 'tablex' ), array( 'status' => 404 ) );
 	}
 
 	/** @return array<string, mixed>|\WP_Error */

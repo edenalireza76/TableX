@@ -2,10 +2,10 @@
 /**
  * Renders PHP templates from app/Views. Templates receive a single $view array.
  *
- * @package Tablix
+ * @package TableX
  */
 
-namespace Tablix\Core;
+namespace TableX\Core;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -16,10 +16,10 @@ final class View {
 	 */
 	public static function render( string $template, array $view = array() ): string {
 		$template = trim( str_replace( array( '..', '\\' ), array( '', '/' ), $template ), '/' );
-		$file     = TABLIX_PATH . 'app/Views/' . $template . '.php';
+		$file     = TABLEX_PATH . 'app/Views/' . $template . '.php';
 
 		/** Allow themes/addons to override a template file. */
-		$file = (string) apply_filters( 'tablix_view_file', $file, $template, $view );
+		$file = (string) apply_filters( 'tablex_view_file', $file, $template, $view );
 
 		if ( ! is_readable( $file ) ) {
 			return '';

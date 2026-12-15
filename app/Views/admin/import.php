@@ -2,52 +2,53 @@
 /**
  * Import Manager screen (rendered by admin.js via REST).
  *
- * @package Tablix
+ * @package TableX
  */
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<div class="wrap tablix-admin" id="tablix-import">
-	<h1><?php esc_html_e( 'Tablix — Import from TablePress', 'tablix' ); ?></h1>
-	<p class="description"><?php esc_html_e( 'TablePress data is only read, never modified. Every table is copied to a hidden staging area, validated cell by cell, and only then published.', 'tablix' ); ?></p>
+<div class="wrap tablex-admin" id="tablex-import">
+	<?php echo \TableX\Core\View::render( 'admin/partials/header', array( 'current' => 'import' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- partial escapes its output. ?>
+	<h1><?php esc_html_e( 'Import from TablePress', 'tablex' ); ?></h1>
+	<p class="description"><?php esc_html_e( 'TablePress data is only read, never modified. Every table is copied to a hidden staging area, validated cell by cell, and only then published.', 'tablex' ); ?></p>
 
-	<div class="tablix-env" data-ref="env"></div>
-	<div class="notice notice-warning inline tablix-hidden" data-ref="resume">
+	<div class="tablex-env" data-ref="env"></div>
+	<div class="notice notice-warning inline tablex-hidden" data-ref="resume">
 		<p>
 			<span data-ref="resume-text"></span>
-			<button type="button" class="button" data-action="resume"><?php esc_html_e( 'Resume', 'tablix' ); ?></button>
+			<button type="button" class="button" data-action="resume"><?php esc_html_e( 'Resume', 'tablex' ); ?></button>
 		</p>
 	</div>
 
-	<div class="tablix-toolbar">
-		<input type="search" class="regular-text" data-ref="search" placeholder="<?php esc_attr_e( 'Search tables…', 'tablix' ); ?>">
+	<div class="tablex-toolbar">
+		<input type="search" class="regular-text" data-ref="search" placeholder="<?php esc_attr_e( 'Search tables…', 'tablex' ); ?>">
 		<label>
-			<?php esc_html_e( 'After import:', 'tablix' ); ?>
+			<?php esc_html_e( 'After import:', 'tablex' ); ?>
 			<select data-ref="sync-mode">
-				<option value="none"><?php esc_html_e( 'One-time import (independent copy)', 'tablix' ); ?></option>
-				<option value="manual"><?php esc_html_e( 'Manual sync', 'tablix' ); ?></option>
-				<option value="auto"><?php esc_html_e( 'Automatic sync', 'tablix' ); ?></option>
+				<option value="none"><?php esc_html_e( 'One-time import (independent copy)', 'tablex' ); ?></option>
+				<option value="manual"><?php esc_html_e( 'Manual sync', 'tablex' ); ?></option>
+				<option value="auto"><?php esc_html_e( 'Automatic sync', 'tablex' ); ?></option>
 			</select>
 		</label>
-		<button type="button" class="button button-primary" data-action="import-selected"><?php esc_html_e( 'Import selected', 'tablix' ); ?></button>
-		<button type="button" class="button tablix-hidden" data-action="stop"><?php esc_html_e( 'Stop', 'tablix' ); ?></button>
+		<button type="button" class="button button-primary" data-action="import-selected"><?php esc_html_e( 'Import selected', 'tablex' ); ?></button>
+		<button type="button" class="button tablex-hidden" data-action="stop"><?php esc_html_e( 'Stop', 'tablex' ); ?></button>
 	</div>
 
-	<div class="tablix-progress tablix-hidden" data-ref="overall">
-		<div class="tablix-progress-bar"><span data-ref="overall-bar"></span></div>
+	<div class="tablex-progress tablex-hidden" data-ref="overall">
+		<div class="tablex-progress-bar"><span data-ref="overall-bar"></span></div>
 		<span data-ref="overall-text"></span>
 	</div>
 
-	<table class="widefat striped tablix-list">
+	<table class="widefat striped tablex-list">
 		<thead>
 			<tr>
-				<td class="check-column"><input type="checkbox" data-action="select-all" aria-label="<?php esc_attr_e( 'Select all', 'tablix' ); ?>"></td>
-				<th><?php esc_html_e( 'ID', 'tablix' ); ?></th>
-				<th><?php esc_html_e( 'Name', 'tablix' ); ?></th>
-				<th><?php esc_html_e( 'Size', 'tablix' ); ?></th>
-				<th><?php esc_html_e( 'Data', 'tablix' ); ?></th>
-				<th><?php esc_html_e( 'Status', 'tablix' ); ?></th>
-				<th><?php esc_html_e( 'Actions', 'tablix' ); ?></th>
+				<td class="check-column"><input type="checkbox" data-action="select-all" aria-label="<?php esc_attr_e( 'Select all', 'tablex' ); ?>"></td>
+				<th><?php esc_html_e( 'ID', 'tablex' ); ?></th>
+				<th><?php esc_html_e( 'Name', 'tablex' ); ?></th>
+				<th><?php esc_html_e( 'Size', 'tablex' ); ?></th>
+				<th><?php esc_html_e( 'Data', 'tablex' ); ?></th>
+				<th><?php esc_html_e( 'Status', 'tablex' ); ?></th>
+				<th><?php esc_html_e( 'Actions', 'tablex' ); ?></th>
 			</tr>
 		</thead>
 		<tbody data-ref="rows">
@@ -55,8 +56,8 @@ defined( 'ABSPATH' ) || exit;
 		</tbody>
 	</table>
 
-	<dialog class="tablix-dialog" data-ref="dialog">
-		<form method="dialog"><button class="button tablix-dialog-close" aria-label="<?php esc_attr_e( 'Close', 'tablix' ); ?>">×</button></form>
+	<dialog class="tablex-dialog" data-ref="dialog">
+		<form method="dialog"><button class="button tablex-dialog-close" aria-label="<?php esc_attr_e( 'Close', 'tablex' ); ?>">×</button></form>
 		<div data-ref="dialog-body"></div>
 	</dialog>
 </div>

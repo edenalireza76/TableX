@@ -3,17 +3,17 @@
  * Listens to TablePress events (verified in TablePress 3.5.1 model-table.php)
  * and schedules auto-sync. Only reads; never writes TablePress data.
  *
- * @package Tablix
+ * @package TableX
  */
 
-namespace Tablix\Controllers;
+namespace TableX\Controllers;
 
-use Tablix\Core\Controller;
-use Tablix\Core\Loader;
-use Tablix\Models\SyncLog;
-use Tablix\Models\TableSource;
-use Tablix\Services\Sync\SyncManager;
-use Tablix\Sources\TablePress\TablePressAdapter;
+use TableX\Core\Controller;
+use TableX\Core\Loader;
+use TableX\Models\SyncLog;
+use TableX\Models\TableSource;
+use TableX\Services\Sync\SyncManager;
+use TableX\Sources\TablePress\TablePressAdapter;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -29,7 +29,7 @@ final class SyncHooksController implements Controller {
 		$loader->action( 'tablepress_event_saved_table', array( $this, 'on_saved' ), 20, 1 );
 		$loader->action( 'tablepress_event_deleted_table', array( $this, 'on_deleted' ), 20, 1 );
 		$loader->action( 'tablepress_event_changed_table_id', array( $this, 'on_id_changed' ), 20, 2 );
-		$loader->action( 'tablix_auto_sync', array( $this->sync, 'auto_sync' ), 10, 2 );
+		$loader->action( 'tablex_auto_sync', array( $this->sync, 'auto_sync' ), 10, 2 );
 	}
 
 	/**
@@ -44,7 +44,7 @@ final class SyncHooksController implements Controller {
 	}
 
 	/**
-	 * Source deleted: keep the Tablix table (it is independent), mark the link orphaned.
+	 * Source deleted: keep the TableX table (it is independent), mark the link orphaned.
 	 *
 	 * @param string|int $table_id
 	 */
@@ -57,7 +57,7 @@ final class SyncHooksController implements Controller {
 					'updated_at' => TableSource::now(),
 				)
 			);
-			SyncLog::log( 'source_deleted', 'TablePress table deleted; Tablix copy kept.', (int) $link->table_id, $link->id(), 'warning' );
+			SyncLog::log( 'source_deleted', 'TablePress table deleted; TableX copy kept.', (int) $link->table_id, $link->id(), 'warning' );
 		}
 	}
 

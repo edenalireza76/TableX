@@ -1,25 +1,75 @@
-.tablix-admin .tablix-hidden { display: none !important; }
-.tablix-admin .tablix-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 16px 0; }
-.tablix-admin .tablix-env { background: #fff; border: 1px solid #dcdcde; padding: 4px 12px; margin-top: 12px; }
-.tablix-admin .tablix-progress { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
-.tablix-admin .tablix-progress-bar { flex: 1; min-width: 120px; max-width: 420px; height: 8px; background: #dcdcde; border-radius: 4px; overflow: hidden; }
-.tablix-admin .tablix-progress-bar span { display: block; height: 100%; width: 0; background: #2271b1; transition: width .2s; }
-.tablix-admin .tablix-actions { display: flex; gap: 4px; flex-wrap: wrap; }
-.tablix-admin .tablix-badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 12px; }
-.tablix-admin .tablix-badge-ok { background: #d1f0d6; color: #0a5c1d; }
-.tablix-admin .tablix-badge-warn { background: #fcf0c3; color: #6b4e00; }
-.tablix-admin .tablix-badge-error { background: #fbd5d5; color: #8a1f1f; }
-.tablix-admin .tablix-badge-muted, .tablix-admin .tablix-muted { color: #646970; }
-.tablix-admin .tablix-error { color: #b32d2e; }
-.tablix-admin .tablix-warn { color: #8a6100; }
-.tablix-admin .tablix-mono { font-family: Consolas, Monaco, monospace; font-size: 12px; word-break: break-all; }
-.tablix-dialog { width: min(960px, 92vw); max-height: 86vh; border: 0; border-radius: 6px; padding: 20px; box-shadow: 0 10px 40px rgba(0,0,0,.25); }
-.tablix-dialog::backdrop { background: rgba(0,0,0,.4); }
-.tablix-dialog-close { float: right; }
-html[dir="rtl"] .tablix-dialog-close { float: left; }
-.tablix-preview-scroll { overflow: auto; max-height: 50vh; }
-.tablix-preview td, .tablix-preview th { white-space: pre-wrap; vertical-align: top; font-size: 12px; }
-.tablix-checks { margin: 8px 0; }
-.tablix-checks li.ok { color: #0a5c1d; }
-.tablix-checks li.bad { color: #b32d2e; }
-.tablix-checks li.sub { margin-inline-start: 20px; font-size: 12px; }
+/*
+ * TableX admin. Brand: teal #106b7e (from alirezamoghimian.ir), tints #1b9292 / #36b0b0.
+ * Layout: WordPress admin conventions, one app bar per screen, cards only for real groups.
+ */
+.tablex-admin {
+	--tbxa-accent: #106b7e;
+	--tbxa-accent-2: #1b9292;
+	--tbxa-accent-3: #36b0b0;
+	--tbxa-accent-ink: #ffffff;
+	--tbxa-tint: #e8f4f6;
+	--tbxa-line: #dfe5e7;
+	--tbxa-muted: #5b6b70;
+	--tbxa-card: #ffffff;
+	--tbxa-ground: #f4f7f8;
+	--tbxa-radius: 10px;
+	--tbxa-focus: 0 0 0 2px #fff, 0 0 0 4px #106b7e;
+}
+.tablex-admin :focus-visible { outline: none; box-shadow: var(--tbxa-focus); }
+.tablex-admin .button-primary { background: var(--tbxa-accent); border-color: var(--tbxa-accent); }
+.tablex-admin .button-primary:hover, .tablex-admin .button-primary:focus { background: #0d5867; border-color: #0d5867; }
+.tablex-admin a { color: var(--tbxa-accent); }
+
+/* App bar (name + version + section nav) */
+.tablex-admin .tbx-appbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 14px 0 6px; padding: 10px 14px; background: var(--tbxa-card); border: 1px solid var(--tbxa-line); border-radius: var(--tbxa-radius); }
+.tablex-admin .tbx-brand { display: flex; align-items: center; gap: 10px; }
+.tablex-admin .tbx-logo { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; width: 22px; height: 22px; }
+.tablex-admin .tbx-logo i { display: block; border-radius: 2px; background: var(--tbxa-accent); }
+.tablex-admin .tbx-logo i:nth-child(2) { background: var(--tbxa-accent-2); }
+.tablex-admin .tbx-logo i:nth-child(3) { background: var(--tbxa-accent-3); }
+.tablex-admin .tbx-logo i:nth-child(4) { background: var(--tbxa-tint); outline: 1px solid var(--tbxa-accent-3); outline-offset: -1px; }
+.tablex-admin .tbx-brand-name { font-size: 16px; font-weight: 700; color: #102a30; }
+.tablex-admin .tbx-version { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 99px; background: var(--tbxa-tint); color: var(--tbxa-accent); font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+.tablex-admin .tbx-appnav { display: flex; flex-wrap: wrap; gap: 2px; }
+.tablex-admin .tbx-appnav a { padding: 6px 12px; border-radius: 6px; text-decoration: none; color: var(--tbxa-muted); font-weight: 500; }
+.tablex-admin .tbx-appnav a:hover { color: var(--tbxa-accent); background: var(--tbxa-ground); }
+.tablex-admin .tbx-appnav a.is-current { color: var(--tbxa-accent); background: var(--tbxa-tint); font-weight: 600; }
+
+/* Settings rows */
+.tablex-admin .tbx-settings-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.tablex-admin .tbx-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 14px 0; border-top: 1px solid var(--tbxa-line); }
+.tablex-admin .tbx-card-head + .tbx-row { border-top: 0; }
+.tablex-admin .tbx-row-text { display: flex; flex-direction: column; gap: 3px; max-width: 62ch; }
+.tablex-admin .tbx-row-text small { color: var(--tbxa-muted); font-size: 12px; line-height: 1.5; }
+.tablex-admin .tbx-note { color: var(--tbxa-muted); font-size: 12px; margin: 12px 0 0; }
+.tablex-admin .tbx-field-label { display: block; font-weight: 600; margin: 12px 0 4px; }
+.tablex-admin .tbx-facts { display: grid; grid-template-columns: max-content 1fr; gap: 8px 24px; margin: 0; }
+.tablex-admin .tbx-facts dt { color: var(--tbxa-muted); }
+.tablex-admin .tbx-facts dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .tablex-admin * { transition: none !important; animation: none !important; } }
+
+.tablex-admin .tablex-hidden { display: none !important; }
+.tablex-admin .tablex-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 16px 0; }
+.tablex-admin .tablex-env { background: #fff; border: 1px solid #dcdcde; padding: 4px 12px; margin-top: 12px; }
+.tablex-admin .tablex-progress { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
+.tablex-admin .tablex-progress-bar { flex: 1; min-width: 120px; max-width: 420px; height: 8px; background: #dcdcde; border-radius: 4px; overflow: hidden; }
+.tablex-admin .tablex-progress-bar span { display: block; height: 100%; width: 0; background: var(--tbxa-accent); transition: width .2s; }
+.tablex-admin .tablex-actions { display: flex; gap: 4px; flex-wrap: wrap; }
+.tablex-admin .tablex-badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 12px; }
+.tablex-admin .tablex-badge-ok { background: #d1f0d6; color: #0a5c1d; }
+.tablex-admin .tablex-badge-warn { background: #fcf0c3; color: #6b4e00; }
+.tablex-admin .tablex-badge-error { background: #fbd5d5; color: #8a1f1f; }
+.tablex-admin .tablex-badge-muted, .tablex-admin .tablex-muted { color: #646970; }
+.tablex-admin .tablex-error { color: #b32d2e; }
+.tablex-admin .tablex-warn { color: #8a6100; }
+.tablex-admin .tablex-mono { font-family: Consolas, Monaco, monospace; font-size: 12px; word-break: break-all; }
+.tablex-dialog { width: min(960px, 92vw); max-height: 86vh; border: 0; border-radius: 6px; padding: 20px; box-shadow: 0 10px 40px rgba(0,0,0,.25); }
+.tablex-dialog::backdrop { background: rgba(0,0,0,.4); }
+.tablex-dialog-close { float: right; }
+html[dir="rtl"] .tablex-dialog-close { float: left; }
+.tablex-preview-scroll { overflow: auto; max-height: 50vh; }
+.tablex-preview td, .tablex-preview th { white-space: pre-wrap; vertical-align: top; font-size: 12px; }
+.tablex-checks { margin: 8px 0; }
+.tablex-checks li.ok { color: #0a5c1d; }
+.tablex-checks li.bad { color: #b32d2e; }
+.tablex-checks li.sub { margin-inline-start: 20px; font-size: 12px; }

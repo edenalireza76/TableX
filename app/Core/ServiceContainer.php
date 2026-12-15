@@ -2,10 +2,10 @@
 /**
  * Minimal dependency-injection container (lazy singletons).
  *
- * @package Tablix
+ * @package TableX
  */
 
-namespace Tablix\Core;
+namespace TableX\Core;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -37,7 +37,7 @@ final class ServiceContainer {
 			return $this->instances[ $id ];
 		}
 		if ( ! isset( $this->factories[ $id ] ) ) {
-			throw new \InvalidArgumentException( sprintf( 'Tablix service "%s" is not registered.', $id ) );
+			throw new \InvalidArgumentException( sprintf( 'TableX service "%s" is not registered.', $id ) );
 		}
 		$this->instances[ $id ] = ( $this->factories[ $id ] )( $this );
 		return $this->instances[ $id ];

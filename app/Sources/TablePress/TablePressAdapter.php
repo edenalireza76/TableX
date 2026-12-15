@@ -17,13 +17,13 @@
  *    so tables can be migrated even after TablePress is deactivated.
  * Nothing in this class writes to TablePress data.
  *
- * @package Tablix
+ * @package TableX
  */
 
-namespace Tablix\Sources\TablePress;
+namespace TableX\Sources\TablePress;
 
-use Tablix\Sources\SourceAdapterInterface;
-use Tablix\Sources\SourceTable;
+use TableX\Sources\SourceAdapterInterface;
+use TableX\Sources\SourceTable;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -147,7 +147,7 @@ final class TablePressAdapter implements SourceAdapterInterface {
 	public function load( string $source_id ) {
 		$map = $this->table_post_map();
 		if ( ! isset( $map[ $source_id ] ) ) {
-			return new \WP_Error( 'tablix_source_not_found', sprintf( /* translators: %s: table ID */ __( 'TablePress table "%s" was not found.', 'tablix' ), $source_id ), array( 'status' => 404 ) );
+			return new \WP_Error( 'tablex_source_not_found', sprintf( /* translators: %s: table ID */ __( 'TablePress table "%s" was not found.', 'tablex' ), $source_id ), array( 'status' => 404 ) );
 		}
 		$post_id  = (int) $map[ $source_id ];
 		$warnings = array();
@@ -173,7 +173,7 @@ final class TablePressAdapter implements SourceAdapterInterface {
 		if ( null === $table ) {
 			$table = $direct;
 		} elseif ( ! empty( $table['is_corrupted'] ) ) {
-			return new \WP_Error( 'tablix_source_corrupted', __( 'TablePress reports this table as corrupted (invalid JSON). It cannot be imported without data loss.', 'tablix' ), array( 'status' => 422 ) );
+			return new \WP_Error( 'tablex_source_corrupted', __( 'TablePress reports this table as corrupted (invalid JSON). It cannot be imported without data loss.', 'tablex' ), array( 'status' => 422 ) );
 		} elseif ( (array) $table['data'] !== $direct['data'] ) {
 			// API and stored data should be identical; surface any difference.
 			$warnings[] = 'API data differs from stored post_content; the API version was used.';
@@ -267,11 +267,11 @@ final class TablePressAdapter implements SourceAdapterInterface {
 	private function load_direct( int $post_id ) {
 		$post = get_post( $post_id );
 		if ( ! $post || $post->post_type !== $this->post_type() ) {
-			return new \WP_Error( 'tablix_source_missing_post', __( 'The TablePress post for this table is missing.', 'tablix' ), array( 'status' => 404 ) );
+			return new \WP_Error( 'tablex_source_missing_post', __( 'The TablePress post for this table is missing.', 'tablex' ), array( 'status' => 404 ) );
 		}
 		$data = json_decode( (string) $post->post_content, true );
 		if ( ! is_array( $data ) ) {
-			return new \WP_Error( 'tablix_source_corrupted', sprintf( /* translators: %s: JSON error */ __( 'Table data is not valid JSON (%s). Nothing was imported.', 'tablix' ), json_last_error_msg() ), array( 'status' => 422 ) );
+			return new \WP_Error( 'tablex_source_corrupted', sprintf( /* translators: %s: JSON error */ __( 'Table data is not valid JSON (%s). Nothing was imported.', 'tablex' ), json_last_error_msg() ), array( 'status' => 422 ) );
 		}
 		return array(
 			'name'          => (string) $post->post_title,
@@ -289,7 +289,7 @@ final class TablePressAdapter implements SourceAdapterInterface {
 	 * @return array{rows:int, cols:int, error:string}
 	 */
 	private function dimensions( $post ): array {
-		$key    = 'tablix_tp_dims_' . $post->ID . '_' . md5( (string) $post->post_modified_gmt );
+		$key    = 'tablex_tp_dims_' . $post->ID . '_' . md5( (string) $post->post_modified_gmt );
 		$cached = get_transient( $key );
 		if ( is_array( $cached ) ) {
 			return $cached;

@@ -5,24 +5,24 @@
  * scoped by DesignEngine.
  *
  * Structure:
- *   .tablix-container (container query root)
- *     .tablix-wrapper#{scope}.tx-*   (design classes + scoped <style>)
+ *   .tablex-container (container query root)
+ *     .tablex-wrapper#{scope}.tbx-*   (design classes + scoped <style>)
  *       title / description
- *       .tablix-frame                (radius, shadow, scroll, max-height)
- *         table.tablix-table
+ *       .tablex-frame                (radius, shadow, scroll, max-height)
+ *         table.tablex-table
  *
- * @package Tablix
+ * @package TableX
  * @var array<string, mixed> $view
  */
 
 defined( 'ABSPATH' ) || exit;
 
-$tablix_s      = $view['settings'];
-$tablix_title  = ! empty( $tablix_s['show_title'] ) && '' !== $view['title'];
-$tablix_desc   = ! empty( $tablix_s['show_description'] ) && '' !== $view['description'];
-$tablix_t_pos  = $tablix_s['title_position'] ?? 'above';
-$tablix_d_pos  = $tablix_s['description_position'] ?? 'below';
-$tablix_render = static function ( array $rows, string $tag ) {
+$tablex_s      = $view['settings'];
+$tablex_title  = ! empty( $tablex_s['show_title'] ) && '' !== $view['title'];
+$tablex_desc   = ! empty( $tablex_s['show_description'] ) && '' !== $view['description'];
+$tablex_t_pos  = $tablex_s['title_position'] ?? 'above';
+$tablex_d_pos  = $tablex_s['description_position'] ?? 'below';
+$tablex_render = static function ( array $rows, string $tag ) {
 	foreach ( $rows as $row ) {
 		echo '<tr>';
 		foreach ( $row as $cell ) {
@@ -38,39 +38,39 @@ $tablix_render = static function ( array $rows, string $tag ) {
 		echo '</tr>';
 	}
 };
-$tablix_wrap = array_merge( array( 'tablix-wrapper' ), $view['wrapper_classes'] );
-if ( ! empty( $tablix_s['scroll_x'] ) ) {
-	$tablix_wrap[] = 'tablix-scroll-x';
+$tablex_wrap = array_merge( array( 'tablex-wrapper' ), $view['wrapper_classes'] );
+if ( ! empty( $tablex_s['scroll_x'] ) ) {
+	$tablex_wrap[] = 'tablex-scroll-x';
 }
 ?>
-<div class="tablix-container">
-<div class="<?php echo esc_attr( implode( ' ', $tablix_wrap ) ); ?>" id="<?php echo esc_attr( $view['scope'] ); ?>" data-tablix="<?php echo esc_attr( (string) wp_json_encode( $view['features'] ) ); ?>">
+<div class="tablex-container">
+<div class="<?php echo esc_attr( implode( ' ', $tablex_wrap ) ); ?>" id="<?php echo esc_attr( $view['scope'] ); ?>" data-tablex="<?php echo esc_attr( (string) wp_json_encode( $view['features'] ) ); ?>">
 	<style><?php echo $view['css']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from sanitized tokens; custom CSS stripped of markup. ?></style>
-	<?php if ( $tablix_title && 'above' === $tablix_t_pos ) : ?>
-		<h2 class="tablix-title"><?php echo esc_html( $view['title'] ); ?></h2>
+	<?php if ( $tablex_title && 'above' === $tablex_t_pos ) : ?>
+		<h2 class="tablex-title"><?php echo esc_html( $view['title'] ); ?></h2>
 	<?php endif; ?>
-	<?php if ( $tablix_desc && 'above' === $tablix_d_pos ) : ?>
-		<div class="tablix-description"><?php echo wp_kses_post( $view['description'] ); ?></div>
+	<?php if ( $tablex_desc && 'above' === $tablex_d_pos ) : ?>
+		<div class="tablex-description"><?php echo wp_kses_post( $view['description'] ); ?></div>
 	<?php endif; ?>
-	<div class="tablix-frame">
+	<div class="tablex-frame">
 		<table id="<?php echo esc_attr( $view['dom_id'] ); ?>" class="<?php echo esc_attr( implode( ' ', $view['classes'] ) ); ?>">
 			<?php if ( '' !== $view['caption'] ) : ?>
 				<caption><?php echo wp_kses_post( $view['caption'] ); ?></caption>
 			<?php endif; ?>
 			<?php if ( $view['head'] ) : ?>
-				<thead><?php $tablix_render( $view['head'], 'th' ); ?></thead>
+				<thead><?php $tablex_render( $view['head'], 'th' ); ?></thead>
 			<?php endif; ?>
-			<tbody><?php $tablix_render( $view['body'], 'td' ); ?></tbody>
+			<tbody><?php $tablex_render( $view['body'], 'td' ); ?></tbody>
 			<?php if ( $view['foot'] ) : ?>
-				<tfoot><?php $tablix_render( $view['foot'], 'th' ); ?></tfoot>
+				<tfoot><?php $tablex_render( $view['foot'], 'th' ); ?></tfoot>
 			<?php endif; ?>
 		</table>
 	</div>
-	<?php if ( $tablix_title && 'below' === $tablix_t_pos ) : ?>
-		<h2 class="tablix-title"><?php echo esc_html( $view['title'] ); ?></h2>
+	<?php if ( $tablex_title && 'below' === $tablex_t_pos ) : ?>
+		<h2 class="tablex-title"><?php echo esc_html( $view['title'] ); ?></h2>
 	<?php endif; ?>
-	<?php if ( $tablix_desc && 'below' === $tablix_d_pos ) : ?>
-		<div class="tablix-description"><?php echo wp_kses_post( $view['description'] ); ?></div>
+	<?php if ( $tablex_desc && 'below' === $tablex_d_pos ) : ?>
+		<div class="tablex-description"><?php echo wp_kses_post( $view['description'] ); ?></div>
 	<?php endif; ?>
 </div>
 </div>

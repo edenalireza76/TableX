@@ -2,26 +2,26 @@
 /**
  * Composition root: registers services and controllers.
  *
- * @package Tablix
+ * @package TableX
  */
 
-namespace Tablix\Core;
+namespace TableX\Core;
 
-use Tablix\Controllers\Admin\AdminController;
-use Tablix\Controllers\Api\DesignController;
-use Tablix\Controllers\Api\EditorController;
-use Tablix\Controllers\Api\JobsController;
-use Tablix\Services\Editor\TableEditor;
-use Tablix\Controllers\Api\SourcesController;
-use Tablix\Controllers\Api\TablesController;
-use Tablix\Controllers\Frontend\ShortcodeController;
-use Tablix\Controllers\SyncHooksController;
-use Tablix\Services\Import\ImportManager;
-use Tablix\Services\Import\Validator;
-use Tablix\Services\Render\TableRenderer;
-use Tablix\Services\Sync\SyncManager;
-use Tablix\Sources\SourceRegistry;
-use Tablix\Sources\TablePress\TablePressAdapter;
+use TableX\Controllers\Admin\AdminController;
+use TableX\Controllers\Api\DesignController;
+use TableX\Controllers\Api\EditorController;
+use TableX\Controllers\Api\JobsController;
+use TableX\Services\Editor\TableEditor;
+use TableX\Controllers\Api\SourcesController;
+use TableX\Controllers\Api\TablesController;
+use TableX\Controllers\Frontend\ShortcodeController;
+use TableX\Controllers\SyncHooksController;
+use TableX\Services\Import\ImportManager;
+use TableX\Services\Import\Validator;
+use TableX\Services\Render\TableRenderer;
+use TableX\Services\Sync\SyncManager;
+use TableX\Sources\SourceRegistry;
+use TableX\Sources\TablePress\TablePressAdapter;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -58,7 +58,14 @@ final class Plugin {
 		$this->booted = true;
 
 		Activator::maybe_upgrade();
-		load_plugin_textdomain( 'tablix', false, dirname( TABLIX_BASENAME ) . '/languages' );
+		// Bundled translations (Persian ships with the plugin); translate.wordpress.org packs take precedence.
+		add_action(
+			'init',
+			static function () {
+				load_plugin_textdomain( 'tablex', false, dirname( TABLEX_BASENAME ) . '/languages' );
+			},
+			1
+		);
 
 		$this->register_services();
 
@@ -81,7 +88,7 @@ final class Plugin {
 		}
 
 		/** Let addons (Elementor, Gutenberg, SEO modules…) hook in. */
-		do_action( 'tablix_register', $this->container, $this->loader );
+		do_action( 'tablex_register', $this->container, $this->loader );
 
 		$this->loader->run();
 	}
@@ -94,7 +101,7 @@ final class Plugin {
 			static function () {
 				$registry = new SourceRegistry();
 				$registry->add( new TablePressAdapter() );
-				do_action( 'tablix_register_sources', $registry );
+				do_action( 'tablex_register_sources', $registry );
 				return $registry;
 			}
 		);
@@ -109,7 +116,7 @@ final class Plugin {
 		);
 		$c->set( 'renderer', static fn() => new TableRenderer() );
 		$c->set( 'editor', static fn( ServiceContainer $c ) => new TableEditor( $c->get( 'renderer' ) ) );
-		$c->set( 'controller.elementor', static fn( ServiceContainer $c ) => new \Tablix\Integrations\Elementor\ElementorController( $c->get( 'renderer' ) ) );
+		$c->set( 'controller.elementor', static fn( ServiceContainer $c ) => new \TableX\Integrations\Elementor\ElementorController( $c->get( 'renderer' ) ) );
 		$c->set( 'controller.api.design', static fn( ServiceContainer $c ) => new DesignController( $c->get( 'renderer' ) ) );
 		$c->set( 'controller.api.editor', static fn( ServiceContainer $c ) => new EditorController( $c->get( 'editor' ) ) );
 
@@ -125,9 +132,9 @@ final class Plugin {
 	}
 
 	/**
-	 * Capability required for every Tablix admin/REST action.
+	 * Capability required for every TableX admin/REST action.
 	 */
 	public static function capability(): string {
-		return (string) apply_filters( 'tablix_capability', 'manage_options' );
+		return (string) apply_filters( 'tablex_capability', 'manage_options' );
 	}
 }

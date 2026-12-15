@@ -1,16 +1,16 @@
 <?php
 /**
- * GET /tablix/v1/sources/{type}            detection + table list with import state
- * GET /tablix/v1/sources/{type}/{id}/preview
+ * GET /tablex/v1/sources/{type}            detection + table list with import state
+ * GET /tablex/v1/sources/{type}/{id}/preview
  *
- * @package Tablix
+ * @package TableX
  */
 
-namespace Tablix\Controllers\Api;
+namespace TableX\Controllers\Api;
 
-use Tablix\Models\ImportJob;
-use Tablix\Models\TableSource;
-use Tablix\Sources\SourceRegistry;
+use TableX\Models\ImportJob;
+use TableX\Models\TableSource;
+use TableX\Sources\SourceRegistry;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -31,7 +31,7 @@ final class SourcesController extends RestController {
 	public function index( \WP_REST_Request $request ) {
 		$adapter = $this->sources->get( (string) $request['type'] );
 		if ( ! $adapter ) {
-			return new \WP_Error( 'tablix_unknown_source', __( 'Unknown source type.', 'tablix' ), array( 'status' => 404 ) );
+			return new \WP_Error( 'tablex_unknown_source', __( 'Unknown source type.', 'tablex' ), array( 'status' => 404 ) );
 		}
 
 		$tables = $adapter->list_tables();
@@ -48,7 +48,7 @@ final class SourcesController extends RestController {
 			$link = $links[ $table['id'] ] ?? null;
 			$job  = $jobs[ $table['id'] ] ?? null;
 
-			$table['tablix_table_id'] = $link ? (int) $link->table_id : 0;
+			$table['tablex_table_id'] = $link ? (int) $link->table_id : 0;
 			$table['sync_mode']       = $link ? (string) $link->sync_mode : '';
 			$table['link_status']     = $link ? (string) $link->status : '';
 			$table['last_synced_at']  = $link ? (string) $link->last_synced_at : '';
@@ -71,14 +71,14 @@ final class SourcesController extends RestController {
 	public function preview( \WP_REST_Request $request ) {
 		$adapter = $this->sources->get( (string) $request['type'] );
 		if ( ! $adapter ) {
-			return new \WP_Error( 'tablix_unknown_source', __( 'Unknown source type.', 'tablix' ), array( 'status' => 404 ) );
+			return new \WP_Error( 'tablex_unknown_source', __( 'Unknown source type.', 'tablex' ), array( 'status' => 404 ) );
 		}
 		$table = $adapter->load( (string) $request['id'] );
 		if ( is_wp_error( $table ) ) {
 			return $table;
 		}
 		$mapped = $adapter->map_settings( $table );
-		$limit  = (int) apply_filters( 'tablix_preview_rows', 20 );
+		$limit  = (int) apply_filters( 'tablex_preview_rows', 20 );
 
 		return array(
 			'id'          => $table->source_id,

@@ -6,10 +6,10 @@
  * stage:  init → rows → settings → validate → finalize → done
  * result: verified | warning | partial | failed (set after validation)
  *
- * @package Tablix
+ * @package TableX
  */
 
-namespace Tablix\Models;
+namespace TableX\Models;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -26,7 +26,7 @@ final class ImportJob extends Model {
 	public const RESULT_PARTIAL  = 'partial';
 	public const RESULT_FAILED   = 'failed';
 
-	protected static string $table = 'tablix_import_jobs';
+	protected static string $table = 'tablex_import_jobs';
 
 	protected static array $columns = array(
 		'id'               => 'int',

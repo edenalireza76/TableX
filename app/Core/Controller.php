@@ -2,10 +2,10 @@
 /**
  * Base controller contract: every controller registers its hooks via the Loader.
  *
- * @package Tablix
+ * @package TableX
  */
 
-namespace Tablix\Core;
+namespace TableX\Core;
 
 defined( 'ABSPATH' ) || exit;
 

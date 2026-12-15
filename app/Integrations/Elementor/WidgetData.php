@@ -2,14 +2,14 @@
 /**
  * Elementor-independent helpers for the widgets (unit-testable without Elementor).
  *
- * @package Tablix
+ * @package TableX
  */
 
-namespace Tablix\Integrations\Elementor;
+namespace TableX\Integrations\Elementor;
 
-use Tablix\Models\TableSource;
-use Tablix\Services\Design\DesignSchema;
-use Tablix\Sources\TablePress\TablePressAdapter;
+use TableX\Models\TableSource;
+use TableX\Services\Design\DesignSchema;
+use TableX\Sources\TablePress\TablePressAdapter;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -24,7 +24,7 @@ final class WidgetData {
 	public static function override_from_settings( array $s ): array {
 		$tokens = array();
 		foreach ( DesignSchema::tokens() as $key => $def ) {
-			$v = $s[ 'tx_' . $key ] ?? null;
+			$v = $s[ 'tbx_' . $key ] ?? null;
 			if ( 'range' === $def['type'] && is_array( $v ) ) {
 				$v = $v['size'] ?? '';
 			}
@@ -37,7 +37,7 @@ final class WidgetData {
 			$tokens[ $key ] = $v;
 		}
 		return array(
-			'preset' => (string) ( $s['tx_preset'] ?? '' ),
+			'preset' => (string) ( $s['tbx_preset'] ?? '' ),
 			'tokens' => DesignSchema::sanitize( $tokens ),
 		);
 	}
@@ -69,9 +69,9 @@ final class WidgetData {
 	}
 
 	/**
-	 * Map a TablePress table ID to its Tablix table (0 if not imported).
+	 * Map a TablePress table ID to its TableX table (0 if not imported).
 	 */
-	public static function tablix_id_for( string $tablepress_id ): int {
+	public static function tablex_id_for( string $tablepress_id ): int {
 		$tablepress_id = preg_replace( '/[^A-Za-z0-9_-]/', '', $tablepress_id );
 		if ( '' === $tablepress_id ) {
 			return 0;

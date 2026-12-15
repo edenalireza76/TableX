@@ -2,10 +2,10 @@
 /**
  * Collects hooks from controllers and registers them in one place.
  *
- * @package Tablix
+ * @package TableX
  */
 
-namespace Tablix\Core;
+namespace TableX\Core;
 
 defined( 'ABSPATH' ) || exit;
 

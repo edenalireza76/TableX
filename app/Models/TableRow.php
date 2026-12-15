@@ -2,19 +2,19 @@
 /**
  * Table rows. Cells are JSON with escaped Unicode (ASCII-safe storage).
  *
- * @package Tablix
+ * @package TableX
  */
 
-namespace Tablix\Models;
+namespace TableX\Models;
 
-use Tablix\Database\Transaction;
-use Tablix\Services\Import\CanonicalSerializer;
+use TableX\Database\Transaction;
+use TableX\Services\Import\CanonicalSerializer;
 
 defined( 'ABSPATH' ) || exit;
 
 final class TableRow extends Model {
 
-	protected static string $table = 'tablix_rows';
+	protected static string $table = 'tablex_rows';
 
 	protected static array $columns = array(
 		'id'        => 'int',

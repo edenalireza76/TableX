@@ -10,12 +10,12 @@
  * POST /tables/{id}/revisions/{rev}/restore {version}
  * GET  /tables/{id}/export                  CSV
  *
- * @package Tablix
+ * @package TableX
  */
 
-namespace Tablix\Controllers\Api;
+namespace TableX\Controllers\Api;
 
-use Tablix\Services\Editor\TableEditor;
+use TableX\Services\Editor\TableEditor;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -61,6 +61,17 @@ final class EditorController extends RestController {
 			array( 'version' => array( 'type' => 'string', 'required' => true ) )
 		);
 		$this->route( '/tables/(?P<id>\d+)/export', 'GET', array( $this, 'export' ) );
+		$this->route( '/tables/(?P<id>\d+)/export-html', 'GET', array( $this, 'export_html' ) );
+		$this->route(
+			'/tables/import-html',
+			'POST',
+			array( $this, 'import_html' ),
+			array(
+				'html'   => array( 'type' => 'string', 'required' => true ),
+				'title'  => array( 'type' => 'string', 'default' => '' ),
+				'preset' => array( 'type' => 'string', 'default' => '' ),
+			)
+		);
 	}
 
 	/** @return mixed */
@@ -110,6 +121,22 @@ final class EditorController extends RestController {
 	/** @return mixed */
 	public function export( \WP_REST_Request $request ) {
 		return $this->editor->export_csv( (int) $request['id'] );
+	}
+
+	/** @return mixed */
+	public function export_html( \WP_REST_Request $request ) {
+		return $this->editor->export_html( (int) $request['id'] );
+	}
+
+	/** @return mixed */
+	public function import_html( \WP_REST_Request $request ) {
+		return $this->editor->import_html(
+			array(
+				'html'   => (string) $request['html'],
+				'title'  => (string) $request['title'],
+				'preset' => (string) $request['preset'],
+			)
+		);
 	}
 
 	/** @return array<string, mixed> */

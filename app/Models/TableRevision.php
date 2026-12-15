@@ -2,18 +2,18 @@
 /**
  * Snapshot of a table's content taken before a sync overwrites it.
  *
- * @package Tablix
+ * @package TableX
  */
 
-namespace Tablix\Models;
+namespace TableX\Models;
 
-use Tablix\Services\Import\CanonicalSerializer;
+use TableX\Services\Import\CanonicalSerializer;
 
 defined( 'ABSPATH' ) || exit;
 
 final class TableRevision extends Model {
 
-	protected static string $table = 'tablix_revisions';
+	protected static string $table = 'tablex_revisions';
 
 	protected static array $columns = array(
 		'id'         => 'int',
@@ -26,11 +26,11 @@ final class TableRevision extends Model {
 	);
 
 	/**
-	 * Keep only the newest N revisions of a table (filter `tablix_revisions_keep`).
+	 * Keep only the newest N revisions of a table (filter `tablex_revisions_keep`).
 	 */
 	public static function prune( int $table_id ): void {
 		global $wpdb;
-		$keep = max( 1, (int) apply_filters( 'tablix_revisions_keep', (int) get_option( 'tablix_revisions_keep', 25 ), $table_id ) );
+		$keep = max( 1, (int) apply_filters( 'tablex_revisions_keep', (int) get_option( 'tablex_revisions_keep', 25 ), $table_id ) );
 		$t    = self::table_name();
 		$ids  = $wpdb->get_col( $wpdb->prepare( "SELECT id FROM {$t} WHERE table_id = %d ORDER BY id DESC LIMIT 1000 OFFSET %d", $table_id, $keep ) ); // phpcs:ignore WordPress.DB.PreparedSQL
 		if ( $ids ) {
@@ -64,7 +64,7 @@ final class TableRevision extends Model {
 	}
 
 	public static function snapshot( int $table_id, string $reason ): void {
-		if ( ! apply_filters( 'tablix_store_revisions', true, $table_id, $reason ) ) {
+		if ( ! apply_filters( 'tablex_store_revisions', true, $table_id, $reason ) ) {
 			return;
 		}
 		$table = Table::find( $table_id );

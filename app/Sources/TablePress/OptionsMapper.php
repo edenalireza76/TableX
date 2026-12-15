@@ -1,22 +1,22 @@
 <?php
 /**
  * Maps TablePress table options (3.x keys, with 1.x/2.x boolean head/foot
- * compatibility) to Tablix content settings.
+ * compatibility) to TableX content settings.
  *
  * Unknown keys (e.g. from TablePress premium modules or other extensions) are
  * not dropped: the full raw options are stored in the `source` scope and the
  * unmapped keys are reported to the user.
  *
- * @package Tablix
+ * @package TableX
  */
 
-namespace Tablix\Sources\TablePress;
+namespace TableX\Sources\TablePress;
 
 defined( 'ABSPATH' ) || exit;
 
 final class OptionsMapper {
 
-	/** TablePress key => Tablix content setting key. */
+	/** TablePress key => TableX content setting key. */
 	private const MAP = array(
 		'table_head'                  => 'header_rows',
 		'table_foot'                  => 'footer_rows',

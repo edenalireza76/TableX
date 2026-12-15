@@ -1,16 +1,16 @@
 <?php
 /**
- * A Tablix table (metadata). Rows live in TableRow, settings in TableSetting.
+ * A TableX table (metadata). Rows live in TableRow, settings in TableSetting.
  *
  * Status: staging (being imported, invisible), published, quarantine (failed
  * import kept for diagnosis), draft.
  *
- * @package Tablix
+ * @package TableX
  */
 
-namespace Tablix\Models;
+namespace TableX\Models;
 
-use Tablix\Database\Transaction;
+use TableX\Database\Transaction;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -21,7 +21,7 @@ final class Table extends Model {
 	public const STATUS_QUARANTINE = 'quarantine';
 	public const STATUS_DRAFT      = 'draft';
 
-	protected static string $table = 'tablix_tables';
+	protected static string $table = 'tablex_tables';
 
 	protected static array $columns = array(
 		'id'               => 'int',

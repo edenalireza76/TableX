@@ -6,20 +6,20 @@
  * via TablePress markers (#colspan#, #rowspan#, #span#), title/description
  * placement, extra CSS classes, striped/hover classes, horizontal scroll.
  * Interactive features (sort/search/pagination) are stored and will be served
- * by the phase-2 front-end module; they are emitted as data attributes now.
+ * by a future front-end module; they are emitted as data attributes now.
  *
  * Output is cached per table version; cells containing shortcodes are not cached.
  *
- * @package Tablix
+ * @package TableX
  */
 
-namespace Tablix\Services\Render;
+namespace TableX\Services\Render;
 
-use Tablix\Core\View;
-use Tablix\Models\Table;
-use Tablix\Models\TableRow;
-use Tablix\Models\TableSetting;
-use Tablix\Services\Design\DesignEngine;
+use TableX\Core\View;
+use TableX\Models\Table;
+use TableX\Models\TableRow;
+use TableX\Models\TableSetting;
+use TableX\Services\Design\DesignEngine;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -31,7 +31,7 @@ final class TableRenderer {
 		$table = Table::find( $table_id );
 		if ( ! $table || Table::STATUS_PUBLISHED !== $table->status ) {
 			return current_user_can( 'edit_posts' )
-				? '<!-- Tablix: table ' . (int) $table_id . ' not found -->'
+				? '<!-- TableX: table ' . (int) $table_id . ' not found -->'
 				: '';
 		}
 
@@ -40,7 +40,7 @@ final class TableRenderer {
 
 		// The key covers everything that affects output, so any edit (content,
 		// texts, content or design settings) invalidates it — even within the same second.
-		$cache_key = 'tablix_out_' . md5(
+		$cache_key = 'tablex_out_' . md5(
 			implode(
 				'|',
 				array(
@@ -51,12 +51,13 @@ final class TableRenderer {
 					md5( (string) wp_json_encode( $settings ) ),
 					md5( (string) wp_json_encode( $design ) ),
 					md5( (string) wp_json_encode( get_option( DesignEngine::OPTION_DEFAULTS ) ) ),
-					(string) get_option( 'tablix_render_salt', '0' ),
-					TABLIX_VERSION,
+					(string) get_option( 'tablex_render_salt', '0' ),
+					TABLEX_VERSION,
 				)
 			)
 		);
-		$cached = get_transient( $cache_key );
+		$use_cache = (bool) get_option( 'tablex_render_cache', 1 );
+		$cached    = $use_cache ? get_transient( $cache_key ) : false;
 		if ( is_string( $cached ) ) {
 			return $cached;
 		}
@@ -75,8 +76,8 @@ final class TableRenderer {
 			$has_shortcodes
 		);
 
-		$html = (string) apply_filters( 'tablix_table_html', $html, $table_id );
-		if ( ! $has_shortcodes ) {
+		$html = (string) apply_filters( 'tablex_table_html', $html, $table_id );
+		if ( $use_cache && ! $has_shortcodes ) {
 			set_transient( $cache_key, $html, DAY_IN_SECONDS );
 		}
 		return $html;
@@ -94,7 +95,7 @@ final class TableRenderer {
 			return '';
 		}
 		return (string) apply_filters(
-			'tablix_table_html',
+			'tablex_table_html',
 			$this->render_data(
 				array(
 					'id'              => $table_id,
@@ -126,12 +127,12 @@ final class TableRenderer {
 		$head_n = min( (int) ( $settings['header_rows'] ?? 1 ), count( $grid ) );
 		$foot_n = min( (int) ( $settings['footer_rows'] ?? 0 ), max( 0, count( $grid ) - $head_n ) );
 
-		$classes = array( 'tablix-table', 'tablix-table-' . $table_id );
+		$classes = array( 'tablex-table', 'tablex-table-' . $table_id );
 		if ( ! empty( $settings['striped_rows'] ) ) {
-			$classes[] = 'tablix-striped';
+			$classes[] = 'tablex-striped';
 		}
 		if ( ! empty( $settings['row_hover'] ) ) {
-			$classes[] = 'tablix-hover';
+			$classes[] = 'tablex-hover';
 		}
 		foreach ( preg_split( '/\s+/', (string) ( $settings['css_classes'] ?? '' ) ) as $class ) {
 			if ( '' !== $class ) {
@@ -140,7 +141,7 @@ final class TableRenderer {
 		}
 
 		// Design: resolved tokens → scoped CSS + wrapper classes (same for every context).
-		$dom_id = (string) ( $data['dom_id'] ?? ( 'tablix-' . $table_id ) );
+		$dom_id = (string) ( $data['dom_id'] ?? ( 'tablex-' . $table_id ) );
 		$dom_id = preg_replace( '/[^A-Za-z0-9_-]/', '', $dom_id );
 		$design = (array) ( $data['design'] ?? array() );
 		$tokens = DesignEngine::resolve( (array) ( $design['style'] ?? array() ), (array) ( $data['design_override'] ?? array() ) );
@@ -252,12 +253,12 @@ final class TableRenderer {
 		 * Cell content is filtered with wp_kses_post by default. Sites whose
 		 * editors are trusted with unfiltered HTML can widen this via the filter.
 		 */
-		$html = (string) apply_filters( 'tablix_cell_kses', wp_kses_post( $cell ), $cell );
+		$html = (string) apply_filters( 'tablex_cell_kses', wp_kses_post( $cell ), $cell );
 		// Same as TablePress' default "convert line breaks": keeps migrated tables looking identical.
-		if ( apply_filters( 'tablix_cell_convert_line_breaks', true ) ) {
+		if ( apply_filters( 'tablex_cell_convert_line_breaks', (bool) get_option( 'tablex_convert_line_breaks', 1 ) ) ) {
 			$html = nl2br( $html );
 		}
-		if ( apply_filters( 'tablix_cell_shortcodes', true ) ) {
+		if ( apply_filters( 'tablex_cell_shortcodes', (bool) get_option( 'tablex_cell_shortcodes', 1 ) ) ) {
 			$html = do_shortcode( $html );
 		}
 		return $html;

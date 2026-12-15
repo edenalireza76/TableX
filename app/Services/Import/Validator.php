@@ -1,6 +1,6 @@
 <?php
 /**
- * Compares a source table with what was written to Tablix.
+ * Compares a source table with what was written to TableX.
  *
  * Checksum equality alone is not trusted: structure (dimensions, row order,
  * row continuity), every cell (strict ===), texts, settings and visibility are
@@ -13,16 +13,16 @@
  * - partial:  some data differs or is missing
  * - failed:   nothing usable was written
  *
- * @package Tablix
+ * @package TableX
  */
 
-namespace Tablix\Services\Import;
+namespace TableX\Services\Import;
 
-use Tablix\Models\ImportJob;
-use Tablix\Models\Table;
-use Tablix\Models\TableRow;
-use Tablix\Models\TableSetting;
-use Tablix\Sources\SourceTable;
+use TableX\Models\ImportJob;
+use TableX\Models\Table;
+use TableX\Models\TableRow;
+use TableX\Models\TableSetting;
+use TableX\Sources\SourceTable;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -75,7 +75,7 @@ final class Validator {
 					$mismatches[] = array(
 						'row'    => $r + 1,
 						'col'    => null,
-						'reason' => null === $b ? 'row_missing_in_tablix' : 'extra_row_in_tablix',
+						'reason' => null === $b ? 'row_missing_in_tablex' : 'extra_row_in_tablex',
 					);
 				}
 				continue;
@@ -149,7 +149,7 @@ final class Validator {
 
 		if ( $mapped['unmapped'] ) {
 			$warnings[] = sprintf(
-				'Options without a Tablix equivalent yet (kept verbatim in source settings, not lost): %s',
+				'Options without a TableX equivalent yet (kept verbatim in source settings, not lost): %s',
 				implode( ', ', $mapped['unmapped'] )
 			);
 		}

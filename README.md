@@ -1,4 +1,4 @@
-# Tablix — Advanced Table Experience for WordPress
+# TableX (جدولینو) — جدول‌های حرفه‌ای برای وردپرس
 
 نسخه 0.1.0 — **فاز ۱**: هسته MVC + انتقال کامل، اعتبارسنجی‌شده و قابل‌ازسرگیری جدول‌های TablePress.
 
@@ -22,7 +22,7 @@
 
 رویدادهای رسمی که استفاده شده‌اند: `tablepress_event_saved_table`، `tablepress_event_deleted_table` و `tablepress_event_changed_table_id`.
 
-**روش خواندن:** اگر TablePress فعال باشد، داده با API رسمی خوانده می‌شود (`TablePress::$model_table->load( $id, true, true )`). اگر غیرفعال باشد، یک آداپتر فقط‌خواندنی همان داده‌ها را با `get_option`، `get_post` و `get_post_meta` می‌خواند. یعنی مهاجرت بعد از غیرفعال کردن TablePress هم ممکن است. **هیچ کدی در Tablix روی داده‌های TablePress نمی‌نویسد.**
+**روش خواندن:** اگر TablePress فعال باشد، داده با API رسمی خوانده می‌شود (`TablePress::$model_table->load( $id, true, true )`). اگر غیرفعال باشد، یک آداپتر فقط‌خواندنی همان داده‌ها را با `get_option`، `get_post` و `get_post_meta` می‌خواند. یعنی مهاجرت بعد از غیرفعال کردن TablePress هم ممکن است. **هیچ کدی در TableX روی داده‌های TablePress نمی‌نویسد.**
 
 **موارد تأییدنشده:**
 - نشانگرهای سلول ادغام‌شده (`#colspan#`، `#rowspan#`، `#span#`) و فرمول‌ها (`=…`) در فایل‌های بررسی‌شده نبودند. این نشانگرها و فرمول‌ها بدون تغییر و بایت‌به‌بایت منتقل می‌شوند. رندرکننده هم نشانگرهای ادغام را تفسیر می‌کند، ولی **فرمول‌ها هنوز محاسبه نمی‌شوند**.
@@ -31,7 +31,7 @@
 ## ۲. معماری
 
 ```
-tablix.php                 bootstrap + PSR-4 autoload (Composer اختیاری)
+tablex.php                 bootstrap + PSR-4 autoload (Composer اختیاری)
 app/Core/                  Plugin (composition root)، ServiceContainer، Loader، View، Activator، Deactivator
 app/Database/              Schema (dbDelta, InnoDB)، Transaction
 app/Models/                Table، TableRow، TableSetting، TableSource، ImportJob، TableRevision، SyncLog، DesignPreset
@@ -46,21 +46,21 @@ assets/                    admin.js (vanilla)، css
 ```
 
 ### جداول دیتابیس
-- `tablix_tables`: متادیتای جدول. وضعیت‌ها: `staging`، `published`، `quarantine`، `draft`.
-- `tablix_rows`: هر ردیف یک رکورد، با کلید یکتای `(table_id,row_index)`. سلول‌ها به‌صورت JSON با Unicode اسکیپ‌شده ذخیره می‌شوند، پس فارسی و ایموجی حتی روی دیتابیس utf8 قدیمی هم سالم می‌مانند.
-- `tablix_table_settings`: سه scope جدا دارد:
+- `tablex_tables`: متادیتای جدول. وضعیت‌ها: `staging`، `published`، `quarantine`، `draft`.
+- `tablex_rows`: هر ردیف یک رکورد، با کلید یکتای `(table_id,row_index)`. سلول‌ها به‌صورت JSON با Unicode اسکیپ‌شده ذخیره می‌شوند، پس فارسی و ایموجی حتی روی دیتابیس utf8 قدیمی هم سالم می‌مانند.
+- `tablex_table_settings`: سه scope جدا دارد:
   - `content`: از منبع می‌آید.
   - `source`: داده خام منبع، بدون تغییر.
-  - `design`: مخصوص Tablix است و **هیچ‌وقت در Sync بازنویسی نمی‌شود**.
-- `tablix_sources`: کلید یکتای `(source_type, source_id)` جلوی انتقال تکراری را در سطح دیتابیس می‌گیرد.
-- `tablix_import_jobs`، `tablix_revisions`، `tablix_sync_log`، `tablix_design_presets`.
+  - `design`: مخصوص TableX است و **هیچ‌وقت در Sync بازنویسی نمی‌شود**.
+- `tablex_sources`: کلید یکتای `(source_type, source_id)` جلوی انتقال تکراری را در سطح دیتابیس می‌گیرد.
+- `tablex_import_jobs`، `tablex_revisions`، `tablex_sync_log`، `tablex_design_presets`.
 
 ## ۳. چرخه انتقال
 
 `init → rows → settings → validate → finalize`
 
 1. **init:** منبع خوانده و اثرانگشت‌گیری می‌شود و یک جدول مخفی `staging` ساخته می‌شود.
-2. **rows:** ردیف‌ها به‌صورت Batch کپی می‌شوند (پیش‌فرض ۲۰۰ ردیف، فیلتر `tablix_import_batch_size`). هر Batch یک Transaction است و upsert ایدمپوتنت دارد، پس ادامه دادن کار نیمه‌تمام امن است.
+2. **rows:** ردیف‌ها به‌صورت Batch کپی می‌شوند (پیش‌فرض ۲۰۰ ردیف، فیلتر `tablex_import_batch_size`). هر Batch یک Transaction است و upsert ایدمپوتنت دارد، پس ادامه دادن کار نیمه‌تمام امن است.
 3. **settings:** تنظیمات map‌شده و داده خام منبع ذخیره می‌شوند.
 4. **validate:** این موارد مقایسه می‌شوند:
    - تعداد ردیف، ستون و سلول
@@ -87,20 +87,20 @@ assets/                    admin.js (vanilla)، css
 - **تشخیص تغییر:** دو اثرانگشت مقایسه می‌شوند: `last_source_checksum` و `last_target_checksum`.
 - **تعارض:** اگر هر دو طرف تغییر کرده باشند، هیچ چیز بازنویسی نمی‌شود و کاربر یکی را انتخاب می‌کند:
   - `take_source`: محتوای منبع جایگزین می‌شود (اول یک Revision ذخیره می‌شود).
-  - `keep_tablix`: محتوای Tablix می‌ماند.
-- **حذف یا تغییر شناسه در منبع:** اگر جدول TablePress حذف شود، جدول Tablix باقی می‌ماند و لینک آن `orphaned` می‌شود. اگر شناسه TablePress عوض شود، لینک به‌روز می‌شود.
+  - `keep_tablex`: محتوای TableX می‌ماند.
+- **حذف یا تغییر شناسه در منبع:** اگر جدول TablePress حذف شود، جدول TableX باقی می‌ماند و لینک آن `orphaned` می‌شود. اگر شناسه TablePress عوض شود، لینک به‌روز می‌شود.
 
 ## ۵. نمایش
 
-- شورت‌کد `[tablix id="12"]`.
-- اگر TablePress غیرفعال باشد، شورت‌کد `[table id=X /]` به جدول منتقل‌شده نگاشت می‌شود و پست‌های قدیمی بدون تغییر کار می‌کنند. این رفتار با گزینه `tablix_tablepress_shortcode_compat` کنترل می‌شود.
+- شورت‌کد `[tablex id="12"]`.
+- اگر TablePress غیرفعال باشد، شورت‌کد `[table id=X /]` به جدول منتقل‌شده نگاشت می‌شود و پست‌های قدیمی بدون تغییر کار می‌کنند. این رفتار با گزینه `tablex_tablepress_shortcode_compat` کنترل می‌شود.
 - خروجی سمت سرور است و پشتیبانی می‌کند از: هدر و فوتر چندردیفه، ردیف و ستون مخفی، ادغام سلول‌ها و کلاس‌های CSS.
 - خروجی کش می‌شود. CSS فقط وقتی بارگذاری می‌شود که شورت‌کد در صفحه باشد.
-- سلول‌ها به‌صورت پیش‌فرض با `wp_kses_post` فیلتر می‌شوند (فیلتر `tablix_cell_kses`).
+- سلول‌ها به‌صورت پیش‌فرض با `wp_kses_post` فیلتر می‌شوند (فیلتر `tablex_cell_kses`).
 
 ## ۶. امنیت
 
-- همه APIها با capability محافظت می‌شوند (پیش‌فرض `manage_options`، فیلتر `tablix_capability`). احراز هویت با nonce از نوع `wp_rest` است.
+- همه APIها با capability محافظت می‌شوند (پیش‌فرض `manage_options`، فیلتر `tablex_capability`). احراز هویت با nonce از نوع `wp_rest` است.
 - همه کوئری‌ها prepared هستند و نام ستون‌ها whitelist شده‌اند.
 - رابط ادمین فقط از `textContent` استفاده می‌کند و `innerHTML` ندارد. محتوای خام سلول‌ها در پیش‌نمایش به‌صورت متن نمایش داده می‌شود.
 - حذف جدول تأیید دوطرفه دارد: در کلاینت `confirm()` و در سرور پارامتر `confirm=true`.
@@ -108,7 +108,7 @@ assets/                    admin.js (vanilla)، css
 
 ## ۷. نصب
 
-پوشه `tablix` را در `wp-content/plugins` کپی و افزونه را فعال کنید. صفحه **Tablix → Import** را باز کنید. Composer لازم نیست. برای lint از `composer install && composer lint` استفاده کنید.
+پوشه `tablex` را در `wp-content/plugins` کپی و افزونه را فعال کنید. صفحه **TableX → Import** را باز کنید. Composer لازم نیست. برای lint از `composer install && composer lint` استفاده کنید.
 
 ## ۸. وضعیت آزمون
 
@@ -123,6 +123,8 @@ assets/                    admin.js (vanilla)، css
 tests/e2e/fetch-tablepress.sh
 tests/e2e/run-suite.sh 3.5.1
 ```
+
+> نسخه فعلی: **0.3.0** — سازنده: alirezamoghimian — گزارش نسخه: [docs/RELEASE-0.3.0.md](docs/RELEASE-0.3.0.md). فایل `readme.txt` مرجع رسمی مخزن وردپرس است.
 
 ## ۹. فازها
 

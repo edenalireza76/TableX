@@ -9,10 +9,10 @@
  * - JSON with unescaped Unicode/slashes; if JSON fails (invalid UTF-8) a
  *   deterministic serialize() fallback is used so the checksum still differs.
  *
- * @package Tablix
+ * @package TableX
  */
 
-namespace Tablix\Services\Import;
+namespace TableX\Services\Import;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -68,7 +68,7 @@ final class CanonicalSerializer {
 	 * @param mixed $value
 	 */
 	public static function checksum( $value, string $domain ): string {
-		return hash( 'sha256', 'tablix-' . self::VERSION . '|' . $domain . '|' . self::serialize( $value ) );
+		return hash( 'sha256', 'tablex-' . self::VERSION . '|' . $domain . '|' . self::serialize( $value ) );
 	}
 
 	/**

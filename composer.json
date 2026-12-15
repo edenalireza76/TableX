@@ -1,5 +1,5 @@
 {
-    "name": "tablix/tablix",
+    "name": "tablex/tablex",
     "description": "Advanced Table Experience for WordPress",
     "type": "wordpress-plugin",
     "license": "GPL-2.0-or-later",
@@ -13,7 +13,7 @@
     },
     "autoload": {
         "psr-4": {
-            "Tablix\\": "app/"
+            "TableX\\": "app/"
         }
     },
     "config": {
@@ -22,6 +22,6 @@
         }
     },
     "scripts": {
-        "lint": "phpcs --standard=WordPress --extensions=php app tablix.php uninstall.php"
+        "lint": "phpcs --standard=WordPress --extensions=php app tablex.php uninstall.php"
     }
 }

@@ -2,10 +2,10 @@
 /**
  * InnoDB transaction helper. Rolls back on any exception and re-throws.
  *
- * @package Tablix
+ * @package TableX
  */
 
-namespace Tablix\Database;
+namespace TableX\Database;
 
 defined( 'ABSPATH' ) || exit;
 

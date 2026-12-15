@@ -2,10 +2,10 @@
 /**
  * Registry of source adapters.
  *
- * @package Tablix
+ * @package TableX
  */
 
-namespace Tablix\Sources;
+namespace TableX\Sources;
 
 defined( 'ABSPATH' ) || exit;
 

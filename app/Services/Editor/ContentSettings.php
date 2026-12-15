@@ -4,10 +4,10 @@
  * Keys match what OptionsMapper produces from TablePress, so imported and
  * natively created tables share one format.
  *
- * @package Tablix
+ * @package TableX
  */
 
-namespace Tablix\Services\Editor;
+namespace TableX\Services\Editor;
 
 defined( 'ABSPATH' ) || exit;
 

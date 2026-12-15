@@ -1,16 +1,24 @@
-/* Tablix table editor — vanilla JS, no build step. Cell text is always inserted via textContent. */
+/* TableX table editor — vanilla JS, no build step. Cell text is always inserted via textContent. */
 (function () {
 	'use strict';
+	var __ = (window.wp && window.wp.i18n) ? window.wp.i18n.__ : function (s) { return s; };
+	var sprintf = (window.wp && window.wp.i18n) ? window.wp.i18n.sprintf : function (s) { var a = arguments, i = 1; return String(s).replace(/%(\d\$)?[sd]/g, function () { return a[i++]; }); };
 
-	var cfg = window.TablixEditor || {};
-	var root = document.getElementById('tablix-editor');
+	var cfg = window.TableXEditor || {};
+	var root = document.getElementById('tablex-editor');
 	if (!root) { return; }
 
 	var MARKERS = { '#colspan#': '⇠', '#rowspan#': '⇡', '#span#': '⇖' };
 
 	/* ------------------------------------------------------------ helpers */
+	/** REST URL that works with pretty and plain permalinks and asks for the user's language. */
+	function restUrl(path) {
+		var u = cfg.root + path, i = u.indexOf('?');
+		if (i !== -1) { u = u.slice(0, i + 1) + u.slice(i + 1).replace(/\?/g, '&'); }
+		return u + (u.indexOf('?') === -1 ? '?' : '&') + '_locale=user';
+	}
 	function api(path, method, body) {
-		return fetch(cfg.root + path, {
+		return fetch(restUrl(path), {
 			method: method || 'GET',
 			credentials: 'same-origin',
 			headers: { 'X-WP-Nonce': cfg.nonce, 'Content-Type': 'application/json' },
@@ -72,15 +80,16 @@
 
 	/* ------------------------------------------------------------ create page */
 	if (!cfg.tableId) {
-		var D = window.TablixDesignStudio;
+		var D = window.TableXDesignStudio;
 		var TEMPLATES = [
-			{ key: 'blank', icon: '▦', label: 'Blank table', desc: 'Start empty with any size' },
-			{ key: 'comparison', icon: '⚖', label: 'Comparison', desc: 'Compare products or services', data: [['Feature', 'Product A', 'Product B', 'Product C'], ['Price', '$10', '$20', '$30'], ['Free trial', '✓', '✓', '✗'], ['Support', 'Email', '24/7 chat', 'Phone'], ['Rating', '4.5 ★', '4.8 ★', '4.2 ★']], preset: 'rose' },
-			{ key: 'pricing', icon: '$', label: 'Pricing', desc: 'Plans, prices and features', data: [['Plan', 'Price / month', 'Storage', 'Best for'], ['Starter', '$5', '10 GB', 'Personal sites'], ['Business', '$15', '100 GB', 'Small business'], ['Enterprise', '$49', '1 TB', 'High traffic']], preset: 'ocean' },
-			{ key: 'specs', icon: '≡', label: 'Specifications', desc: 'Two-column spec sheet', data: [['Specification', 'Value'], ['Brand', ''], ['Model', ''], ['Weight', ''], ['Dimensions', ''], ['Warranty', '']], preset: 'minimal' },
-			{ key: 'schedule', icon: '◷', label: 'Schedule', desc: 'Weekly timetable', data: [['Time', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'], ['09:00', '', '', '', '', ''], ['11:00', '', '', '', '', ''], ['14:00', '', '', '', '', ''], ['16:00', '', '', '', '', '']], preset: 'emerald' },
-			{ key: 'csv', icon: '⇪', label: 'Import CSV', desc: 'UTF-8 CSV or TSV file' },
-			{ key: 'paste', icon: '⎘', label: 'Paste from Excel', desc: 'Paste cells from Excel or Sheets' }
+			{ key: 'blank', icon: '▦', label: __('Blank table', 'tablex'), desc: __('Start empty with any size', 'tablex') },
+			{ key: 'comparison', icon: '⚖', label: __('Comparison', 'tablex'), desc: __('Compare products or services', 'tablex'), data: [['Feature', 'Product A', 'Product B', 'Product C'], ['Price', '$10', '$20', '$30'], ['Free trial', '✓', '✓', '✗'], ['Support', 'Email', '24/7 chat', 'Phone'], ['Rating', '4.5 ★', '4.8 ★', '4.2 ★']], preset: 'rose' },
+			{ key: 'pricing', icon: '$', label: __('Pricing', 'tablex'), desc: __('Plans, prices and features', 'tablex'), data: [['Plan', 'Price / month', 'Storage', 'Best for'], ['Starter', '$5', '10 GB', 'Personal sites'], ['Business', '$15', '100 GB', 'Small business'], ['Enterprise', '$49', '1 TB', 'High traffic']], preset: 'ocean' },
+			{ key: 'specs', icon: '≡', label: __('Specifications', 'tablex'), desc: __('Two-column spec sheet', 'tablex'), data: [['Specification', 'Value'], ['Brand', ''], ['Model', ''], ['Weight', ''], ['Dimensions', ''], ['Warranty', '']], preset: 'minimal' },
+			{ key: 'schedule', icon: '◷', label: __('Schedule', 'tablex'), desc: __('Weekly timetable', 'tablex'), data: [['Time', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'], ['09:00', '', '', '', '', ''], ['11:00', '', '', '', '', ''], ['14:00', '', '', '', '', ''], ['16:00', '', '', '', '', '']], preset: 'emerald' },
+			{ key: 'csv', icon: '⇪', label: __('Import CSV', 'tablex'), desc: __('UTF-8 CSV or TSV file', 'tablex') },
+			{ key: 'paste', icon: '⎘', label: __('Paste from Excel', 'tablex'), desc: __('Paste cells from Excel or Sheets', 'tablex') },
+			{ key: 'html', icon: '</>', label: __('From HTML', 'tablex'), desc: __('Paste the code of an HTML table', 'tablex') }
 		];
 		var chosen = TEMPLATES[0], chosenPreset = '', fileData = null;
 		var tplBox = ref('templates'), extra = ref('template-extra'), status = ref('create-status');
@@ -88,13 +97,13 @@
 		function renderExtra() {
 			extra.textContent = '';
 			if (chosen.key === 'blank') {
-				extra.appendChild(D.el('div', { class: 'tx-new-size' }, [
-					D.el('label', {}, ['Rows ', D.el('input', { type: 'number', min: 1, max: 1000, value: 5, 'data-ref': 'rows', class: 'small-text' })]),
-					D.el('label', {}, ['Columns ', D.el('input', { type: 'number', min: 1, max: 100, value: 4, 'data-ref': 'cols', class: 'small-text' })])
+				extra.appendChild(D.el('div', { class: 'tbx-new-size' }, [
+					D.el('label', {}, [__('Rows', 'tablex') + ' ', D.el('input', { type: 'number', min: 1, max: 1000, value: 5, 'data-ref': 'rows', class: 'small-text' })]),
+					D.el('label', {}, [__('Columns', 'tablex') + ' ', D.el('input', { type: 'number', min: 1, max: 100, value: 4, 'data-ref': 'cols', class: 'small-text' })])
 				]));
 			} else if (chosen.key === 'csv') {
 				var input = D.el('input', { type: 'file', accept: '.csv,text/csv,.tsv,text/tab-separated-values' });
-				var info = D.el('span', { class: 'tx-muted' });
+				var info = D.el('span', { class: 'tbx-muted' });
 				input.addEventListener('change', function () {
 					var file = input.files[0];
 					if (!file) { return; }
@@ -103,24 +112,27 @@
 						var text = String(reader.result), first = text.split(/\r?\n/)[0] || '';
 						var delim = /\.tsv$/i.test(file.name) || (first.indexOf('\t') !== -1 && first.indexOf(',') === -1) ? '\t' : ',';
 						fileData = rect(parseDelimited(text, delim)).filter(function (r, i, all) { return !(i === all.length - 1 && r.join('') === ''); });
-						info.textContent = fileData.length + ' rows × ' + (fileData[0] ? fileData[0].length : 0) + ' columns';
+						/* translators: %1$d: rows, %2$d: columns */
+						info.textContent = sprintf(__('%1$d rows × %2$d columns', 'tablex'), fileData.length, fileData[0] ? fileData[0].length : 0);
 						if (!ref('new-title').value) { ref('new-title').value = file.name.replace(/\.[^.]+$/, ''); }
 					};
 					reader.readAsText(file, 'UTF-8');
 				});
-				extra.appendChild(D.el('div', { class: 'tx-new-file' }, [input, info]));
+				extra.appendChild(D.el('div', { class: 'tbx-new-file' }, [input, info]));
+			} else if (chosen.key === 'html') {
+				extra.appendChild(D.el('textarea', { rows: 8, class: 'large-text code', dir: 'ltr', 'data-ref': 'html', placeholder: __('<table><thead><tr><th>…</th></tr></thead><tbody><tr><td>…</td></tr></tbody></table>', 'tablex') }));
 			} else if (chosen.key === 'paste') {
-				var ta = D.el('textarea', { rows: 6, class: 'large-text code', 'data-ref': 'paste', placeholder: 'Copy cells in Excel / Google Sheets and paste here (Ctrl+V)' });
+				var ta = D.el('textarea', { rows: 6, class: 'large-text code', 'data-ref': 'paste', placeholder: __('Copy cells in Excel / Google Sheets and paste here (Ctrl+V)', 'tablex') });
 				extra.appendChild(ta);
 			} else {
-				var preview = D.el('table', { class: 'tx-mini-table' });
+				var preview = D.el('table', { class: 'tbx-mini-table' });
 				chosen.data.slice(0, 4).forEach(function (r, i) { preview.appendChild(D.el('tr', {}, r.map(function (c) { return D.el(i ? 'td' : 'th', { text: c }); }))); });
 				extra.appendChild(preview);
 			}
 		}
 		TEMPLATES.forEach(function (t) {
 			var b = D.el('button', {
-				type: 'button', role: 'radio', class: 'tx-template' + (t === chosen ? ' is-active' : ''), 'aria-checked': t === chosen ? 'true' : 'false',
+				type: 'button', role: 'radio', class: 'tbx-template' + (t === chosen ? ' is-active' : ''), 'aria-checked': t === chosen ? 'true' : 'false',
 				onclick: function () {
 					chosen = t;
 					Array.prototype.forEach.call(tplBox.children, function (n) { n.classList.remove('is-active'); n.setAttribute('aria-checked', 'false'); });
@@ -128,7 +140,7 @@
 					if (t.preset) { selectPreset(t.preset); }
 					renderExtra();
 				}
-			}, [D.el('span', { class: 'tx-template-icon', text: t.icon }), D.el('strong', { text: t.label }), D.el('span', { text: t.desc })]);
+			}, [D.el('span', { class: 'tbx-template-icon', text: t.icon }), D.el('strong', { text: t.label }), D.el('span', { text: t.desc })]);
 			tplBox.appendChild(b);
 		});
 		renderExtra();
@@ -136,16 +148,16 @@
 		var presetBox = ref('new-presets');
 		function selectPreset(slug) {
 			chosenPreset = slug;
-			Array.prototype.forEach.call(presetBox.querySelectorAll('.tx-preset'), function (n) { n.classList.toggle('is-active', n.getAttribute('data-slug') === slug); });
+			Array.prototype.forEach.call(presetBox.querySelectorAll('.tbx-preset'), function (n) { n.classList.toggle('is-active', n.getAttribute('data-slug') === slug); });
 		}
 		Promise.all([api('design/schema'), api('design/preset-previews')]).then(function (res) {
 			presetBox.textContent = '';
-			if (!res[0].ok) { presetBox.textContent = res[0].data.message || 'Error'; return; }
+			if (!res[0].ok) { presetBox.textContent = res[0].data.message || __('Something went wrong. Reload the page and try again.', 'tablex'); return; }
 			chosenPreset = res[0].data.site.preset;
 			res[0].data.presets.forEach(function (p) {
-				var thumb = D.el('div', { class: 'tx-preset-thumb', 'aria-hidden': 'true' });
+				var thumb = D.el('div', { class: 'tbx-preset-thumb', 'aria-hidden': 'true' });
 				thumb.innerHTML = res[1].data[p.slug] || ''; // Shared renderer output for a fixed sample.
-				presetBox.appendChild(D.el('button', { type: 'button', class: 'tx-preset' + (p.slug === chosenPreset ? ' is-active' : ''), 'data-slug': p.slug, onclick: function () { selectPreset(p.slug); } }, [thumb, D.el('span', { class: 'tx-preset-label', text: p.label })]));
+				presetBox.appendChild(D.el('button', { type: 'button', class: 'tbx-preset' + (p.slug === chosenPreset ? ' is-active' : ''), 'data-slug': p.slug, onclick: function () { selectPreset(p.slug); } }, [thumb, D.el('span', { class: 'tbx-preset-label', text: p.label })]));
 			});
 		});
 
@@ -155,21 +167,28 @@
 				body.rows = parseInt(extra.querySelector('[data-ref="rows"]').value, 10) || 5;
 				body.cols = parseInt(extra.querySelector('[data-ref="cols"]').value, 10) || 4;
 			} else if (chosen.key === 'csv') {
-				if (!fileData || !fileData.length) { status.textContent = 'Choose a CSV file first.'; return; }
+				if (!fileData || !fileData.length) { status.textContent = __('Choose a CSV file first.', 'tablex'); return; }
 				body.data = fileData;
 			} else if (chosen.key === 'paste') {
 				var text = extra.querySelector('[data-ref="paste"]').value;
 				var rows = rect(parseDelimited(text, text.indexOf('\t') !== -1 ? '\t' : ','));
 				if (rows.length && rows[rows.length - 1].join('') === '') { rows.pop(); }
-				if (!rows.length) { status.textContent = 'Paste some cells first.'; return; }
+				if (!rows.length) { status.textContent = __('Paste some cells first.', 'tablex'); return; }
 				body.data = rows;
 			} else {
 				body.data = clone(chosen.data);
 			}
 			if (!body.title) { body.title = chosen.label; }
-			status.textContent = 'Creating…';
-			api('tables', 'POST', body).then(function (r) {
-				if (!r.ok) { status.textContent = r.data.message || 'Error'; return; }
+			status.textContent = __('Creating…', 'tablex');
+			var endpoint = 'tables';
+			if (chosen.key === 'html') {
+				var code = extra.querySelector('[data-ref="html"]').value;
+				if (code.toLowerCase().indexOf('<table') === -1) { status.textContent = __('Paste HTML that contains a <table> element.', 'tablex'); return; }
+				endpoint = 'tables/import-html';
+				body = { html: code, title: body.title, preset: body.preset };
+			}
+			api(endpoint, 'POST', body).then(function (r) {
+				if (!r.ok) { status.textContent = r.data.message || __('Something went wrong. Reload the page and try again.', 'tablex'); return; }
 				window.location.href = cfg.editUrl + r.data.id;
 			});
 		});
@@ -203,9 +222,9 @@
 	function setStatus(text, cls) {
 		var s = ref('status');
 		s.textContent = text || '';
-		s.className = 'tx-status' + (cls ? ' tx-status-' + cls : '');
+		s.className = 'tbx-status' + (cls ? ' tbx-status-' + cls : '');
 	}
-	function markDirty() { S.dirty = true; setStatus('● unsaved changes', 'dirty'); }
+	function markDirty() { S.dirty = true; setStatus(__('● unsaved changes', 'tablex'), 'dirty'); }
 
 	/* ------------------------------------------------------------ history */
 	function snapshot() { return JSON.stringify({ d: S.data, s: S.settings }); }
@@ -266,7 +285,7 @@
 		'row-below': function () { var g = range(); insertRows(g.r2 + 1, g.r2 - g.r1 + 1); S.anchor.r = S.cursor.r = g.r2 + 1; paintSelection(); },
 		'row-delete': function () {
 			var g = range(), n = g.r2 - g.r1 + 1;
-			if (n >= rows()) { window.alert('A table needs at least one row.'); return; }
+			if (n >= rows()) { window.alert(__('A table needs at least one row.', 'tablex')); return; }
 			mutate(function () { S.data.splice(g.r1, n); S.settings.visibility.rows.splice(g.r1, n); }, true);
 		},
 		'row-up': function () {
@@ -283,7 +302,7 @@
 		'col-right': function () { var g = range(); insertCols(g.c2 + 1, g.c2 - g.c1 + 1); },
 		'col-delete': function () {
 			var g = range(), n = g.c2 - g.c1 + 1;
-			if (n >= cols()) { window.alert('A table needs at least one column.'); return; }
+			if (n >= cols()) { window.alert(__('A table needs at least one column.', 'tablex')); return; }
 			mutate(function () { S.data.forEach(function (r) { r.splice(g.c1, n); }); S.settings.visibility.columns.splice(g.c1, n); }, true);
 		},
 		'col-move-left': function () {
@@ -316,7 +335,7 @@
 			var g = range(), r, c, lost = false;
 			if (g.r1 === g.r2 && g.c1 === g.c2) { return; }
 			for (r = g.r1; r <= g.r2; r++) { for (c = g.c1; c <= g.c2; c++) { if ((r !== g.r1 || c !== g.c1) && S.data[r][c] !== '' && !MARKERS[S.data[r][c]]) { lost = true; } } }
-			if (lost && !window.confirm('Merging keeps only the top-left cell content. Continue?')) { return; }
+			if (lost && !window.confirm(__('Merging keeps only the top-left cell content. Continue?', 'tablex'))) { return; }
 			mutate(function () {
 				for (r = g.r1; r <= g.r2; r++) {
 					for (c = g.c1; c <= g.c2; c++) {
@@ -336,6 +355,7 @@
 		preview: preview,
 		revisions: revisions,
 		export: exportCsv,
+		'export-html': exportHtml,
 		duplicate: duplicate
 	};
 
@@ -345,26 +365,26 @@
 		return v.length > 300 ? v.slice(0, 300) + '…' : v;
 	}
 	function cellClass(v) {
-		if (MARKERS[v]) { return 'tx-marker'; }
-		return v.indexOf('<') !== -1 ? 'tx-html' : '';
+		if (MARKERS[v]) { return 'tbx-marker'; }
+		return v.indexOf('<') !== -1 ? 'tbx-html' : '';
 	}
 	function renderGrid() {
 		var frag = document.createDocumentFragment();
 		var head = el('thead'), htr = el('tr'), vis = S.settings.visibility, h = S.settings.header_rows || 0, f = S.settings.footer_rows || 0;
-		htr.appendChild(el('th', { class: 'tx-corner', text: '' }));
+		htr.appendChild(el('th', { class: 'tbx-corner', text: '' }));
 		for (var c = 0; c < cols(); c++) {
-			htr.appendChild(el('th', { class: 'tx-colhead' + (vis.columns[c] === 0 ? ' tx-hidden-col' : ''), 'data-c': c, text: colName(c) + (vis.columns[c] === 0 ? ' ⦸' : '') }));
+			htr.appendChild(el('th', { class: 'tbx-colhead' + (vis.columns[c] === 0 ? ' tbx-hidden-col' : ''), 'data-c': c, text: colName(c) + (vis.columns[c] === 0 ? ' ⦸' : '') }));
 		}
 		head.appendChild(htr);
 		frag.appendChild(head);
 		var body = el('tbody');
 		for (var r = 0; r < rows(); r++) {
-			var kind = r < h ? ' tx-row-head' : (r >= rows() - f ? ' tx-row-foot' : '');
-			var tr = el('tr', { class: (vis.rows[r] === 0 ? 'tx-hidden-row' : '') + kind });
-			tr.appendChild(el('th', { class: 'tx-rowhead', 'data-r': r, text: String(r + 1) + (vis.rows[r] === 0 ? ' ⦸' : '') }));
+			var kind = r < h ? ' tbx-row-head' : (r >= rows() - f ? ' tbx-row-foot' : '');
+			var tr = el('tr', { class: (vis.rows[r] === 0 ? 'tbx-hidden-row' : '') + kind });
+			tr.appendChild(el('th', { class: 'tbx-rowhead', 'data-r': r, text: String(r + 1) + (vis.rows[r] === 0 ? ' ⦸' : '') }));
 			for (c = 0; c < cols(); c++) {
 				var v = S.data[r][c];
-				tr.appendChild(el('td', { 'data-r': r, 'data-c': c, class: cellClass(v) + (vis.columns[c] === 0 ? ' tx-hidden-col' : ''), text: cellText(v) }));
+				tr.appendChild(el('td', { 'data-r': r, 'data-c': c, class: cellClass(v) + (vis.columns[c] === 0 ? ' tbx-hidden-col' : ''), text: cellText(v) }));
 			}
 			body.appendChild(tr);
 		}
@@ -379,19 +399,19 @@
 		if (!cell) { return; }
 		var v = S.data[r][c];
 		cell.textContent = cellText(v);
-		cell.className = cellClass(v) + (S.settings.visibility.columns[c] === 0 ? ' tx-hidden-col' : '') + (cell.classList.contains('tx-sel') ? ' tx-sel' : '');
+		cell.className = cellClass(v) + (S.settings.visibility.columns[c] === 0 ? ' tbx-hidden-col' : '') + (cell.classList.contains('tbx-sel') ? ' tbx-sel' : '');
 	}
 	var painted = [];
 	function paintSelection() {
-		painted.forEach(function (n) { n.classList.remove('tx-sel', 'tx-cursor'); });
+		painted.forEach(function (n) { n.classList.remove('tbx-sel', 'tbx-cursor'); });
 		painted = [];
 		var g = range();
 		for (var r = g.r1; r <= g.r2; r++) {
-			for (var c = g.c1; c <= g.c2; c++) { var n = td(r, c); if (n) { n.classList.add('tx-sel'); painted.push(n); } }
+			for (var c = g.c1; c <= g.c2; c++) { var n = td(r, c); if (n) { n.classList.add('tbx-sel'); painted.push(n); } }
 		}
 		var cur = td(S.cursor.r, S.cursor.c);
 		if (cur) {
-			cur.classList.add('tx-cursor'); painted.push(cur);
+			cur.classList.add('tbx-cursor'); painted.push(cur);
 			if (cur.scrollIntoView && !S.dragging) { cur.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
 		}
 	}
@@ -412,7 +432,7 @@
 		editor.style.left = cell.offsetLeft + 'px';
 		editor.style.minWidth = Math.max(cell.offsetWidth, 160) + 'px';
 		editor.style.minHeight = Math.max(cell.offsetHeight, 60) + 'px';
-		editor.classList.remove('tablix-hidden');
+		editor.classList.remove('tablex-hidden');
 		editor.focus();
 		editor.setSelectionRange(editor.value.length, editor.value.length);
 	}
@@ -420,14 +440,14 @@
 		if (!S.editing) { return; }
 		var e = S.editing, v = editor.value;
 		S.editing = null;
-		editor.classList.add('tablix-hidden');
+		editor.classList.add('tablex-hidden');
 		if (v !== S.data[e.r][e.c]) {
 			mutate(function () { S.data[e.r][e.c] = v; }, false);
 			updateCell(e.r, e.c);
 		}
 		focusGrid();
 	}
-	function cancelEdit() { S.editing = null; editor.classList.add('tablix-hidden'); focusGrid(); }
+	function cancelEdit() { S.editing = null; editor.classList.add('tablex-hidden'); focusGrid(); }
 
 	editor.addEventListener('keydown', function (e) {
 		if (e.key === 'Escape') { e.preventDefault(); cancelEdit(); }
@@ -441,10 +461,10 @@
 		var t = e.target.closest('td,th');
 		if (!t) { return; }
 		if (S.editing) { commitEdit(); }
-		if (t.classList.contains('tx-colhead')) {
+		if (t.classList.contains('tbx-colhead')) {
 			var c = +t.getAttribute('data-c');
 			S.anchor = { r: 0, c: e.shiftKey ? S.anchor.c : c }; S.cursor = { r: rows() - 1, c: c };
-		} else if (t.classList.contains('tx-rowhead')) {
+		} else if (t.classList.contains('tbx-rowhead')) {
 			var r = +t.getAttribute('data-r');
 			S.anchor = { r: e.shiftKey ? S.anchor.r : r, c: 0 }; S.cursor = { r: r, c: cols() - 1 };
 		} else if (t.tagName === 'TD') {
@@ -521,14 +541,16 @@
 		var g = range();
 		var limit = cfg.maxCells || 250000;
 		var needR = g.r1 + block.length, needC = g.c1 + (block[0] ? block[0].length : 0);
-		if (Math.max(needR, rows()) * Math.max(needC, cols()) > limit) { window.alert('Pasting would exceed the editor limit of ' + limit + ' cells.'); return; }
+		/* translators: %d: maximum number of cells */
+		if (Math.max(needR, rows()) * Math.max(needC, cols()) > limit) { window.alert(sprintf(__('Pasting would exceed the editor limit of %d cells.', 'tablex'), limit)); return; }
 		mutate(function () {
 			while (cols() < needC) { S.data.forEach(function (r) { r.push(''); }); }
 			while (rows() < needR) { S.data.push(emptyRow()); }
 			block.forEach(function (row, i) { row.forEach(function (v, j) { S.data[g.r1 + i][g.c1 + j] = v; }); });
 			S.anchor = { r: g.r1, c: g.c1 }; S.cursor = { r: needR - 1, c: needC - 1 };
 		}, true);
-		setStatus('Pasted ' + block.length + ' × ' + (block[0] ? block[0].length : 0) + ' ● unsaved', 'dirty');
+		/* translators: %1$d: rows, %2$d: columns */
+		setStatus(sprintf(__('Pasted %1$d × %2$d (unsaved)', 'tablex'), block.length, block[0] ? block[0].length : 0), 'dirty');
 	});
 
 	/* ------------------------------------------------------------ side panel */
@@ -550,7 +572,7 @@
 		ref(k).addEventListener('input', function () { S[k] = ref(k).value; markDirty(); });
 	});
 	ref('shortcode').addEventListener('click', function () {
-		if (navigator.clipboard) { navigator.clipboard.writeText(ref('shortcode').textContent); setStatus('Shortcode copied'); }
+		if (navigator.clipboard) { navigator.clipboard.writeText(ref('shortcode').textContent); setStatus(__('Shortcode copied', 'tablex')); }
 	});
 
 	/* ------------------------------------------------------------ load / save */
@@ -562,10 +584,12 @@
 		syncVisibility(); clampSelection(); fillSettings(); renderGrid();
 		var note = ref('source-note');
 		if (p.source) {
-			note.querySelector('p').textContent = 'Linked to ' + p.source.type + ' table #' + p.source.id + ' (sync: ' + p.source.sync_mode + ', ' + p.source.status + '). Edits made here are detected as a conflict at the next sync; you will be asked which version to keep.';
-			note.classList.remove('tablix-hidden');
-		} else { note.classList.add('tablix-hidden'); }
-		if (rows() * cols() > 60000) { setStatus('Large table (' + rows() * cols() + ' cells): editing may be slow.', 'warn'); }
+			/* translators: %1$s: source plugin, %2$s: source table ID, %3$s: sync mode, %4$s: link status */
+			note.querySelector('p').textContent = sprintf(__('Linked to %1$s table #%2$s (sync: %3$s, %4$s). Edits made here are detected as a conflict at the next sync; you will be asked which version to keep.', 'tablex'), p.source.type, p.source.id, p.source.sync_mode, p.source.status);
+			note.classList.remove('tablex-hidden');
+		} else { note.classList.add('tablex-hidden'); }
+		/* translators: %d: number of cells */
+		if (rows() * cols() > 60000) { setStatus(sprintf(__('Large table (%d cells): editing may be slow.', 'tablex'), rows() * cols()), 'warn'); }
 	}
 	function payload() {
 		var p = { version: S.version, title: S.title, description: S.description, caption: S.caption, data: S.data, settings: S.settings };
@@ -575,20 +599,24 @@
 	function save() {
 		if (S.editing) { commitEdit(); }
 		var sent = JSON.stringify(S.data);
-		setStatus('Saving…');
+		setStatus(__('Saving…', 'tablex'));
 		return api('tables/' + cfg.tableId, 'PUT', payload()).then(function (r) {
 			if (r.status === 409) {
-				setStatus('Conflict: changed elsewhere', 'error');
+				setStatus(__('Conflict: changed elsewhere', 'tablex'), 'error');
 				if (window.confirm(r.data.message + '\n\nReload now? (Your unsaved changes will be lost.)')) { S.dirty = false; window.location.reload(); }
 				return;
 			}
-			if (!r.ok) { setStatus(r.data.message || ('Error ' + r.status), 'error'); return; }
+			/* translators: %d: HTTP status code */
+			if (!r.ok) { setStatus(r.data.message || sprintf(__('Error %d', 'tablex'), r.status), 'error'); return; }
 			var undoStack = S.undo, redoStack = S.redo;
 			load(r.data);
 			S.undo = undoStack; S.redo = redoStack;
 			S.dirty = false;
 			var changed = JSON.stringify(r.data.data) !== sent;
-			setStatus(changed ? 'Saved — some HTML was removed by the security filter' : 'Saved ' + new Date().toLocaleTimeString(), changed ? 'warn' : 'ok');
+			/* translators: %s: time */
+			var savedAt = sprintf(__('Saved at %s', 'tablex'), new Date().toLocaleTimeString());
+			var savedMsg = changed ? __('Saved. Some HTML was removed by the security filter.', 'tablex') : savedAt;
+			setStatus(savedMsg, changed ? 'warn' : 'ok');
 		});
 	}
 	function openDialog(node) {
@@ -600,52 +628,85 @@
 	function preview() {
 		if (S.editing) { commitEdit(); }
 		api('tables/' + cfg.tableId + '/preview', 'POST', payload()).then(function (r) {
-			if (!r.ok) { setStatus(r.data.message || 'Error', 'error'); return; }
-			var box = el('div', { class: 'tx-preview' });
+			if (!r.ok) { setStatus(r.data.message || __('Something went wrong. Reload the page and try again.', 'tablex'), 'error'); return; }
+			var box = el('div', { class: 'tbx-preview' });
 			box.innerHTML = r.data.html; // Server output of the shared renderer (cells filtered with wp_kses_post).
 			openDialog(box);
 		});
 	}
 	function revisions() {
 		api('tables/' + cfg.tableId + '/revisions').then(function (r) {
-			if (!r.ok) { setStatus(r.data.message || 'Error', 'error'); return; }
+			if (!r.ok) { setStatus(r.data.message || __('Something went wrong. Reload the page and try again.', 'tablex'), 'error'); return; }
 			var list = el('table', { class: 'widefat striped' });
-			list.appendChild(el('thead', {}, [el('tr', {}, [el('th', { text: 'Date (UTC)' }), el('th', { text: 'Reason' }), el('th', { text: 'Author' }), el('th', { text: 'Size' }), el('th', { text: '' })])]));
+			list.appendChild(el('thead', {}, [el('tr', {}, [el('th', { text: __('Date (UTC)', 'tablex') }), el('th', { text: __('Reason', 'tablex') }), el('th', { text: __('Author', 'tablex') }), el('th', { text: __('Size', 'tablex') }), el('th', { text: '' })])]));
 			var tb = el('tbody');
-			if (!r.data.length) { tb.appendChild(el('tr', {}, [el('td', { colspan: '5', text: 'No revisions yet. A revision is stored before every save and sync.' })])); }
+			if (!r.data.length) { tb.appendChild(el('tr', {}, [el('td', { colspan: '5', text: __('No revisions yet. A revision is stored before every save and sync.', 'tablex') })])); }
 			r.data.forEach(function (rev) {
 				tb.appendChild(el('tr', {}, [
 					el('td', { text: rev.created_at }), el('td', { text: rev.reason }), el('td', { text: rev.author }),
 					el('td', { text: Math.round(rev.bytes / 1024) + ' KB' }),
 					el('td', {}, [el('button', {
-						type: 'button', class: 'button button-small', text: 'Restore',
+						type: 'button', class: 'button button-small', text: __('Restore', 'tablex'),
 						onclick: function () {
-							if (S.dirty && !window.confirm('You have unsaved changes that will be discarded. Continue?')) { return; }
+							if (S.dirty && !window.confirm(__('You have unsaved changes that will be discarded. Continue?', 'tablex'))) { return; }
 							api('tables/' + cfg.tableId + '/revisions/' + rev.id + '/restore', 'POST', { version: S.version }).then(function (res) {
-								if (!res.ok) { window.alert(res.data.message || 'Error'); return; }
+								if (!res.ok) { window.alert(res.data.message || __('Something went wrong. Reload the page and try again.', 'tablex')); return; }
 								load(res.data); S.dirty = false; S.undo = []; S.redo = [];
-								dialog.close(); setStatus('Revision restored (the previous state was saved as a revision)', 'ok');
+								dialog.close(); setStatus(__('Revision restored (the previous state was saved as a revision)', 'tablex'), 'ok');
 							});
 						}
 					})])
 				]));
 			});
 			list.appendChild(tb);
-			openDialog(el('div', {}, [el('h2', { text: 'Revisions' }), list]));
+			openDialog(el('div', {}, [el('h2', { text: __('Revisions', 'tablex') }), list]));
 		});
 	}
 	function exportCsv() {
 		api('tables/' + cfg.tableId + '/export').then(function (r) {
-			if (!r.ok) { setStatus(r.data.message || 'Error', 'error'); return; }
+			if (!r.ok) { setStatus(r.data.message || __('Something went wrong. Reload the page and try again.', 'tablex'), 'error'); return; }
 			var a = el('a', { href: URL.createObjectURL(new Blob([r.data.csv], { type: 'text/csv;charset=utf-8' })), download: r.data.filename });
 			document.body.appendChild(a); a.click(); a.remove();
-			if (S.dirty) { setStatus('Exported the last saved version (save first to include unsaved changes)', 'warn'); }
+			if (S.dirty) { setStatus(__('Exported the last saved version (save first to include unsaved changes)', 'tablex'), 'warn'); }
+		});
+	}
+	function exportHtml() {
+		api('tables/' + cfg.tableId + '/export-html').then(function (r) {
+			if (!r.ok) { setStatus(r.data.message || __('Something went wrong. Reload the page and try again.', 'tablex'), 'error'); return; }
+			var code = el('textarea', { class: 'large-text code', rows: 12, dir: 'ltr', readonly: 'readonly' });
+			code.value = r.data.snippet;
+			var copied = el('span', { class: 'tbx-muted', 'aria-live': 'polite' });
+			openDialog(el('div', { class: 'tbx-export' }, [
+				el('h2', { text: __('Export HTML', 'tablex') }),
+				el('p', { text: __('Copy the code below into any page or email, or download a standalone HTML file that includes the styles.', 'tablex') }),
+				code,
+				el('p', {}, [
+					el('button', {
+						type: 'button', class: 'button button-primary', text: __('Copy code', 'tablex'),
+						onclick: function () {
+							code.select();
+							var done = function () { copied.textContent = __('Copied', 'tablex'); };
+							if (navigator.clipboard) { navigator.clipboard.writeText(code.value).then(done, function () { document.execCommand('copy'); done(); }); } else { document.execCommand('copy'); done(); }
+						}
+					}),
+					' ',
+					el('button', {
+						type: 'button', class: 'button', text: __('Download .html', 'tablex'),
+						onclick: function () {
+							var a = el('a', { href: URL.createObjectURL(new Blob([r.data.document], { type: 'text/html;charset=utf-8' })), download: r.data.filename });
+							document.body.appendChild(a); a.click(); a.remove();
+						}
+					}),
+					' ', copied
+				])
+			]));
+			if (S.dirty) { setStatus(__('Exported the last saved version (save first to include unsaved changes)', 'tablex'), 'warn'); }
 		});
 	}
 	function duplicate() {
-		if (S.dirty && !window.confirm('Duplicate the last saved version? Unsaved changes are not included.')) { return; }
+		if (S.dirty && !window.confirm(__('Duplicate the last saved version? Unsaved changes are not included.', 'tablex'))) { return; }
 		api('tables/' + cfg.tableId + '/duplicate', 'POST').then(function (r) {
-			if (!r.ok) { setStatus(r.data.message || 'Error', 'error'); return; }
+			if (!r.ok) { setStatus(r.data.message || __('Something went wrong. Reload the page and try again.', 'tablex'), 'error'); return; }
 			S.dirty = false;
 			window.location.href = cfg.editUrl + r.data.id;
 		});
@@ -666,17 +727,17 @@
 	});
 
 	/* ------------------------------------------------------------ tabs + Design Studio */
-	var D = window.TablixDesignStudio;
+	var D = window.TableXDesignStudio;
 	var studioLoaded = false;
 	function showTab(name) {
-		Array.prototype.forEach.call(root.querySelectorAll('.tx-tab'), function (t) {
+		Array.prototype.forEach.call(root.querySelectorAll('.tbx-tab'), function (t) {
 			var on = t.getAttribute('data-tab') === name;
 			t.classList.toggle('is-active', on); t.setAttribute('aria-selected', on ? 'true' : 'false');
 		});
-		Array.prototype.forEach.call(root.querySelectorAll('.tx-pane'), function (p) { p.hidden = p.getAttribute('data-pane') !== name; });
+		Array.prototype.forEach.call(root.querySelectorAll('.tbx-pane'), function (p) { p.hidden = p.getAttribute('data-pane') !== name; });
 		if (name === 'design') { if (S.editing) { commitEdit(); } loadStudio(); refreshPreview(); }
 	}
-	Array.prototype.forEach.call(root.querySelectorAll('.tx-tab'), function (t) { t.addEventListener('click', function () { showTab(t.getAttribute('data-tab')); }); });
+	Array.prototype.forEach.call(root.querySelectorAll('.tbx-tab'), function (t) { t.addEventListener('click', function () { showTab(t.getAttribute('data-tab')); }); });
 
 	var designStatus = ref('design-status');
 	var refreshPreview = D.debounce(function () {
@@ -685,17 +746,17 @@
 		});
 	}, 250);
 	var autosave = D.debounce(function () {
-		designStatus.textContent = 'Saving…';
+		designStatus.textContent = __('Saving…', 'tablex');
 		api('tables/' + cfg.tableId + '/design', 'PUT', S.design).then(function (r) {
-			designStatus.textContent = r.ok ? 'Design saved ✓' : (r.data.message || 'Error');
-			designStatus.className = 'tx-design-status ' + (r.ok ? 'is-ok' : 'is-error');
+			designStatus.textContent = r.ok ? __('Design saved', 'tablex') : (r.data.message || __('Something went wrong. Reload the page and try again.', 'tablex'));
+			designStatus.className = 'tbx-design-status ' + (r.ok ? 'is-ok' : 'is-error');
 		});
 	}, 700);
 	function loadStudio(force) {
 		if (studioLoaded && !force) { return; }
 		studioLoaded = true;
 		Promise.all([api('design/schema'), api('design/preset-previews'), api('tables/' + cfg.tableId + '/design')]).then(function (res) {
-			if (!res[0].ok || !res[2].ok) { ref('studio').textContent = (res[0].data.message || res[2].data.message || 'Error'); return; }
+			if (!res[0].ok || !res[2].ok) { ref('studio').textContent = (res[0].data.message || res[2].data.message || __('Something went wrong. Reload the page and try again.', 'tablex')); return; }
 			if (!S.design) { S.design = res[2].data.style; }
 			D.mount(ref('studio'), {
 				schema: res[0].data, previews: res[1].data, value: S.design, allowSitePreset: true, api: api,
@@ -711,14 +772,14 @@
 		});
 	});
 
-	setStatus('Loading…');
+	setStatus(__('Loading…', 'tablex'));
 	api('tables/' + cfg.tableId).then(function (r) {
-		if (!r.ok) { setStatus(r.data.message || 'Error', 'error'); return; }
+		if (!r.ok) { setStatus(r.data.message || __('Something went wrong. Reload the page and try again.', 'tablex'), 'error'); return; }
 		load(r.data);
 		setStatus('');
 		focusGrid();
 	});
 
 	// Exposed for automated tests only.
-	window.TablixEditorState = S;
+	window.TableXEditorState = S;
 })();

@@ -6,12 +6,12 @@
 
 require __DIR__ . '/lib.php';
 
-$model   = tx_tp_model();
+$model   = tbx_tp_model();
 $version = defined( 'TablePress::version' ) ? TablePress::version : '0';
 $is_v3   = version_compare( $version, '3.0', '>=' );
 echo "TablePress {$version}\n";
 
-function tx_seed_table( $model, string $name, string $desc, array $data, array $options = array(), array $visibility = array() ) {
+function tbx_seed_table( $model, string $name, string $desc, array $data, array $options = array(), array $visibility = array() ) {
 	$t                = $model->get_table_template();
 	$t['name']        = $name;
 	$t['description'] = $desc;
@@ -34,7 +34,7 @@ function tx_seed_table( $model, string $name, string $desc, array $data, array $
 }
 
 // A: hard content.
-tx_seed_table(
+tbx_seed_table(
 	$model,
 	'Unicode & HTML',
 	'توضیح جدول با ایموجی 😀 و <strong>HTML</strong>',
@@ -53,10 +53,10 @@ $big = array( array( 'ID', 'Col B', 'Col C', 'Col D', 'Col E', 'Col F', 'Col G',
 for ( $r = 1; $r <= 1500; $r++ ) {
 	$big[] = array( (string) $r, "ردیف {$r}", 'b' . $r, '<a href="/p/' . $r . '">p' . $r . '</a>', str_repeat( 'x', $r % 50 ), '', '۱۲۳', 'z' );
 }
-tx_seed_table( $model, 'Big table', '', $big );
+tbx_seed_table( $model, 'Big table', '', $big );
 
 // C: options + visibility.
-tx_seed_table(
+tbx_seed_table(
 	$model,
 	'Options table',
 	'desc',
@@ -83,6 +83,6 @@ tx_seed_table(
 );
 
 // D: minimal.
-tx_seed_table( $model, 'Empty 1x1', '', array( array( '' ) ) );
+tbx_seed_table( $model, 'Empty 1x1', '', array( array( '' ) ) );
 
 echo "SEED_OK\n";

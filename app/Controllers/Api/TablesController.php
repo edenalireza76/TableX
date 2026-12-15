@@ -1,21 +1,21 @@
 <?php
 /**
- * Tablix tables:
+ * TableX tables:
  * GET    /tables
- * DELETE /tables/{id}?confirm=1      deletes the Tablix copy only
- * POST   /tables/{id}/sync           {resolution?: take_source|keep_tablix, force?: bool}
+ * DELETE /tables/{id}?confirm=1      deletes the TableX copy only
+ * POST   /tables/{id}/sync           {resolution?: take_source|keep_tablex, force?: bool}
  * POST   /tables/{id}/sync-mode      {mode: none|manual|auto}
  *
- * @package Tablix
+ * @package TableX
  */
 
-namespace Tablix\Controllers\Api;
+namespace TableX\Controllers\Api;
 
-use Tablix\Models\SyncLog;
-use Tablix\Models\Table;
-use Tablix\Models\TableSource;
-use Tablix\Services\Import\ImportManager;
-use Tablix\Services\Sync\SyncManager;
+use TableX\Models\SyncLog;
+use TableX\Models\Table;
+use TableX\Models\TableSource;
+use TableX\Services\Import\ImportManager;
+use TableX\Services\Sync\SyncManager;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -51,7 +51,7 @@ final class TablesController extends RestController {
 				'resolution' => array(
 					'type'    => 'string',
 					'default' => '',
-					'enum'    => array( '', SyncManager::RESOLUTION_TAKE_SOURCE, SyncManager::RESOLUTION_KEEP_TABLIX ),
+					'enum'    => array( '', SyncManager::RESOLUTION_TAKE_SOURCE, SyncManager::RESOLUTION_KEEP_TABLEX ),
 				),
 				'force'      => array(
 					'type'    => 'boolean',
@@ -96,7 +96,7 @@ final class TablesController extends RestController {
 				'rows'        => (int) $table->row_count,
 				'cols'        => (int) $table->col_count,
 				'updated_at'  => (string) $table->updated_at,
-				'shortcode'   => sprintf( '[tablix id="%d"]', $table->id() ),
+				'shortcode'   => sprintf( '[tablex id="%d"]', $table->id() ),
 				'source'      => $link ? array(
 					'type'           => (string) $link->source_type,
 					'id'             => (string) $link->source_id,
@@ -112,14 +112,14 @@ final class TablesController extends RestController {
 	/** @return array<string, mixed>|\WP_Error */
 	public function destroy( \WP_REST_Request $request ) {
 		if ( true !== $request['confirm'] ) {
-			return new \WP_Error( 'tablix_confirm_required', __( 'Deletion must be confirmed.', 'tablix' ), array( 'status' => 400 ) );
+			return new \WP_Error( 'tablex_confirm_required', __( 'Deletion must be confirmed.', 'tablex' ), array( 'status' => 400 ) );
 		}
 		$table = Table::find( (int) $request['id'] );
 		if ( ! $table ) {
-			return new \WP_Error( 'tablix_table_not_found', __( 'Table not found.', 'tablix' ), array( 'status' => 404 ) );
+			return new \WP_Error( 'tablex_table_not_found', __( 'Table not found.', 'tablex' ), array( 'status' => 404 ) );
 		}
 		Table::purge( $table->id() );
-		SyncLog::log( 'table_deleted', sprintf( 'Tablix table #%d deleted (source data untouched).', $table->id() ), $table->id() );
+		SyncLog::log( 'table_deleted', sprintf( 'TableX table #%d deleted (source data untouched).', $table->id() ), $table->id() );
 		return array(
 			'deleted' => true,
 			'id'      => $table->id(),
@@ -135,7 +135,7 @@ final class TablesController extends RestController {
 	public function sync_mode( \WP_REST_Request $request ) {
 		$link = TableSource::first( array( 'table_id' => (int) $request['id'] ) );
 		if ( ! $link ) {
-			return new \WP_Error( 'tablix_not_linked', __( 'This table is not linked to a source.', 'tablix' ), array( 'status' => 400 ) );
+			return new \WP_Error( 'tablex_not_linked', __( 'This table is not linked to a source.', 'tablex' ), array( 'status' => 400 ) );
 		}
 		$link->update(
 			array(

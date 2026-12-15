@@ -1,0 +1,1701 @@
+# Copyright (C) 2026 alirezamoghimian
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: TableX 0.3.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/tablex\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-15T12:24:11+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: tablex\n"
+
+#. Plugin Name of the plugin
+#: tablex.php
+msgid "TableX"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: tablex.php
+msgid "https://github.com/edenalireza76/TableX"
+msgstr ""
+
+#. Description of the plugin
+#: tablex.php
+msgid "Beautiful, responsive and SEO-friendly tables: a spreadsheet-style editor, a visual Design Studio, an Elementor widget, HTML/CSV import and export, and lossless TablePress migration."
+msgstr ""
+
+#. Author of the plugin
+#: tablex.php
+msgid "alirezamoghimian"
+msgstr ""
+
+#. Author URI of the plugin
+#: tablex.php
+msgid "https://alirezamoghimian.ir"
+msgstr ""
+
+#: app/Controllers/Admin/AdminController.php:31
+#: app/Views/admin/partials/header.php:22
+msgctxt "plugin name"
+msgid "TableX"
+msgstr ""
+
+#: app/Controllers/Admin/AdminController.php:33
+#: app/Views/admin/partials/header.php:13
+#: app/Views/admin/tables.php:12
+msgid "All Tables"
+msgstr ""
+
+#: app/Controllers/Admin/AdminController.php:36
+#: app/Views/admin/editor.php:47
+msgid "Edit Table"
+msgstr ""
+
+#: app/Controllers/Admin/AdminController.php:36
+#: app/Controllers/Admin/AdminController.php:37
+#: app/Views/admin/partials/header.php:14
+#: app/Views/admin/tables.php:13
+msgid "Add New"
+msgstr ""
+
+#: app/Controllers/Admin/AdminController.php:38
+#: app/Views/admin/partials/header.php:15
+#: assets/admin/admin.js:153
+msgid "Import"
+msgstr ""
+
+#: app/Controllers/Admin/AdminController.php:39
+#: app/Views/admin/partials/header.php:16
+#: app/Views/admin/settings.php:12
+msgid "Settings"
+msgstr ""
+
+#: app/Controllers/Admin/AdminController.php:63
+msgid "Delete this TableX table? The original TablePress table is not affected. This cannot be undone."
+msgstr ""
+
+#: app/Controllers/Admin/AdminController.php:64
+msgid ""
+"Both TablePress and the TableX copy changed.\n"
+"\n"
+"OK = take TablePress content (a revision is saved, design is kept)\n"
+"Cancel = keep TableX content"
+msgstr ""
+
+#: app/Controllers/Admin/AdminController.php:65
+msgid "Already up to date."
+msgstr ""
+
+#: app/Controllers/Admin/AdminController.php:66
+msgid "Select at least one table."
+msgstr ""
+
+#: app/Controllers/Admin/AdminController.php:67
+msgid "Stopped. Unfinished jobs can be resumed."
+msgstr ""
+
+#: app/Controllers/Admin/AdminController.php:68
+msgid "Not imported"
+msgstr ""
+
+#: app/Controllers/Admin/AdminController.php:69
+msgid "Imported"
+msgstr ""
+
+#: app/Controllers/Admin/AdminController.php:70
+msgid "Verified"
+msgstr ""
+
+#: app/Controllers/Admin/AdminController.php:71
+msgid "Imported with warnings"
+msgstr ""
+
+#: app/Controllers/Admin/AdminController.php:72
+msgid "Incomplete — not published"
+msgstr ""
+
+#: app/Controllers/Admin/AdminController.php:73
+msgid "Failed"
+msgstr ""
+
+#: app/Controllers/Admin/AdminController.php:74
+msgid "No TablePress tables were found on this site."
+msgstr ""
+
+#: app/Controllers/Admin/AdminController.php:137
+msgid "You do not have permission to access this page."
+msgstr ""
+
+#: app/Controllers/Api/DesignController.php:92
+msgid "Plan"
+msgstr ""
+
+#: app/Controllers/Api/DesignController.php:92
+msgid "Speed"
+msgstr ""
+
+#: app/Controllers/Api/DesignController.php:92
+#: app/Controllers/Api/DesignController.php:122
+msgid "Price"
+msgstr ""
+
+#: app/Controllers/Api/DesignController.php:122
+msgid "Product"
+msgstr ""
+
+#: app/Controllers/Api/DesignController.php:122
+msgid "Rating"
+msgstr ""
+
+#: app/Controllers/Api/DesignController.php:122
+msgid "Link"
+msgstr ""
+
+#: app/Controllers/Api/DesignController.php:123
+#: app/Controllers/Api/DesignController.php:124
+#: app/Controllers/Api/DesignController.php:125
+#: app/Controllers/Api/DesignController.php:126
+msgid "View"
+msgstr ""
+
+#: app/Controllers/Api/DesignController.php:145
+#: app/Controllers/Api/DesignController.php:159
+#: app/Controllers/Api/TablesController.php:119
+#: app/Services/Editor/TableEditor.php:384
+msgid "Table not found."
+msgstr ""
+
+#: app/Controllers/Api/DesignController.php:178
+msgid "My preset"
+msgstr ""
+
+#: app/Controllers/Api/DesignController.php:190
+msgid "Preset not found."
+msgstr ""
+
+#: app/Controllers/Api/JobsController.php:84
+#: app/Services/Import/ImportManager.php:115
+#: app/Services/Import/ImportManager.php:170
+#: app/Services/Import/ImportManager.php:194
+msgid "Import job not found."
+msgstr ""
+
+#: app/Controllers/Api/SourcesController.php:34
+#: app/Controllers/Api/SourcesController.php:74
+#: app/Services/Import/ImportManager.php:58
+#: app/Services/Sync/SyncManager.php:50
+msgid "Unknown source type."
+msgstr ""
+
+#: app/Controllers/Api/TablesController.php:115
+msgid "Deletion must be confirmed."
+msgstr ""
+
+#: app/Controllers/Api/TablesController.php:138
+#: app/Services/Import/ImportManager.php:78
+#: app/Services/Sync/SyncManager.php:84
+msgid "This table is not linked to a source."
+msgstr ""
+
+#: app/Integrations/Elementor/TablePressCompatWidget.php:30
+msgid "TablePress table (via TableX)"
+msgstr ""
+
+#: app/Integrations/Elementor/TablePressCompatWidget.php:50
+#: app/Integrations/Elementor/TableWidget.php:65
+#: app/Integrations/Elementor/TableWidget.php:81
+#: app/Views/admin/editor.php:122
+msgid "Table"
+msgstr ""
+
+#: app/Integrations/Elementor/TablePressCompatWidget.php:54
+msgid "TablePress table ID"
+msgstr ""
+
+#: app/Integrations/Elementor/TablePressCompatWidget.php:56
+msgid "Rendered from the imported TableX copy. Replace with the \"TableX Table\" widget for full styling controls."
+msgstr ""
+
+#: app/Integrations/Elementor/TableWidget.php:35
+msgid "TableX Table"
+msgstr ""
+
+#: app/Integrations/Elementor/TableWidget.php:56
+msgid "— Select a table —"
+msgstr ""
+
+#: app/Integrations/Elementor/TableWidget.php:69
+msgid "Source"
+msgstr ""
+
+#: app/Integrations/Elementor/TableWidget.php:73
+msgid "Existing TableX table"
+msgstr ""
+
+#: app/Integrations/Elementor/TableWidget.php:74
+msgid "Build here in Elementor"
+msgstr ""
+
+#. translators: %s: admin URL
+#: app/Integrations/Elementor/TableWidget.php:88
+#, php-format
+msgid "Edit content in <a href=\"%s\" target=\"_blank\">TableX → All Tables</a>."
+msgstr ""
+
+#: app/Integrations/Elementor/TableWidget.php:96
+msgid "Table data"
+msgstr ""
+
+#: app/Integrations/Elementor/TableWidget.php:100
+msgid "One row per line. Paste cells from Excel / Google Sheets, or separate cells with | or commas. HTML (links, images) is allowed."
+msgstr ""
+
+#: app/Integrations/Elementor/TableWidget.php:107
+#: app/Views/admin/editor.php:126
+msgid "Header rows"
+msgstr ""
+
+#: app/Integrations/Elementor/TableWidget.php:118
+#: app/Views/admin/editor.php:124
+msgid "Caption (accessibility / SEO)"
+msgstr ""
+
+#: app/Integrations/Elementor/TableWidget.php:126
+#: app/Views/admin/editor.php:128
+msgid "Striped rows"
+msgstr ""
+
+#: app/Integrations/Elementor/TableWidget.php:130
+msgid "Table setting"
+msgstr ""
+
+#: app/Integrations/Elementor/TableWidget.php:131
+#: app/Integrations/Elementor/TableWidget.php:219
+msgid "Yes"
+msgstr ""
+
+#: app/Integrations/Elementor/TableWidget.php:132
+#: app/Integrations/Elementor/TableWidget.php:220
+msgid "No"
+msgstr ""
+
+#: app/Integrations/Elementor/TableWidget.php:139
+msgid "Table / site default"
+msgstr ""
+
+#: app/Integrations/Elementor/TableWidget.php:143
+msgid "Style preset"
+msgstr ""
+
+#: app/Integrations/Elementor/TableWidget.php:147
+msgid "Preset"
+msgstr ""
+
+#: app/Integrations/Elementor/TableWidget.php:151
+msgid "Start from a preset, then fine-tune below. Empty fields keep the preset value."
+msgstr ""
+
+#: app/Integrations/Elementor/TableWidget.php:167
+msgid "Header typography (Elementor)"
+msgstr ""
+
+#: app/Integrations/Elementor/TableWidget.php:175
+msgid "Body typography (Elementor)"
+msgstr ""
+
+#: app/Integrations/Elementor/TableWidget.php:210
+#: app/Integrations/Elementor/TableWidget.php:218
+msgid "Default"
+msgstr ""
+
+#: app/Integrations/Elementor/TableWidget.php:231
+msgid "Use \"selector\" to target this table, e.g. selector td { font-weight: 600; }"
+msgstr ""
+
+#: app/Integrations/Elementor/TableWidget.php:246
+msgid "Add some rows in the \"Table data\" field."
+msgstr ""
+
+#: app/Integrations/Elementor/TableWidget.php:270
+msgid "Select a TableX table in the widget settings."
+msgstr ""
+
+#: app/Integrations/Elementor/TableWidget.php:275
+msgid "This table no longer exists."
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:25
+msgid "Start"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:26
+msgid "Center"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:27
+msgid "End"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:31
+msgid "Colors"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:33
+msgid "Accent"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:34
+msgid "Header background"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:35
+msgid "Header text"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:36
+msgid "Body background"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:37
+msgid "Body text"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:38
+msgid "Stripe background"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:39
+msgid "Hover background"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:40
+msgid "Border color"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:41
+msgid "Link color"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:45
+msgid "Typography"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:50
+msgid "Font"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:52
+msgid "Theme font"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:53
+msgid "Vazirmatn (if installed by your theme)"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:54
+msgid "System UI"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:55
+msgid "Serif"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:56
+msgid "Monospace"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:59
+msgid "Body size"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:60
+msgid "Header size"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:64
+msgid "Header weight"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:67
+msgid "Line height"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:68
+msgid "Body alignment"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:69
+msgid "Header alignment"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:73
+msgid "Header case"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:75
+msgid "Normal"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:76
+msgid "UPPERCASE"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:82
+msgid "Layout & borders"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:87
+msgid "Row layout"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:89
+msgid "Standard"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:90
+msgid "Floating rows"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:91
+msgid "Boxed cells"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:92
+msgid "Minimal lines"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:98
+msgid "Header style"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:100
+msgid "Gradient"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:101
+msgid "Solid"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:102
+msgid "Soft tint"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:103
+msgid "Underline"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:106
+msgid "Cell padding (vertical)"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:107
+msgid "Cell padding (horizontal)"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:108
+msgid "Corner radius"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:112
+msgid "Borders"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:114
+msgid "Between rows"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:115
+msgid "All cells"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:116
+msgid "Outline only"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:117
+#: app/Services/Design/DesignSchema.php:126
+#: app/Services/Design/DesignSchema.php:153
+msgid "None"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:120
+msgid "Border width"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:124
+msgid "Shadow"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:127
+msgid "Soft"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:128
+msgid "Medium"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:129
+msgid "Strong"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:135
+msgid "Width"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:137
+msgid "Full width"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:138
+msgid "Fit content"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:144
+msgid "Effects"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:149
+#: app/Views/admin/editor.php:129
+msgid "Row hover"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:151
+msgid "Highlight"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:152
+msgid "Accent bar"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:156
+msgid "Emphasize first column"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:157
+msgid "Sticky header (with max height)"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:158
+msgid "Max height (0 = none)"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:162
+#: app/Views/admin/editor.php:70
+#: app/Views/admin/settings.php:39
+msgid "Mobile"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:167
+msgid "On small screens"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:169
+msgid "Horizontal scroll"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:170
+msgid "Stack rows as cards"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:173
+msgid "Breakpoint"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:174
+msgid "Sticky first column when scrolling"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:178
+msgid "Custom CSS"
+msgstr ""
+
+#: app/Services/Design/DesignSchema.php:180
+msgid "CSS (use \"selector\" for this table)"
+msgstr ""
+
+#: app/Services/Design/Presets.php:26
+msgid "TableX Teal"
+msgstr ""
+
+#: app/Services/Design/Presets.php:30
+msgid "Aqua Soft"
+msgstr ""
+
+#: app/Services/Design/Presets.php:34
+msgid "Floating Rows"
+msgstr ""
+
+#: app/Services/Design/Presets.php:38
+msgid "Boxed Grid"
+msgstr ""
+
+#: app/Services/Design/Presets.php:42
+msgid "Editorial Lines"
+msgstr ""
+
+#: app/Services/Design/Presets.php:46
+msgid "Indigo"
+msgstr ""
+
+#: app/Services/Design/Presets.php:50
+msgid "Ocean"
+msgstr ""
+
+#: app/Services/Design/Presets.php:54
+msgid "Emerald"
+msgstr ""
+
+#: app/Services/Design/Presets.php:58
+msgid "Sunset"
+msgstr ""
+
+#: app/Services/Design/Presets.php:62
+#: assets/admin/editor.js:86
+msgid "Comparison"
+msgstr ""
+
+#: app/Services/Design/Presets.php:66
+msgid "Minimal"
+msgstr ""
+
+#: app/Services/Design/Presets.php:70
+msgid "Deep Sea (dark)"
+msgstr ""
+
+#: app/Services/Design/Presets.php:85
+msgid "Midnight (dark)"
+msgstr ""
+
+#: app/Services/Design/Presets.php:99
+msgid "Paper"
+msgstr ""
+
+#: app/Services/Design/Presets.php:103
+msgid "Compact data"
+msgstr ""
+
+#: app/Services/Design/Presets.php:107
+msgid "TablePress Classic"
+msgstr ""
+
+#: app/Services/Editor/TableEditor.php:98
+msgid "Untitled table"
+msgstr ""
+
+#: app/Services/Editor/TableEditor.php:137
+msgid "This table was changed by someone else (or by a sync) since you opened it. Reload to see the latest version."
+msgstr ""
+
+#. translators: %s: table title
+#: app/Services/Editor/TableEditor.php:202
+#, php-format
+msgid "%s (copy)"
+msgstr ""
+
+#: app/Services/Editor/TableEditor.php:240
+msgid "Revision not found."
+msgstr ""
+
+#: app/Services/Editor/TableEditor.php:244
+msgid "Revision data is unreadable."
+msgstr ""
+
+#: app/Services/Editor/TableEditor.php:417
+msgid "Table data must be a non-empty list of rows."
+msgstr ""
+
+#: app/Services/Html/HtmlTableParser.php:28
+#: app/Services/Html/HtmlTableParser.php:42
+msgid "No <table> element was found in the HTML."
+msgstr ""
+
+#: app/Services/Html/HtmlTableParser.php:31
+msgid "The PHP DOM extension is required to import HTML."
+msgstr ""
+
+#: app/Services/Html/HtmlTableParser.php:71
+msgid "The table has no rows."
+msgstr ""
+
+#: app/Services/Import/ImportManager.php:70
+msgid "This table has already been imported. Use sync to update it."
+msgstr ""
+
+#: app/Services/Import/ImportManager.php:197
+msgid "Only failed or cancelled jobs can be retried."
+msgstr ""
+
+#: app/Services/Sync/SyncManager.php:120
+msgid "Both the source and the TableX copy changed. Choose which content to keep."
+msgstr ""
+
+#. translators: %s: table ID
+#: app/Sources/TablePress/TablePressAdapter.php:150
+#, php-format
+msgid "TablePress table \"%s\" was not found."
+msgstr ""
+
+#: app/Sources/TablePress/TablePressAdapter.php:176
+msgid "TablePress reports this table as corrupted (invalid JSON). It cannot be imported without data loss."
+msgstr ""
+
+#: app/Sources/TablePress/TablePressAdapter.php:270
+msgid "The TablePress post for this table is missing."
+msgstr ""
+
+#. translators: %s: JSON error
+#: app/Sources/TablePress/TablePressAdapter.php:274
+#, php-format
+msgid "Table data is not valid JSON (%s). Nothing was imported."
+msgstr ""
+
+#: app/Views/admin/editor.php:16
+msgid "Add New Table"
+msgstr ""
+
+#: app/Views/admin/editor.php:21
+msgid "Create a new table"
+msgstr ""
+
+#: app/Views/admin/editor.php:22
+msgid "Pick a starting point and a style. Everything can be changed later in the editor and the Design Studio."
+msgstr ""
+
+#: app/Views/admin/editor.php:27
+msgid "Start from"
+msgstr ""
+
+#: app/Views/admin/editor.php:28
+msgid "Templates"
+msgstr ""
+
+#: app/Views/admin/editor.php:33
+msgid "Choose a style"
+msgstr ""
+
+#: app/Views/admin/editor.php:38
+msgid "Name it"
+msgstr ""
+
+#: app/Views/admin/editor.php:40
+msgid "e.g. Best WordPress hosting 2026"
+msgstr ""
+
+#: app/Views/admin/editor.php:40
+#: app/Views/admin/editor.php:50
+msgid "Table title"
+msgstr ""
+
+#: app/Views/admin/editor.php:41
+#: app/Views/admin/settings.php:99
+msgid "Create table"
+msgstr ""
+
+#: app/Views/admin/editor.php:51
+msgid "Click to copy"
+msgstr ""
+
+#: app/Views/admin/editor.php:53
+msgid "Save"
+msgstr ""
+
+#: app/Views/admin/editor.php:58
+msgid "Content"
+msgstr ""
+
+#: app/Views/admin/editor.php:59
+msgid "Design Studio"
+msgstr ""
+
+#: app/Views/admin/editor.php:67
+#: app/Views/admin/settings.php:36
+msgid "Preview width"
+msgstr ""
+
+#: app/Views/admin/editor.php:68
+#: app/Views/admin/settings.php:37
+msgid "Desktop"
+msgstr ""
+
+#: app/Views/admin/editor.php:69
+#: app/Views/admin/settings.php:38
+msgid "Tablet"
+msgstr ""
+
+#: app/Views/admin/editor.php:75
+msgid "Design changes are saved automatically. The preview uses the exact same renderer as your site."
+msgstr ""
+
+#: app/Views/admin/editor.php:81
+msgid "Table tools"
+msgstr ""
+
+#: app/Views/admin/editor.php:87
+msgid "+ Row above"
+msgstr ""
+
+#: app/Views/admin/editor.php:88
+msgid "+ Row below"
+msgstr ""
+
+#: app/Views/admin/editor.php:89
+msgid "− Row"
+msgstr ""
+
+#: app/Views/admin/editor.php:90
+msgid "Move rows up"
+msgstr ""
+
+#: app/Views/admin/editor.php:91
+msgid "Move rows down"
+msgstr ""
+
+#: app/Views/admin/editor.php:94
+msgid "+ Col left"
+msgstr ""
+
+#: app/Views/admin/editor.php:95
+msgid "+ Col right"
+msgstr ""
+
+#: app/Views/admin/editor.php:96
+msgid "− Col"
+msgstr ""
+
+#: app/Views/admin/editor.php:97
+msgid "Move columns left"
+msgstr ""
+
+#: app/Views/admin/editor.php:98
+msgid "Move columns right"
+msgstr ""
+
+#: app/Views/admin/editor.php:101
+msgid "Hide/show rows"
+msgstr ""
+
+#: app/Views/admin/editor.php:102
+msgid "Hide/show cols"
+msgstr ""
+
+#: app/Views/admin/editor.php:103
+msgid "Merge"
+msgstr ""
+
+#: app/Views/admin/editor.php:104
+msgid "Unmerge"
+msgstr ""
+
+#: app/Views/admin/editor.php:107
+#: assets/admin/admin.js:146
+msgid "Preview"
+msgstr ""
+
+#: app/Views/admin/editor.php:108
+#: assets/admin/editor.js:662
+msgid "Revisions"
+msgstr ""
+
+#: app/Views/admin/editor.php:109
+msgid "Export CSV"
+msgstr ""
+
+#: app/Views/admin/editor.php:110
+#: assets/admin/editor.js:680
+msgid "Export HTML"
+msgstr ""
+
+#: app/Views/admin/editor.php:111
+msgid "Duplicate"
+msgstr ""
+
+#: app/Views/admin/editor.php:116
+msgid "Table cells. Arrow keys move, Enter edits, Ctrl+V pastes from spreadsheets."
+msgstr ""
+
+#: app/Views/admin/editor.php:118
+msgid "Cell content"
+msgstr ""
+
+#: app/Views/admin/editor.php:119
+msgid "Table cells. Arrow keys move, type to edit, Ctrl+V pastes from spreadsheets."
+msgstr ""
+
+#: app/Views/admin/editor.php:123
+msgid "Description"
+msgstr ""
+
+#: app/Views/admin/editor.php:125
+msgid "Structure"
+msgstr ""
+
+#: app/Views/admin/editor.php:127
+msgid "Footer rows"
+msgstr ""
+
+#: app/Views/admin/editor.php:130
+msgid "Horizontal scrolling"
+msgstr ""
+
+#: app/Views/admin/editor.php:131
+msgid "Show title"
+msgstr ""
+
+#: app/Views/admin/editor.php:132
+msgid "Title position"
+msgstr ""
+
+#: app/Views/admin/editor.php:132
+#: app/Views/admin/editor.php:134
+msgid "Above"
+msgstr ""
+
+#: app/Views/admin/editor.php:132
+#: app/Views/admin/editor.php:134
+msgid "Below"
+msgstr ""
+
+#: app/Views/admin/editor.php:133
+msgid "Show description"
+msgstr ""
+
+#: app/Views/admin/editor.php:134
+msgid "Description position"
+msgstr ""
+
+#: app/Views/admin/editor.php:135
+msgid "Extra CSS classes"
+msgstr ""
+
+#: app/Views/admin/editor.php:136
+msgid "Interactive features (stored for an upcoming release)"
+msgstr ""
+
+#: app/Views/admin/editor.php:137
+msgid "Enable interactive features"
+msgstr ""
+
+#: app/Views/admin/editor.php:138
+msgid "Sorting"
+msgstr ""
+
+#: app/Views/admin/editor.php:139
+msgid "Search"
+msgstr ""
+
+#: app/Views/admin/editor.php:140
+msgid "Pagination"
+msgstr ""
+
+#: app/Views/admin/editor.php:141
+msgid "Rows per page"
+msgstr ""
+
+#: app/Views/admin/editor.php:142
+msgid "Shortcuts: Enter edit · Shift+Enter new line · Tab next · Del clear · Ctrl+C/V copy/paste (Excel, Sheets) · Ctrl+Z/Y · Ctrl+S save"
+msgstr ""
+
+#: app/Views/admin/editor.php:147
+#: app/Views/admin/import.php:60
+msgid "Close"
+msgstr ""
+
+#: app/Views/admin/import.php:12
+#: app/Views/admin/tables.php:14
+msgid "Import from TablePress"
+msgstr ""
+
+#: app/Views/admin/import.php:13
+msgid "TablePress data is only read, never modified. Every table is copied to a hidden staging area, validated cell by cell, and only then published."
+msgstr ""
+
+#: app/Views/admin/import.php:19
+msgid "Resume"
+msgstr ""
+
+#: app/Views/admin/import.php:24
+msgid "Search tables…"
+msgstr ""
+
+#: app/Views/admin/import.php:26
+msgid "After import:"
+msgstr ""
+
+#: app/Views/admin/import.php:28
+msgid "One-time import (independent copy)"
+msgstr ""
+
+#: app/Views/admin/import.php:29
+msgid "Manual sync"
+msgstr ""
+
+#: app/Views/admin/import.php:30
+msgid "Automatic sync"
+msgstr ""
+
+#: app/Views/admin/import.php:33
+msgid "Import selected"
+msgstr ""
+
+#: app/Views/admin/import.php:34
+msgid "Stop"
+msgstr ""
+
+#: app/Views/admin/import.php:45
+msgid "Select all"
+msgstr ""
+
+#: app/Views/admin/import.php:46
+#: app/Views/admin/tables.php:20
+msgid "ID"
+msgstr ""
+
+#: app/Views/admin/import.php:47
+msgid "Name"
+msgstr ""
+
+#: app/Views/admin/import.php:48
+#: app/Views/admin/tables.php:22
+#: assets/admin/editor.js:641
+msgid "Size"
+msgstr ""
+
+#: app/Views/admin/import.php:49
+msgid "Data"
+msgstr ""
+
+#: app/Views/admin/import.php:50
+msgid "Status"
+msgstr ""
+
+#: app/Views/admin/import.php:51
+#: app/Views/admin/tables.php:25
+msgid "Actions"
+msgstr ""
+
+#: app/Views/admin/partials/header.php:23
+msgid "Installed version"
+msgstr ""
+
+#. translators: %s: plugin version number
+#: app/Views/admin/partials/header.php:26
+#, php-format
+msgid "v%s"
+msgstr ""
+
+#: app/Views/admin/partials/header.php:30
+msgid "TableX sections"
+msgstr ""
+
+#: app/Views/admin/settings.php:16
+msgid "Settings sections"
+msgstr ""
+
+#: app/Views/admin/settings.php:17
+#: app/Views/admin/settings.php:29
+msgid "Default design"
+msgstr ""
+
+#: app/Views/admin/settings.php:18
+#: app/Views/admin/settings.php:50
+msgid "General"
+msgstr ""
+
+#: app/Views/admin/settings.php:19
+#: app/Views/admin/settings.php:68
+msgid "Rendering & performance"
+msgstr ""
+
+#: app/Views/admin/settings.php:20
+msgid "HTML tools"
+msgstr ""
+
+#: app/Views/admin/settings.php:21
+msgid "About"
+msgstr ""
+
+#: app/Views/admin/settings.php:30
+msgid "Applies to every table that has no design of its own. Changes save automatically."
+msgstr ""
+
+#: app/Views/admin/settings.php:52
+msgid "TablePress compatibility"
+msgstr ""
+
+#: app/Views/admin/settings.php:52
+msgid "When TablePress is deactivated, keep [table id=…] shortcodes and TablePress Elementor widgets working with the imported copies."
+msgstr ""
+
+#: app/Views/admin/settings.php:56
+msgid "Revisions kept per table"
+msgstr ""
+
+#: app/Views/admin/settings.php:56
+msgid "A revision is stored before every save, sync and restore. Older ones are removed."
+msgstr ""
+
+#: app/Views/admin/settings.php:60
+msgid "Delete all TableX data when the plugin is deleted"
+msgstr ""
+
+#: app/Views/admin/settings.php:60
+msgid "Off by default. TablePress data is never touched."
+msgstr ""
+
+#: app/Views/admin/settings.php:70
+msgid "Convert line breaks in cells"
+msgstr ""
+
+#: app/Views/admin/settings.php:70
+msgid "Line breaks typed in a cell are shown as new lines (same as TablePress)."
+msgstr ""
+
+#: app/Views/admin/settings.php:74
+msgid "Run shortcodes inside cells"
+msgstr ""
+
+#: app/Views/admin/settings.php:74
+msgid "Tables with shortcodes are never cached, so their output stays current."
+msgstr ""
+
+#: app/Views/admin/settings.php:78
+msgid "Cache rendered tables"
+msgstr ""
+
+#: app/Views/admin/settings.php:78
+msgid "Stores the finished HTML of each table. The cache refreshes itself whenever a table or a design changes."
+msgstr ""
+
+#: app/Views/admin/settings.php:82
+msgid "Clear table cache"
+msgstr ""
+
+#: app/Views/admin/settings.php:82
+msgid "Rarely needed. Use it after changing theme CSS that affects tables."
+msgstr ""
+
+#: app/Views/admin/settings.php:83
+msgid "Clear cache"
+msgstr ""
+
+#: app/Views/admin/settings.php:85
+msgid "Front-end CSS loads only on pages that contain a table. No JavaScript is added to your site."
+msgstr ""
+
+#: app/Views/admin/settings.php:92
+msgid "Create a table from HTML"
+msgstr ""
+
+#: app/Views/admin/settings.php:93
+msgid "Paste the HTML of a <table> (from a website, Word, or an old post). Header, footer, merged cells, links and images are kept."
+msgstr ""
+
+#: app/Views/admin/settings.php:95
+#: app/Views/admin/tables.php:21
+msgid "Title"
+msgstr ""
+
+#: app/Views/admin/settings.php:97
+msgid "HTML code"
+msgstr ""
+
+#: app/Views/admin/settings.php:100
+msgid "To get the HTML of an existing table, open it and use \"Export HTML\" in the editor."
+msgstr ""
+
+#: app/Views/admin/settings.php:106
+msgid "About TableX"
+msgstr ""
+
+#. translators: %s: author name
+#: app/Views/admin/settings.php:112
+#, php-format
+msgid "Made by %s."
+msgstr ""
+
+#: app/Views/admin/tables.php:23
+msgid "Shortcode"
+msgstr ""
+
+#: app/Views/admin/tables.php:24
+msgid "Source / Sync"
+msgstr ""
+
+#. translators: %d: import job number
+#: assets/admin/admin.js:71
+#, js-format
+msgid "Job #%d"
+msgstr ""
+
+#. translators: %s: checksum
+#: assets/admin/admin.js:76
+#, js-format
+msgid "Source SHA-256: %s"
+msgstr ""
+
+#. translators: %s: checksum
+#: assets/admin/admin.js:78
+#, js-format
+msgid "TableX SHA-256: %s"
+msgstr ""
+
+#. translators: %d: number of cells
+#: assets/admin/admin.js:87
+#, js-format
+msgid "(%d cells differ)"
+msgstr ""
+
+#. translators: %1$d: row number, %2$d: column number
+#: assets/admin/admin.js:92
+#, js-format
+msgid "Row %1$d, column %2$d"
+msgstr ""
+
+#. translators: %d: row number
+#: assets/admin/admin.js:94
+#, js-format
+msgid "Row %d"
+msgstr ""
+
+#. translators: %s: sync mode
+#: assets/admin/admin.js:136
+#, js-format
+msgid "(%s sync)"
+msgstr ""
+
+#: assets/admin/admin.js:148
+msgid "Report"
+msgstr ""
+
+#: assets/admin/admin.js:151
+#: assets/admin/admin.js:357
+msgid "Sync now"
+msgstr ""
+
+#: assets/admin/admin.js:153
+msgid "Retry"
+msgstr ""
+
+#: assets/admin/admin.js:184
+msgid "TablePress:"
+msgstr ""
+
+#. translators: %1$d: number of tables, %2$s: TablePress version, %3$s: table scheme version, %4$s: how TablePress is read
+#: assets/admin/admin.js:186
+#, js-format
+msgid "%1$d tables · v%2$s · scheme %3$s · %4$s"
+msgstr ""
+
+#: assets/admin/admin.js:186
+msgid "active (official API)"
+msgstr ""
+
+#: assets/admin/admin.js:186
+msgid "inactive (read-only direct adapter)"
+msgstr ""
+
+#: assets/admin/admin.js:192
+#: assets/admin/admin.js:215
+#: assets/admin/admin.js:320
+#: assets/admin/admin.js:338
+#: assets/admin/editor.js:155
+#: assets/admin/editor.js:191
+#: assets/admin/editor.js:631
+#: assets/admin/editor.js:639
+#: assets/admin/editor.js:653
+#: assets/admin/editor.js:667
+#: assets/admin/editor.js:675
+#: assets/admin/editor.js:709
+#: assets/admin/editor.js:751
+#: assets/admin/editor.js:759
+#: assets/admin/editor.js:777
+msgid "Something went wrong. Reload the page and try again."
+msgstr ""
+
+#. translators: %d: number of jobs
+#: assets/admin/admin.js:206
+#, js-format
+msgid "%d unfinished import job(s)."
+msgstr ""
+
+#. translators: %d: number of rows
+#: assets/admin/admin.js:227
+#, js-format
+msgid "Showing the first %d rows (raw cell content shown as text)."
+msgstr ""
+
+#. translators: %s: list of option names
+#: assets/admin/admin.js:231
+#, js-format
+msgid "Kept verbatim, not yet mapped: %s"
+msgstr ""
+
+#: assets/admin/admin.js:343
+msgid "Sync mode"
+msgstr ""
+
+#: assets/admin/admin.js:355
+msgid "Edit"
+msgstr ""
+
+#: assets/admin/admin.js:360
+msgid "Delete"
+msgstr ""
+
+#: assets/admin/design-studio.js:42
+msgid "Design presets"
+msgstr ""
+
+#. translators: %s: preset name
+#: assets/admin/design-studio.js:47
+#, js-format
+msgid "Site default (%s)"
+msgstr ""
+
+#: assets/admin/design-studio.js:57
+msgid "Apply this preset and reset your custom changes?"
+msgstr ""
+
+#: assets/admin/design-studio.js:63
+msgid "Delete preset"
+msgstr ""
+
+#. translators: %s: preset name
+#: assets/admin/design-studio.js:67
+#, js-format
+msgid "Delete the preset \"%s\"? Tables using it fall back to the default."
+msgstr ""
+
+#: assets/admin/design-studio.js:78
+msgid "Save as preset"
+msgstr ""
+
+#: assets/admin/design-studio.js:80
+msgid "Preset name"
+msgstr ""
+
+#: assets/admin/design-studio.js:88
+msgid "Reset customizations"
+msgstr ""
+
+#: assets/admin/design-studio.js:110
+msgid "Reset to preset"
+msgstr ""
+
+#: assets/admin/design-studio.js:139
+msgid "selector td { font-weight: 600; }"
+msgstr ""
+
+#: assets/admin/design-studio.js:150
+msgid "Style presets"
+msgstr ""
+
+#: assets/admin/design-studio.js:153
+msgid "Customize"
+msgstr ""
+
+#: assets/admin/editor.js:85
+msgid "Blank table"
+msgstr ""
+
+#: assets/admin/editor.js:85
+msgid "Start empty with any size"
+msgstr ""
+
+#: assets/admin/editor.js:86
+msgid "Compare products or services"
+msgstr ""
+
+#: assets/admin/editor.js:87
+msgid "Pricing"
+msgstr ""
+
+#: assets/admin/editor.js:87
+msgid "Plans, prices and features"
+msgstr ""
+
+#: assets/admin/editor.js:88
+msgid "Specifications"
+msgstr ""
+
+#: assets/admin/editor.js:88
+msgid "Two-column spec sheet"
+msgstr ""
+
+#: assets/admin/editor.js:89
+msgid "Schedule"
+msgstr ""
+
+#: assets/admin/editor.js:89
+msgid "Weekly timetable"
+msgstr ""
+
+#: assets/admin/editor.js:90
+msgid "Import CSV"
+msgstr ""
+
+#: assets/admin/editor.js:90
+msgid "UTF-8 CSV or TSV file"
+msgstr ""
+
+#: assets/admin/editor.js:91
+msgid "Paste from Excel"
+msgstr ""
+
+#: assets/admin/editor.js:91
+msgid "Paste cells from Excel or Sheets"
+msgstr ""
+
+#: assets/admin/editor.js:92
+msgid "From HTML"
+msgstr ""
+
+#: assets/admin/editor.js:92
+msgid "Paste the code of an HTML table"
+msgstr ""
+
+#: assets/admin/editor.js:101
+msgid "Rows"
+msgstr ""
+
+#: assets/admin/editor.js:102
+msgid "Columns"
+msgstr ""
+
+#. translators: %1$d: rows, %2$d: columns
+#: assets/admin/editor.js:116
+#, js-format
+msgid "%1$d rows × %2$d columns"
+msgstr ""
+
+#: assets/admin/editor.js:123
+msgid "<table><thead><tr><th>…</th></tr></thead><tbody><tr><td>…</td></tr></tbody></table>"
+msgstr ""
+
+#: assets/admin/editor.js:125
+msgid "Copy cells in Excel / Google Sheets and paste here (Ctrl+V)"
+msgstr ""
+
+#: assets/admin/editor.js:170
+msgid "Choose a CSV file first."
+msgstr ""
+
+#: assets/admin/editor.js:176
+msgid "Paste some cells first."
+msgstr ""
+
+#: assets/admin/editor.js:182
+msgid "Creating…"
+msgstr ""
+
+#: assets/admin/editor.js:186
+#: assets/admin/settings.js:117
+msgid "Paste HTML that contains a <table> element."
+msgstr ""
+
+#: assets/admin/editor.js:227
+msgid "● unsaved changes"
+msgstr ""
+
+#: assets/admin/editor.js:288
+msgid "A table needs at least one row."
+msgstr ""
+
+#: assets/admin/editor.js:305
+msgid "A table needs at least one column."
+msgstr ""
+
+#: assets/admin/editor.js:338
+msgid "Merging keeps only the top-left cell content. Continue?"
+msgstr ""
+
+#. translators: %d: maximum number of cells
+#: assets/admin/editor.js:545
+#, js-format
+msgid "Pasting would exceed the editor limit of %d cells."
+msgstr ""
+
+#. translators: %1$d: rows, %2$d: columns
+#: assets/admin/editor.js:553
+#, js-format
+msgid "Pasted %1$d × %2$d (unsaved)"
+msgstr ""
+
+#: assets/admin/editor.js:575
+msgid "Shortcode copied"
+msgstr ""
+
+#. translators: %1$s: source plugin, %2$s: source table ID, %3$s: sync mode, %4$s: link status
+#: assets/admin/editor.js:588
+#, js-format
+msgid "Linked to %1$s table #%2$s (sync: %3$s, %4$s). Edits made here are detected as a conflict at the next sync; you will be asked which version to keep."
+msgstr ""
+
+#. translators: %d: number of cells
+#: assets/admin/editor.js:592
+#, js-format
+msgid "Large table (%d cells): editing may be slow."
+msgstr ""
+
+#: assets/admin/editor.js:602
+#: assets/admin/editor.js:749
+#: assets/admin/settings.js:32
+msgid "Saving…"
+msgstr ""
+
+#: assets/admin/editor.js:605
+msgid "Conflict: changed elsewhere"
+msgstr ""
+
+#. translators: %d: HTTP status code
+#: assets/admin/editor.js:610
+#, js-format
+msgid "Error %d"
+msgstr ""
+
+#. translators: %s: time
+#: assets/admin/editor.js:617
+#, js-format
+msgid "Saved at %s"
+msgstr ""
+
+#: assets/admin/editor.js:618
+msgid "Saved. Some HTML was removed by the security filter."
+msgstr ""
+
+#: assets/admin/editor.js:641
+msgid "Date (UTC)"
+msgstr ""
+
+#: assets/admin/editor.js:641
+msgid "Reason"
+msgstr ""
+
+#: assets/admin/editor.js:641
+msgid "Author"
+msgstr ""
+
+#: assets/admin/editor.js:643
+msgid "No revisions yet. A revision is stored before every save and sync."
+msgstr ""
+
+#: assets/admin/editor.js:649
+msgid "Restore"
+msgstr ""
+
+#: assets/admin/editor.js:651
+msgid "You have unsaved changes that will be discarded. Continue?"
+msgstr ""
+
+#: assets/admin/editor.js:655
+msgid "Revision restored (the previous state was saved as a revision)"
+msgstr ""
+
+#: assets/admin/editor.js:670
+#: assets/admin/editor.js:703
+msgid "Exported the last saved version (save first to include unsaved changes)"
+msgstr ""
+
+#: assets/admin/editor.js:681
+msgid "Copy the code below into any page or email, or download a standalone HTML file that includes the styles."
+msgstr ""
+
+#: assets/admin/editor.js:685
+msgid "Copy code"
+msgstr ""
+
+#: assets/admin/editor.js:688
+msgid "Copied"
+msgstr ""
+
+#: assets/admin/editor.js:694
+msgid "Download .html"
+msgstr ""
+
+#: assets/admin/editor.js:707
+msgid "Duplicate the last saved version? Unsaved changes are not included."
+msgstr ""
+
+#: assets/admin/editor.js:751
+msgid "Design saved"
+msgstr ""
+
+#: assets/admin/editor.js:775
+msgid "Loading…"
+msgstr ""
+
+#: assets/admin/settings.js:33
+msgid "Settings saved"
+msgstr ""
+
+#: assets/admin/settings.js:33
+msgid "Could not save. Reload the page and try again."
+msgstr ""
+
+#: assets/admin/settings.js:58
+msgid "Version"
+msgstr ""
+
+#: assets/admin/settings.js:59
+msgid "Database version"
+msgstr ""
+
+#: assets/admin/settings.js:60
+msgid "WordPress"
+msgstr ""
+
+#: assets/admin/settings.js:61
+msgid "PHP"
+msgstr ""
+
+#: assets/admin/settings.js:62
+msgid "Tables"
+msgstr ""
+
+#: assets/admin/settings.js:63
+msgid "TablePress"
+msgstr ""
+
+#: assets/admin/settings.js:63
+msgid "Active"
+msgstr ""
+
+#: assets/admin/settings.js:63
+#: assets/admin/settings.js:64
+msgid "Not active"
+msgstr ""
+
+#: assets/admin/settings.js:64
+msgid "Elementor"
+msgstr ""
+
+#: assets/admin/settings.js:64
+msgid "Active (TableX widget available)"
+msgstr ""
+
+#: assets/admin/settings.js:73
+msgid "Could not load settings."
+msgstr ""
+
+#. translators: %d: number of cache entries
+#: assets/admin/settings.js:112
+#, js-format
+msgid "Cache cleared (%d entries removed)."
+msgstr ""
+
+#: assets/admin/settings.js:112
+msgid "Could not clear the cache."
+msgstr ""
+
+#: assets/admin/settings.js:119
+msgid "Creating table…"
+msgstr ""
+
+#: assets/admin/settings.js:122
+msgid "Could not create the table."
+msgstr ""

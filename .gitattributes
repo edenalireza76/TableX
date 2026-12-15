@@ -1,0 +1,7 @@
+# Excluded from release zips (git archive) — development files only.
+/tests export-ignore
+/docs export-ignore
+/composer.json export-ignore
+/README.md export-ignore
+/.gitignore export-ignore
+/.gitattributes export-ignore

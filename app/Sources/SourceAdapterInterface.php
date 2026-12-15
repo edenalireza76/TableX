@@ -3,10 +3,10 @@
  * Contract for read-only table sources (TablePress today; CSV, Sheets… later).
  * Adapters must never write to the source.
  *
- * @package Tablix
+ * @package TableX
  */
 
-namespace Tablix\Sources;
+namespace TableX\Sources;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -37,7 +37,7 @@ interface SourceAdapterInterface {
 	public function load( string $source_id );
 
 	/**
-	 * Map raw source options to Tablix content settings.
+	 * Map raw source options to TableX content settings.
 	 *
 	 * @return array{settings: array<string, mixed>, unmapped: string[]}
 	 */

@@ -1,17 +1,17 @@
 <?php
 /**
- * Reusable design preset (phase 2: styling engine). Schema ready now.
+ * User-defined design preset (a named set of design tokens).
  *
- * @package Tablix
+ * @package TableX
  */
 
-namespace Tablix\Models;
+namespace TableX\Models;
 
 defined( 'ABSPATH' ) || exit;
 
 final class DesignPreset extends Model {
 
-	protected static string $table = 'tablix_design_presets';
+	protected static string $table = 'tablex_design_presets';
 
 	protected static array $columns = array(
 		'id'         => 'int',

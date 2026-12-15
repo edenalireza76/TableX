@@ -7,13 +7,13 @@
  *   stored separately so a sync can replace content without touching design.
  * - Rows are stored one per record, cells as JSON with \u-escaped Unicode, so
  *   Persian text and emoji survive even on legacy utf8 (3-byte) tables.
- * - Imports land in a row of tablix_tables with status=staging and only become
+ * - Imports land in a row of tablex_tables with status=staging and only become
  *   visible after validation (status=published).
  *
- * @package Tablix
+ * @package TableX
  */
 
-namespace Tablix\Database;
+namespace TableX\Database;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -29,7 +29,7 @@ final class Schema {
 
 		$sql = array();
 
-		$sql[] = "CREATE TABLE {$p}tablix_tables (
+		$sql[] = "CREATE TABLE {$p}tablex_tables (
   id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   uuid char(36) NOT NULL,
   title text NOT NULL,
@@ -47,7 +47,7 @@ final class Schema {
   KEY status (status)
 ) {$engine} {$collate};";
 
-		$sql[] = "CREATE TABLE {$p}tablix_rows (
+		$sql[] = "CREATE TABLE {$p}tablex_rows (
   id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   table_id bigint(20) unsigned NOT NULL,
   row_index int(10) unsigned NOT NULL,
@@ -57,7 +57,7 @@ final class Schema {
   UNIQUE KEY table_row (table_id,row_index)
 ) {$engine} {$collate};";
 
-		$sql[] = "CREATE TABLE {$p}tablix_table_settings (
+		$sql[] = "CREATE TABLE {$p}tablex_table_settings (
   id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   table_id bigint(20) unsigned NOT NULL,
   scope varchar(20) NOT NULL DEFAULT 'content',
@@ -67,7 +67,7 @@ final class Schema {
   UNIQUE KEY table_scope_key (table_id,scope,setting_key)
 ) {$engine} {$collate};";
 
-		$sql[] = "CREATE TABLE {$p}tablix_sources (
+		$sql[] = "CREATE TABLE {$p}tablex_sources (
   id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   table_id bigint(20) unsigned NOT NULL,
   source_type varchar(40) NOT NULL,
@@ -86,7 +86,7 @@ final class Schema {
   KEY table_id (table_id)
 ) {$engine} {$collate};";
 
-		$sql[] = "CREATE TABLE {$p}tablix_import_jobs (
+		$sql[] = "CREATE TABLE {$p}tablex_import_jobs (
   id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   source_type varchar(40) NOT NULL,
   source_id varchar(191) NOT NULL,
@@ -113,7 +113,7 @@ final class Schema {
   KEY status (status)
 ) {$engine} {$collate};";
 
-		$sql[] = "CREATE TABLE {$p}tablix_revisions (
+		$sql[] = "CREATE TABLE {$p}tablex_revisions (
   id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   table_id bigint(20) unsigned NOT NULL,
   reason varchar(40) NOT NULL DEFAULT '',
@@ -125,7 +125,7 @@ final class Schema {
   KEY table_id (table_id)
 ) {$engine} {$collate};";
 
-		$sql[] = "CREATE TABLE {$p}tablix_sync_log (
+		$sql[] = "CREATE TABLE {$p}tablex_sync_log (
   id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   table_id bigint(20) unsigned NOT NULL DEFAULT 0,
   source_record_id bigint(20) unsigned NOT NULL DEFAULT 0,
@@ -138,7 +138,7 @@ final class Schema {
   KEY table_id (table_id)
 ) {$engine} {$collate};";
 
-		$sql[] = "CREATE TABLE {$p}tablix_design_presets (
+		$sql[] = "CREATE TABLE {$p}tablex_design_presets (
   id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   name varchar(191) NOT NULL,
   slug varchar(191) NOT NULL,
@@ -153,6 +153,6 @@ final class Schema {
 			dbDelta( $statement );
 		}
 
-		update_option( 'tablix_db_version', TABLIX_DB_VERSION );
+		update_option( 'tablex_db_version', TABLEX_DB_VERSION );
 	}
 }

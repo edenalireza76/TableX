@@ -1,12 +1,20 @@
-/* Tablix admin — vanilla JS, no build step. All user/source text is inserted via textContent. */
+/* TableX admin — vanilla JS, no build step. All user/source text is inserted via textContent. */
 (function () {
 	'use strict';
+	var __ = (window.wp && window.wp.i18n) ? window.wp.i18n.__ : function (s) { return s; };
+	var sprintf = (window.wp && window.wp.i18n) ? window.wp.i18n.sprintf : function (s) { var a = arguments, i = 1; return String(s).replace(/%(\d\$)?[sd]/g, function () { return a[i++]; }); };
 
-	var cfg = window.TablixAdmin || {};
+	var cfg = window.TableXAdmin || {};
 	var t = cfg.i18n || {};
 
+	/** REST URL that works with pretty and plain permalinks and asks for the user's language. */
+	function restUrl(path) {
+		var u = cfg.root + path, i = u.indexOf('?');
+		if (i !== -1) { u = u.slice(0, i + 1) + u.slice(i + 1).replace(/\?/g, '&'); }
+		return u + (u.indexOf('?') === -1 ? '?' : '&') + '_locale=user';
+	}
 	function api(path, method, body) {
-		return fetch(cfg.root + path, {
+		return fetch(restUrl(path), {
 			method: method || 'GET',
 			credentials: 'same-origin',
 			headers: { 'X-WP-Nonce': cfg.nonce, 'Content-Type': 'application/json' },
@@ -32,12 +40,12 @@
 	}
 
 	function ref(root, name) { return root.querySelector('[data-ref="' + name + '"]'); }
-	function show(node, yes) { node.classList.toggle('tablix-hidden', !yes); }
+	function show(node, yes) { node.classList.toggle('tablex-hidden', !yes); }
 	function bytes(n) { return n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : n > 1024 ? (n / 1024).toFixed(1) + ' KB' : n + ' B'; }
 
 	function badge(result) {
 		var map = { verified: 'ok', warning: 'warn', partial: 'error', failed: 'error' };
-		return el('span', { class: 'tablix-badge tablix-badge-' + (map[result] || 'muted'), text: t[result] || result });
+		return el('span', { class: 'tablex-badge tablex-badge-' + (map[result] || 'muted'), text: t[result] || result });
 	}
 
 	/** Run a job step by step until it finishes, or until shouldStop() returns true. */
@@ -58,25 +66,34 @@
 
 	function reportView(job) {
 		var report = job.report || {};
-		var wrap = el('div', { class: 'tablix-report' });
-		wrap.appendChild(el('h2', { text: (report.source && report.source.title) || ('Job #' + job.id) }));
+		var wrap = el('div', { class: 'tablex-report' });
+		/* translators: %d: import job number */
+		wrap.appendChild(el('h2', { text: (report.source && report.source.title) || sprintf(__('Job #%d', 'tablex'), job.id) }));
 		wrap.appendChild(el('p', {}, [badge(job.result || job.status)]));
-		if (job.error) { wrap.appendChild(el('p', { class: 'tablix-error', text: job.error })); }
+		if (job.error) { wrap.appendChild(el('p', { class: 'tablex-error', text: job.error })); }
 		if (report.source_checksum) {
-			wrap.appendChild(el('p', { class: 'tablix-mono', text: 'source sha256: ' + report.source_checksum }));
-			wrap.appendChild(el('p', { class: 'tablix-mono', text: 'tablix sha256: ' + report.target_checksum }));
+			/* translators: %s: checksum */
+			wrap.appendChild(el('p', { class: 'tablex-mono', text: sprintf(__('Source SHA-256: %s', 'tablex'), report.source_checksum) }));
+			/* translators: %s: checksum */
+			wrap.appendChild(el('p', { class: 'tablex-mono', text: sprintf(__('TableX SHA-256: %s', 'tablex'), report.target_checksum) }));
 		}
 		var checks = report.checks || {};
-		var list = el('ul', { class: 'tablix-checks' });
+		var list = el('ul', { class: 'tablex-checks' });
 		Object.keys(checks).forEach(function (name) {
 			var c = checks[name];
 			var line = (c.ok ? '✔ ' : '✘ ') + name;
 			if (!c.ok && c.expected !== undefined) { line += ' (expected ' + c.expected + ', got ' + c.actual + ')'; }
-			if (!c.ok && c.bad_cells) { line += ' (' + c.bad_cells + ' cells differ)'; }
+			/* translators: %d: number of cells */
+			if (!c.ok && c.bad_cells) { line += ' ' + sprintf(__('(%d cells differ)', 'tablex'), c.bad_cells); }
 			list.appendChild(el('li', { class: c.ok ? 'ok' : 'bad', text: line }));
 			if (!c.ok && c.mismatches) {
 				c.mismatches.forEach(function (m) {
-					list.appendChild(el('li', { class: 'bad sub', text: 'row ' + m.row + (m.col ? ', col ' + m.col : '') + ': ' + m.reason }));
+					/* translators: %1$d: row number, %2$d: column number */
+					var rowCol = __('Row %1$d, column %2$d', 'tablex');
+					/* translators: %d: row number */
+					var rowOnly = __('Row %d', 'tablex');
+					var where = m.col ? sprintf(rowCol, m.row, m.col) : sprintf(rowOnly, m.row);
+					list.appendChild(el('li', { class: 'bad sub', text: where + ': ' + m.reason }));
 				});
 			}
 		});
@@ -85,7 +102,7 @@
 			var s = checks.stats.source;
 			wrap.appendChild(el('p', { text: Object.keys(s).map(function (k) { return k + ': ' + s[k]; }).join(' · ') }));
 		}
-		(report.warnings || []).forEach(function (w) { wrap.appendChild(el('p', { class: 'tablix-warn', text: '⚠ ' + w })); });
+		(report.warnings || []).forEach(function (w) { wrap.appendChild(el('p', { class: 'tablex-warn', text: '⚠ ' + w })); });
 		return wrap;
 	}
 
@@ -104,8 +121,8 @@
 		function statusCell(tb) {
 			var p = state.progress[tb.id];
 			if (p && ['completed', 'failed', 'cancelled'].indexOf(p.status) === -1) {
-				return el('div', { class: 'tablix-progress' }, [
-					el('div', { class: 'tablix-progress-bar' }, [el('span', { style: 'width:' + p.progress + '%' })]),
+				return el('div', { class: 'tablex-progress' }, [
+					el('div', { class: 'tablex-progress-bar' }, [el('span', { style: 'width:' + p.progress + '%' })]),
 					el('span', { text: p.stage + ' ' + p.progress + '%' })
 				]);
 			}
@@ -113,26 +130,27 @@
 				// Finished during the current queue: show the result now, not after the whole queue.
 				return el('div', {}, [badge(p.result || p.status), p.target_table_id ? ' → #' + p.target_table_id : '']);
 			}
-			if (tb.tablix_table_id) {
+			if (tb.tablex_table_id) {
 				var res = tb.last_job && tb.last_job.result ? tb.last_job.result : 'verified';
-				return el('div', {}, [badge(res), ' → #' + tb.tablix_table_id + (tb.sync_mode && tb.sync_mode !== 'none' ? ' (' + tb.sync_mode + ' sync)' : '')]);
+				/* translators: %s: sync mode */
+				return el('div', {}, [badge(res), ' → #' + tb.tablex_table_id + (tb.sync_mode && tb.sync_mode !== 'none' ? ' ' + sprintf(__('(%s sync)', 'tablex'), tb.sync_mode) : '')]);
 			}
 			if (tb.last_job && tb.last_job.status === 'failed') {
 				return el('div', { title: tb.last_job.error || '' }, [badge(tb.last_job.result || 'failed')]);
 			}
-			return el('span', { class: 'tablix-muted', text: t.notImported });
+			return el('span', { class: 'tablex-muted', text: t.notImported });
 		}
 
 		function actions(tb) {
-			var box = el('div', { class: 'tablix-actions' });
-			box.appendChild(el('button', { type: 'button', class: 'button button-small', text: 'Preview', onclick: function () { preview(tb.id); } }));
+			var box = el('div', { class: 'tablex-actions' });
+			box.appendChild(el('button', { type: 'button', class: 'button button-small', text: __('Preview', 'tablex'), onclick: function () { preview(tb.id); } }));
 			if (tb.last_job && tb.last_job.id) {
-				box.appendChild(el('button', { type: 'button', class: 'button button-small', text: 'Report', onclick: function () { report(tb.last_job.id); } }));
+				box.appendChild(el('button', { type: 'button', class: 'button button-small', text: __('Report', 'tablex'), onclick: function () { report(tb.last_job.id); } }));
 			}
-			if (tb.tablix_table_id) {
-				box.appendChild(el('button', { type: 'button', class: 'button button-small', text: 'Sync now', disabled: state.busy ? 'disabled' : null, onclick: function () { syncTable(tb.tablix_table_id).then(load); } }));
+			if (tb.tablex_table_id) {
+				box.appendChild(el('button', { type: 'button', class: 'button button-small', text: __('Sync now', 'tablex'), disabled: state.busy ? 'disabled' : null, onclick: function () { syncTable(tb.tablex_table_id).then(load); } }));
 			} else {
-				box.appendChild(el('button', { type: 'button', class: 'button button-small button-primary', text: tb.last_job && tb.last_job.status === 'failed' ? 'Retry' : 'Import', onclick: function () { queue([tb.id]); } }));
+				box.appendChild(el('button', { type: 'button', class: 'button button-small button-primary', text: tb.last_job && tb.last_job.status === 'failed' ? __('Retry', 'tablex') : __('Import', 'tablex'), onclick: function () { queue([tb.id]); } }));
 			}
 			return box;
 		}
@@ -163,14 +181,15 @@
 			var box = ref(root, 'env');
 			box.textContent = '';
 			box.appendChild(el('p', {}, [
-				el('strong', { text: 'TablePress: ' }),
-				env.available ? env.table_count + ' tables · v' + env.version + ' · scheme ' + env.table_scheme + ' · ' + (env.plugin_active ? 'active (official API)' : 'inactive (read-only direct adapter)') : t.noTablePress
+				el('strong', { text: __('TablePress:', 'tablex') + ' ' }),
+				/* translators: %1$d: number of tables, %2$s: TablePress version, %3$s: table scheme version, %4$s: how TablePress is read */
+				env.available ? sprintf(__('%1$d tables · v%2$s · scheme %3$s · %4$s', 'tablex'), env.table_count, env.version, env.table_scheme, env.plugin_active ? __('active (official API)', 'tablex') : __('inactive (read-only direct adapter)', 'tablex')) : t.noTablePress
 			]));
 		}
 
 		function load() {
 			return api('sources/tablepress').then(function (r) {
-				if (!r.ok) { ref(root, 'rows').textContent = (r.data && r.data.message) || 'Error'; return; }
+				if (!r.ok) { ref(root, 'rows').textContent = (r.data && r.data.message) || __('Something went wrong. Reload the page and try again.', 'tablex'); return; }
 				state.env = r.data.environment;
 				state.tables = r.data.tables;
 				renderEnv(state.env);
@@ -183,7 +202,8 @@
 				var jobs = (r.ok && r.data) || [];
 				var box = ref(root, 'resume');
 				show(box, jobs.length > 0 && !state.busy);
-				ref(root, 'resume-text').textContent = jobs.length + ' unfinished import job(s). ';
+				/* translators: %d: number of jobs */
+				ref(root, 'resume-text').textContent = sprintf(__('%d unfinished import job(s).', 'tablex'), jobs.length) + ' ';
 				box.querySelector('[data-action="resume"]').onclick = function () {
 					runQueue(jobs.map(function (j) { return { sourceId: j.source_id, jobId: j.id }; }));
 				};
@@ -192,9 +212,9 @@
 
 		function preview(id) {
 			api('sources/tablepress/' + encodeURIComponent(id) + '/preview').then(function (r) {
-				if (!r.ok) { openDialog(el('p', { class: 'tablix-error', text: r.data.message || 'Error' })); return; }
+				if (!r.ok) { openDialog(el('p', { class: 'tablex-error', text: r.data.message || __('Something went wrong. Reload the page and try again.', 'tablex') })); return; }
 				var d = r.data;
-				var table = el('table', { class: 'widefat tablix-preview' });
+				var table = el('table', { class: 'widefat tablex-preview' });
 				d.sample.forEach(function (row, i) {
 					table.appendChild(el('tr', {}, row.map(function (cell) { return el(i === 0 ? 'th' : 'td', { text: cell }); })));
 				});
@@ -202,12 +222,14 @@
 					el('h2', { text: d.title || id }),
 					el('p', { text: d.rows + ' × ' + d.cols + ' · ' + d.meta.shortcode + ' · ' + d.meta.read_method }),
 					d.description ? el('p', { text: d.description }) : null,
-					el('div', { class: 'tablix-preview-scroll' }, [table]),
-					el('p', { class: 'tablix-muted', text: 'Showing first ' + d.sample.length + ' rows (raw cell content shown as text).' }),
-					el('pre', { class: 'tablix-mono', text: JSON.stringify(d.settings, null, 2) })
+					el('div', { class: 'tablex-preview-scroll' }, [table]),
+					/* translators: %d: number of rows */
+					el('p', { class: 'tablex-muted', text: sprintf(__('Showing the first %d rows (raw cell content shown as text).', 'tablex'), d.sample.length) }),
+					el('pre', { class: 'tablex-mono', text: JSON.stringify(d.settings, null, 2) })
 				]);
-				if (d.unmapped.length) { box.appendChild(el('p', { class: 'tablix-warn', text: 'Kept verbatim, not yet mapped: ' + d.unmapped.join(', ') })); }
-				d.warnings.forEach(function (w) { box.appendChild(el('p', { class: 'tablix-warn', text: '⚠ ' + w })); });
+				/* translators: %s: list of option names */
+				if (d.unmapped.length) { box.appendChild(el('p', { class: 'tablex-warn', text: sprintf(__('Kept verbatim, not yet mapped: %s', 'tablex'), d.unmapped.join(', ')) })); }
+				d.warnings.forEach(function (w) { box.appendChild(el('p', { class: 'tablex-warn', text: '⚠ ' + w })); });
 				openDialog(box);
 			});
 		}
@@ -280,7 +302,7 @@
 		});
 		root.querySelector('[data-action="import-selected"]').addEventListener('click', function () {
 			var ids = Array.prototype.map.call(root.querySelectorAll('[data-select]:checked'), function (cb) { return cb.value; });
-			ids = ids.filter(function (id) { var tb = state.tables.filter(function (x) { return x.id === id; })[0]; return tb && !tb.tablix_table_id; });
+			ids = ids.filter(function (id) { var tb = state.tables.filter(function (x) { return x.id === id; })[0]; return tb && !tb.tablex_table_id; });
 			queue(ids);
 		});
 		root.querySelector('[data-action="stop"]').addEventListener('click', function () { state.stop = true; });
@@ -291,11 +313,11 @@
 	/* ---------------------------------------------------------------- Sync helper */
 	function syncTable(tableId, resolution) {
 		return api('tables/' + tableId + '/sync', 'POST', { resolution: resolution || '' }).then(function (r) {
-			if (r.status === 409 && r.data.code === 'tablix_sync_conflict') {
-				var choice = window.confirm(t.conflict) ? 'take_source' : 'keep_tablix';
+			if (r.status === 409 && r.data.code === 'tablex_sync_conflict') {
+				var choice = window.confirm(t.conflict) ? 'take_source' : 'keep_tablex';
 				return syncTable(tableId, choice);
 			}
-			if (!r.ok) { window.alert((r.data && r.data.message) || 'Error'); return null; }
+			if (!r.ok) { window.alert((r.data && r.data.message) || __('Something went wrong. Reload the page and try again.', 'tablex')); return null; }
 			if (r.data.action === 'none') { window.alert(t.upToDate); return null; }
 			if (r.data.action === 'job') {
 				return runJob(r.data.job.id, function () {}).then(function (job) {
@@ -313,12 +335,12 @@
 			api('tables').then(function (r) {
 				var tbody = ref(root, 'rows');
 				tbody.textContent = '';
-				if (!r.ok) { tbody.appendChild(el('tr', {}, [el('td', { colspan: '6', text: r.data.message || 'Error' })])); return; }
+				if (!r.ok) { tbody.appendChild(el('tr', {}, [el('td', { colspan: '6', text: r.data.message || __('Something went wrong. Reload the page and try again.', 'tablex') })])); return; }
 				if (!r.data.length) { tbody.appendChild(el('tr', {}, [el('td', { colspan: '6', text: '—' })])); return; }
 				r.data.forEach(function (tb) {
 					var src = el('td', {});
 					if (tb.source) {
-						var select = el('select', { 'aria-label': 'Sync mode' }, ['none', 'manual', 'auto'].map(function (m) {
+						var select = el('select', { 'aria-label': __('Sync mode', 'tablex') }, ['none', 'manual', 'auto'].map(function (m) {
 							var o = el('option', { value: m, text: m === 'none' ? 'one-time' : m });
 							if (m === tb.source.sync_mode) { o.selected = true; }
 							return o;
@@ -329,13 +351,13 @@
 					} else {
 						src.textContent = '—';
 					}
-					var acts = el('td', { class: 'tablix-actions' });
-					acts.appendChild(el('a', { class: 'button button-small button-primary', href: cfg.editUrl + tb.id, text: 'Edit' }));
+					var acts = el('td', { class: 'tablex-actions' });
+					acts.appendChild(el('a', { class: 'button button-small button-primary', href: cfg.editUrl + tb.id, text: __('Edit', 'tablex') }));
 					if (tb.source && tb.source.status !== 'orphaned') {
-						acts.appendChild(el('button', { type: 'button', class: 'button button-small', text: 'Sync now', onclick: function () { syncTable(tb.id).then(load); } }));
+						acts.appendChild(el('button', { type: 'button', class: 'button button-small', text: __('Sync now', 'tablex'), onclick: function () { syncTable(tb.id).then(load); } }));
 					}
 					acts.appendChild(el('button', {
-						type: 'button', class: 'button button-small button-link-delete', text: 'Delete',
+						type: 'button', class: 'button button-small button-link-delete', text: __('Delete', 'tablex'),
 						onclick: function () {
 							if (!window.confirm(t.confirmDelete)) { return; }
 							api('tables/' + tb.id + '?confirm=true', 'DELETE').then(load);
@@ -356,8 +378,8 @@
 	}
 
 	document.addEventListener('DOMContentLoaded', function () {
-		var imp = document.getElementById('tablix-import');
-		var tbl = document.getElementById('tablix-tables');
+		var imp = document.getElementById('tablex-import');
+		var tbl = document.getElementById('tablex-tables');
 		if (imp) { importPage(imp); }
 		if (tbl) { tablesPage(tbl); }
 	});

@@ -2,12 +2,12 @@
 /**
  * Immutable snapshot of a table as read from a source.
  *
- * @package Tablix
+ * @package TableX
  */
 
-namespace Tablix\Sources;
+namespace TableX\Sources;
 
-use Tablix\Services\Import\CanonicalSerializer;
+use TableX\Services\Import\CanonicalSerializer;
 
 defined( 'ABSPATH' ) || exit;
 

@@ -6,20 +6,20 @@
  * Content written here changes the table's content checksum, so a later sync
  * with a linked source correctly reports "target changed" / conflict.
  *
- * @package Tablix
+ * @package TableX
  */
 
-namespace Tablix\Services\Editor;
+namespace TableX\Services\Editor;
 
-use Tablix\Database\Transaction;
-use Tablix\Models\SyncLog;
-use Tablix\Models\Table;
-use Tablix\Models\TableRevision;
-use Tablix\Models\TableRow;
-use Tablix\Models\TableSetting;
-use Tablix\Models\TableSource;
-use Tablix\Services\Import\CanonicalSerializer;
-use Tablix\Services\Render\TableRenderer;
+use TableX\Database\Transaction;
+use TableX\Models\SyncLog;
+use TableX\Models\Table;
+use TableX\Models\TableRevision;
+use TableX\Models\TableRow;
+use TableX\Models\TableSetting;
+use TableX\Models\TableSource;
+use TableX\Services\Import\CanonicalSerializer;
+use TableX\Services\Render\TableRenderer;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -32,7 +32,7 @@ final class TableEditor {
 	}
 
 	public static function max_cells(): int {
-		return max( 1, (int) apply_filters( 'tablix_editor_max_cells', 250000 ) );
+		return max( 1, (int) apply_filters( 'tablex_editor_max_cells', 250000 ) );
 	}
 
 	/**
@@ -58,7 +58,7 @@ final class TableEditor {
 			'settings'    => ContentSettings::sanitize( $settings, count( $rows ), $this->col_count( $rows ), $settings ),
 			'version'     => $this->version( $table, $settings ),
 			'updated_at'  => (string) $table->updated_at,
-			'shortcode'   => sprintf( '[tablix id="%d"]', $id ),
+			'shortcode'   => sprintf( '[tablex id="%d"]', $id ),
 			'can_html'    => current_user_can( 'unfiltered_html' ),
 			'source'      => $link ? array(
 				'type'      => (string) $link->source_type,
@@ -88,12 +88,15 @@ final class TableEditor {
 		$title = sanitize_text_field( (string) ( $args['title'] ?? '' ) );
 		$cols  = $this->col_count( $data );
 
-		$preset = (string) ( $args['preset'] ?? '' );
-		$id     = Transaction::run(
-			function () use ( $data, $title, $cols, $preset ) {
+		$preset    = (string) ( $args['preset'] ?? '' );
+		$caption   = $this->kses( (string) ( $args['caption'] ?? '' ) );
+		$overrides = array_intersect_key( $args, array_flip( array( 'header_rows', 'footer_rows' ) ) );
+		$id        = Transaction::run(
+			function () use ( $data, $title, $cols, $preset, $caption, $overrides ) {
 				$table = Table::create_new(
 					array(
-						'title'            => '' !== $title ? $title : __( 'Untitled table', 'tablix' ),
+						'title'            => '' !== $title ? $title : __( 'Untitled table', 'tablex' ),
+						'caption'          => $caption,
 						'status'           => Table::STATUS_PUBLISHED,
 						'row_count'        => count( $data ),
 						'col_count'        => $cols,
@@ -101,11 +104,12 @@ final class TableEditor {
 					)
 				);
 				$this->write_rows( $table->id(), $data, array() );
-				foreach ( ContentSettings::defaults( count( $data ), $cols ) as $key => $value ) {
+				$defaults = ContentSettings::sanitize( $overrides, count( $data ), $cols, ContentSettings::defaults( count( $data ), $cols ) );
+				foreach ( $defaults as $key => $value ) {
 					TableSetting::put( $table->id(), TableSetting::SCOPE_CONTENT, $key, $value );
 				}
 				if ( '' !== $preset ) {
-					TableSetting::put( $table->id(), TableSetting::SCOPE_DESIGN, 'style', \Tablix\Services\Design\DesignEngine::normalize_style( array( 'preset' => $preset ) ) );
+					TableSetting::put( $table->id(), TableSetting::SCOPE_DESIGN, 'style', \TableX\Services\Design\DesignEngine::normalize_style( array( 'preset' => $preset ) ) );
 				}
 				return $table->id();
 			}
@@ -129,8 +133,8 @@ final class TableEditor {
 		$current  = $this->version( $table, $existing );
 		if ( (string) ( $payload['version'] ?? '' ) !== $current ) {
 			return new \WP_Error(
-				'tablix_version_conflict',
-				__( 'This table was changed by someone else (or by a sync) since you opened it. Reload to see the latest version.', 'tablix' ),
+				'tablex_version_conflict',
+				__( 'This table was changed by someone else (or by a sync) since you opened it. Reload to see the latest version.', 'tablex' ),
 				array(
 					'status'  => 409,
 					'version' => $current,
@@ -177,7 +181,7 @@ final class TableEditor {
 		);
 		TableRevision::prune( $id );
 		SyncLog::log( 'table_edited', 'Table saved in editor.', $id );
-		do_action( 'tablix_table_saved', $id );
+		do_action( 'tablex_table_saved', $id );
 
 		return $this->get( $id );
 	}
@@ -195,7 +199,7 @@ final class TableEditor {
 				$copy = Table::create_new(
 					array(
 						/* translators: %s: table title */
-						'title'            => sprintf( __( '%s (copy)', 'tablix' ), $table->title ),
+						'title'            => sprintf( __( '%s (copy)', 'tablex' ), $table->title ),
 						'description'      => (string) $table->description,
 						'caption'          => (string) $table->caption,
 						'status'           => Table::STATUS_PUBLISHED,
@@ -233,11 +237,11 @@ final class TableEditor {
 	public function restore( int $id, int $revision_id, string $version ) {
 		$rev = TableRevision::find( $revision_id );
 		if ( ! $rev || (int) $rev->table_id !== $id ) {
-			return new \WP_Error( 'tablix_revision_not_found', __( 'Revision not found.', 'tablix' ), array( 'status' => 404 ) );
+			return new \WP_Error( 'tablex_revision_not_found', __( 'Revision not found.', 'tablex' ), array( 'status' => 404 ) );
 		}
 		$snap = json_decode( (string) $rev->snapshot, true );
 		if ( ! is_array( $snap ) || ! isset( $snap['rows'] ) ) {
-			return new \WP_Error( 'tablix_revision_corrupt', __( 'Revision data is unreadable.', 'tablix' ), array( 'status' => 422 ) );
+			return new \WP_Error( 'tablex_revision_corrupt', __( 'Revision data is unreadable.', 'tablex' ), array( 'status' => 422 ) );
 		}
 		return $this->save(
 			$id,
@@ -285,6 +289,69 @@ final class TableEditor {
 	}
 
 	/**
+	 * Create a table from pasted HTML (<table> markup).
+	 *
+	 * @param array<string, mixed> $args html, title, preset
+	 * @return array<string, mixed>|\WP_Error
+	 */
+	public function import_html( array $args ) {
+		$parsed = \TableX\Services\Html\HtmlTableParser::parse( (string) ( $args['html'] ?? '' ) );
+		if ( is_wp_error( $parsed ) ) {
+			return $parsed;
+		}
+		return $this->create(
+			array(
+				'title'       => (string) ( $args['title'] ?? '' ),
+				'preset'      => (string) ( $args['preset'] ?? '' ),
+				'data'        => $parsed['data'],
+				'caption'     => $parsed['caption'],
+				'header_rows' => $parsed['header_rows'],
+				'footer_rows' => $parsed['footer_rows'],
+			)
+		);
+	}
+
+	/**
+	 * HTML export: the rendered table (shared renderer) as a snippet with its
+	 * scoped styles, and as a standalone document including the front-end CSS.
+	 *
+	 * @return array{filename:string, snippet:string, document:string}|\WP_Error
+	 */
+	public function export_html( int $id ) {
+		$table = $this->editable( $id );
+		if ( is_wp_error( $table ) ) {
+			return $table;
+		}
+		$snippet = $this->renderer->render_table( $id, array(), 'tablex-export-' . $id );
+		$css     = (string) file_get_contents( TABLEX_PATH . 'assets/frontend/tablex.css' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local plugin file.
+		$dir     = is_rtl() ? 'rtl' : 'ltr';
+		$doc     = implode(
+			"\n",
+			array(
+				'<!doctype html>',
+				'<html lang="' . esc_attr( get_bloginfo( 'language' ) ) . '" dir="' . $dir . '">',
+				'<head>',
+				'<meta charset="utf-8">',
+				'<meta name="viewport" content="width=device-width, initial-scale=1">',
+				'<title>' . esc_html( (string) $table->title ) . '</title>',
+				'<style>' . $css . 'body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;margin:0;padding:24px}</style>',
+				'</head>',
+				'<body>',
+				$snippet,
+				'</body>',
+				'</html>',
+				'',
+			)
+		);
+		$slug    = sanitize_title( (string) $table->title );
+		return array(
+			'filename' => ( '' !== $slug ? $slug : 'table-' . $id ) . '.html',
+			'snippet'  => $snippet,
+			'document' => $doc,
+		);
+	}
+
+	/**
 	 * RFC 4180 CSV with UTF-8 BOM (opens correctly in Excel, incl. Persian).
 	 *
 	 * @return array{filename:string, csv:string}|\WP_Error
@@ -314,7 +381,7 @@ final class TableEditor {
 	private function editable( int $id ) {
 		$table = Table::find( $id );
 		if ( ! $table || Table::STATUS_PUBLISHED !== $table->status ) {
-			return new \WP_Error( 'tablix_table_not_found', __( 'Table not found.', 'tablix' ), array( 'status' => 404 ) );
+			return new \WP_Error( 'tablex_table_not_found', __( 'Table not found.', 'tablex' ), array( 'status' => 404 ) );
 		}
 		return $table;
 	}
@@ -347,27 +414,27 @@ final class TableEditor {
 	 */
 	private function validate_data( $data ) {
 		if ( ! is_array( $data ) || ! $data ) {
-			return new \WP_Error( 'tablix_invalid_data', __( 'Table data must be a non-empty list of rows.', 'tablix' ), array( 'status' => 400 ) );
+			return new \WP_Error( 'tablex_invalid_data', __( 'Table data must be a non-empty list of rows.', 'tablex' ), array( 'status' => 400 ) );
 		}
 		$data = array_values( $data );
 		$cols = null;
 		foreach ( $data as $i => $row ) {
 			if ( ! is_array( $row ) || ! $row ) {
-				return new \WP_Error( 'tablix_invalid_data', sprintf( 'Row %d is not a non-empty list of cells.', $i + 1 ), array( 'status' => 400 ) );
+				return new \WP_Error( 'tablex_invalid_data', sprintf( 'Row %d is not a non-empty list of cells.', $i + 1 ), array( 'status' => 400 ) );
 			}
 			if ( null === $cols ) {
 				$cols = count( $row );
 			} elseif ( count( $row ) !== $cols ) {
-				return new \WP_Error( 'tablix_invalid_data', sprintf( 'Row %d has %d cells, expected %d. All rows must have the same number of cells.', $i + 1, count( $row ), $cols ), array( 'status' => 400 ) );
+				return new \WP_Error( 'tablex_invalid_data', sprintf( 'Row %d has %d cells, expected %d. All rows must have the same number of cells.', $i + 1, count( $row ), $cols ), array( 'status' => 400 ) );
 			}
 			foreach ( $row as $cell ) {
 				if ( ! is_scalar( $cell ) && null !== $cell ) {
-					return new \WP_Error( 'tablix_invalid_data', sprintf( 'Row %d contains a non-text cell.', $i + 1 ), array( 'status' => 400 ) );
+					return new \WP_Error( 'tablex_invalid_data', sprintf( 'Row %d contains a non-text cell.', $i + 1 ), array( 'status' => 400 ) );
 				}
 			}
 		}
 		if ( count( $data ) * $cols > self::max_cells() ) {
-			return new \WP_Error( 'tablix_too_large', sprintf( 'Table exceeds the editor limit of %d cells.', self::max_cells() ), array( 'status' => 413 ) );
+			return new \WP_Error( 'tablex_too_large', sprintf( 'Table exceeds the editor limit of %d cells.', self::max_cells() ), array( 'status' => 413 ) );
 		}
 		return CanonicalSerializer::normalize_matrix( $data );
 	}

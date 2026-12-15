@@ -3,12 +3,12 @@
  * Lightweight active-record base over $wpdb. Column names are whitelisted by
  * pattern, all values go through $wpdb->prepare / insert / update.
  *
- * @package Tablix
+ * @package TableX
  */
 
-namespace Tablix\Models;
+namespace TableX\Models;
 
-use Tablix\Database\Transaction;
+use TableX\Database\Transaction;
 
 defined( 'ABSPATH' ) || exit;
 

@@ -13,22 +13,22 @@
  * If the source changes while a job runs, the job restarts from scratch so a
  * mixed old/new copy can never be published.
  *
- * @package Tablix
+ * @package TableX
  */
 
-namespace Tablix\Services\Import;
+namespace TableX\Services\Import;
 
-use Tablix\Database\Transaction;
-use Tablix\Models\ImportJob;
-use Tablix\Models\SyncLog;
-use Tablix\Models\Table;
-use Tablix\Models\TableRevision;
-use Tablix\Models\TableRow;
-use Tablix\Models\TableSetting;
-use Tablix\Models\TableSource;
-use Tablix\Sources\SourceAdapterInterface;
-use Tablix\Sources\SourceRegistry;
-use Tablix\Sources\SourceTable;
+use TableX\Database\Transaction;
+use TableX\Models\ImportJob;
+use TableX\Models\SyncLog;
+use TableX\Models\Table;
+use TableX\Models\TableRevision;
+use TableX\Models\TableRow;
+use TableX\Models\TableSetting;
+use TableX\Models\TableSource;
+use TableX\Sources\SourceAdapterInterface;
+use TableX\Sources\SourceRegistry;
+use TableX\Sources\SourceTable;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -55,7 +55,7 @@ final class ImportManager {
 	public function create_job( string $source_type, string $source_id, string $mode = self::MODE_IMPORT, array $args = array() ) {
 		$adapter = $this->sources->get( $source_type );
 		if ( ! $adapter ) {
-			return new \WP_Error( 'tablix_unknown_source', __( 'Unknown source type.', 'tablix' ), array( 'status' => 400 ) );
+			return new \WP_Error( 'tablex_unknown_source', __( 'Unknown source type.', 'tablex' ), array( 'status' => 400 ) );
 		}
 
 		$active = ImportJob::active_for( $source_type, $source_id );
@@ -66,8 +66,8 @@ final class ImportManager {
 		$link = TableSource::for_source( $source_type, $source_id );
 		if ( self::MODE_IMPORT === $mode && $link ) {
 			return new \WP_Error(
-				'tablix_already_imported',
-				__( 'This table has already been imported. Use sync to update it.', 'tablix' ),
+				'tablex_already_imported',
+				__( 'This table has already been imported. Use sync to update it.', 'tablex' ),
 				array(
 					'status'   => 409,
 					'table_id' => (int) $link->table_id,
@@ -75,7 +75,7 @@ final class ImportManager {
 			);
 		}
 		if ( self::MODE_SYNC === $mode && ! $link ) {
-			return new \WP_Error( 'tablix_not_linked', __( 'This table is not linked to a source.', 'tablix' ), array( 'status' => 400 ) );
+			return new \WP_Error( 'tablex_not_linked', __( 'This table is not linked to a source.', 'tablex' ), array( 'status' => 400 ) );
 		}
 
 		$sync_mode = (string) ( $args['sync_mode'] ?? TableSource::SYNC_NONE );
@@ -94,7 +94,7 @@ final class ImportManager {
 				'stage'           => 'init',
 				'result'          => '',
 				'target_table_id' => $link ? (int) $link->table_id : 0,
-				'batch_size'      => max( 10, (int) apply_filters( 'tablix_import_batch_size', 200 ) ),
+				'batch_size'      => max( 10, (int) apply_filters( 'tablex_import_batch_size', 200 ) ),
 				'report'          => '{}',
 				'error_message'   => '',
 				'created_by'      => get_current_user_id(),
@@ -112,7 +112,7 @@ final class ImportManager {
 	public function step( int $job_id ) {
 		$job = ImportJob::find( $job_id );
 		if ( ! $job ) {
-			return new \WP_Error( 'tablix_job_not_found', __( 'Import job not found.', 'tablix' ), array( 'status' => 404 ) );
+			return new \WP_Error( 'tablex_job_not_found', __( 'Import job not found.', 'tablex' ), array( 'status' => 404 ) );
 		}
 		if ( $job->is_finished() ) {
 			return $job;
@@ -167,7 +167,7 @@ final class ImportManager {
 	public function cancel( int $job_id ) {
 		$job = ImportJob::find( $job_id );
 		if ( ! $job ) {
-			return new \WP_Error( 'tablix_job_not_found', __( 'Import job not found.', 'tablix' ), array( 'status' => 404 ) );
+			return new \WP_Error( 'tablex_job_not_found', __( 'Import job not found.', 'tablex' ), array( 'status' => 404 ) );
 		}
 		if ( $job->is_finished() ) {
 			return $job;
@@ -191,10 +191,10 @@ final class ImportManager {
 	public function retry( int $job_id ) {
 		$job = ImportJob::find( $job_id );
 		if ( ! $job ) {
-			return new \WP_Error( 'tablix_job_not_found', __( 'Import job not found.', 'tablix' ), array( 'status' => 404 ) );
+			return new \WP_Error( 'tablex_job_not_found', __( 'Import job not found.', 'tablex' ), array( 'status' => 404 ) );
 		}
 		if ( ! in_array( $job->status, array( ImportJob::STATUS_FAILED, ImportJob::STATUS_CANCELLED ), true ) ) {
-			return new \WP_Error( 'tablix_job_not_retryable', __( 'Only failed or cancelled jobs can be retried.', 'tablix' ), array( 'status' => 409 ) );
+			return new \WP_Error( 'tablex_job_not_retryable', __( 'Only failed or cancelled jobs can be retried.', 'tablex' ), array( 'status' => 409 ) );
 		}
 		$this->discard_staging( $job );
 		return $this->create_job( (string) $job->source_type, (string) $job->source_id, (string) $job->mode, array( 'sync_mode' => $job->sync_mode ) );
@@ -257,7 +257,7 @@ final class ImportManager {
 	 */
 	private function stage_rows( ImportJob $job, SourceTable $source ): void {
 		$staging  = (int) $job->staging_table_id;
-		$deadline = microtime( true ) + max( 0.0, (float) apply_filters( 'tablix_import_step_seconds', 3.0 ) ); // 0 = one batch per step.
+		$deadline = microtime( true ) + max( 0.0, (float) apply_filters( 'tablex_import_step_seconds', 3.0 ) ); // 0 = one batch per step.
 
 		do {
 			$offset = (int) $job->processed_rows;
@@ -457,10 +457,10 @@ final class ImportManager {
 
 		SyncLog::log(
 			self::MODE_SYNC === $job->mode ? 'sync_completed' : 'import_completed',
-			sprintf( '%s %s → Tablix #%d (%s)', $source->source_type, $source->source_id, $final_id, $job->result ),
+			sprintf( '%s %s → TableX #%d (%s)', $source->source_type, $source->source_id, $final_id, $job->result ),
 			(int) $final_id
 		);
-		do_action( 'tablix_table_imported', (int) $final_id, $source, $job );
+		do_action( 'tablex_table_imported', (int) $final_id, $source, $job );
 	}
 
 	private function restart( ImportJob $job, string $reason ): void {

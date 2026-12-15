@@ -2,16 +2,16 @@
 /**
  * Audit log for import/sync events.
  *
- * @package Tablix
+ * @package TableX
  */
 
-namespace Tablix\Models;
+namespace TableX\Models;
 
 defined( 'ABSPATH' ) || exit;
 
 final class SyncLog extends Model {
 
-	protected static string $table = 'tablix_sync_log';
+	protected static string $table = 'tablex_sync_log';
 
 	protected static array $columns = array(
 		'id'               => 'int',

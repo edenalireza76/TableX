@@ -3,20 +3,20 @@
  * Base REST controller: namespace, capability check (cookie auth requires the
  * wp_rest nonce, enforced by core), consistent error handling.
  *
- * @package Tablix
+ * @package TableX
  */
 
-namespace Tablix\Controllers\Api;
+namespace TableX\Controllers\Api;
 
-use Tablix\Core\Controller;
-use Tablix\Core\Loader;
-use Tablix\Core\Plugin;
+use TableX\Core\Controller;
+use TableX\Core\Loader;
+use TableX\Core\Plugin;
 
 defined( 'ABSPATH' ) || exit;
 
 abstract class RestController implements Controller {
 
-	public const REST_NAMESPACE = 'tablix/v1';
+	public const REST_NAMESPACE = 'tablex/v1';
 
 	public function register( Loader $loader ): void {
 		$loader->action( 'rest_api_init', array( $this, 'routes' ) );
@@ -39,7 +39,7 @@ abstract class RestController implements Controller {
 			try {
 				return rest_ensure_response( $callback( $request ) );
 			} catch ( \Throwable $e ) {
-				return new \WP_Error( 'tablix_internal_error', $e->getMessage(), array( 'status' => 500 ) );
+				return new \WP_Error( 'tablex_internal_error', $e->getMessage(), array( 'status' => 500 ) );
 			}
 		};
 	}

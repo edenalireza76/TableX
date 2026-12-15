@@ -3,20 +3,20 @@
  * Elementor integration. Loaded only when Elementor is active; widget classes
  * are referenced inside callbacks so Elementor's base classes exist by then.
  *
- * - "Tablix Table" widget: show any Tablix table, or build one inline, with
+ * - "TableX Table" widget: show any TableX table, or build one inline, with
  *   full styling controls (generated from DesignSchema, rendered by the shared renderer).
  * - TablePress compatibility widget (name "tablepress-table"): registered only
  *   when TablePress is inactive, so pages built with TablePress' Elementor widget
- *   keep rendering their imported Tablix copy.
+ *   keep rendering their imported TableX copy.
  *
- * @package Tablix
+ * @package TableX
  */
 
-namespace Tablix\Integrations\Elementor;
+namespace TableX\Integrations\Elementor;
 
-use Tablix\Core\Controller;
-use Tablix\Core\Loader;
-use Tablix\Services\Render\TableRenderer;
+use TableX\Core\Controller;
+use TableX\Core\Loader;
+use TableX\Services\Render\TableRenderer;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -36,9 +36,9 @@ final class ElementorController implements Controller {
 	/** @param \Elementor\Elements_Manager $manager */
 	public function category( $manager ): void {
 		$manager->add_category(
-			'tablix',
+			'tablex',
 			array(
-				'title' => 'Tablix',
+				'title' => 'TableX',
 				'icon'  => 'eicon-table',
 			)
 		);
@@ -49,7 +49,7 @@ final class ElementorController implements Controller {
 		TableWidget::$renderer = $this->renderer;
 		$manager->register( new TableWidget() );
 
-		if ( ! class_exists( '\TablePress' ) && get_option( 'tablix_tablepress_shortcode_compat', 1 ) ) {
+		if ( ! class_exists( '\TablePress' ) && get_option( 'tablex_tablepress_shortcode_compat', 1 ) ) {
 			TablePressCompatWidget::$renderer = $this->renderer;
 			$manager->register( new TablePressCompatWidget() );
 		}

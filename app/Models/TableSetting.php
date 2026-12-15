@@ -3,15 +3,15 @@
  * Per-table settings, split by scope:
  * - content: behaviour that comes from the source (header rows, sorting, visibility…)
  * - source:  raw, unmodified source metadata kept for fidelity and re-validation
- * - design:  Tablix-only appearance (presets, CSS, mobile, Elementor). Never
+ * - design:  TableX-only appearance (presets, CSS, mobile, Elementor). Never
  *            overwritten by import or sync.
  *
- * @package Tablix
+ * @package TableX
  */
 
-namespace Tablix\Models;
+namespace TableX\Models;
 
-use Tablix\Database\Transaction;
+use TableX\Database\Transaction;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -21,7 +21,7 @@ final class TableSetting extends Model {
 	public const SCOPE_SOURCE  = 'source';
 	public const SCOPE_DESIGN  = 'design';
 
-	protected static string $table = 'tablix_table_settings';
+	protected static string $table = 'tablex_table_settings';
 
 	protected static array $columns = array(
 		'id'            => 'int',

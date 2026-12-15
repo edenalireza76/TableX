@@ -1,19 +1,19 @@
 <?php
 /**
- * [tablix id="12"] and, when TablePress is inactive, a compatibility
- * [table id="X" /] that maps TablePress IDs to imported Tablix tables so
+ * [tablex id="12"] and, when TablePress is inactive, a compatibility
+ * [table id="X" /] that maps TablePress IDs to imported TableX tables so
  * existing posts keep working after TablePress is removed.
  *
- * @package Tablix
+ * @package TableX
  */
 
-namespace Tablix\Controllers\Frontend;
+namespace TableX\Controllers\Frontend;
 
-use Tablix\Core\Controller;
-use Tablix\Core\Loader;
-use Tablix\Models\TableSource;
-use Tablix\Services\Render\TableRenderer;
-use Tablix\Sources\TablePress\TablePressAdapter;
+use TableX\Core\Controller;
+use TableX\Core\Loader;
+use TableX\Models\TableSource;
+use TableX\Services\Render\TableRenderer;
+use TableX\Sources\TablePress\TablePressAdapter;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -32,24 +32,24 @@ final class ShortcodeController implements Controller {
 	}
 
 	public function register_shortcodes(): void {
-		add_shortcode( 'tablix', array( $this, 'tablix_shortcode' ) );
+		add_shortcode( 'tablex', array( $this, 'tablex_shortcode' ) );
 
-		if ( get_option( 'tablix_tablepress_shortcode_compat', 1 ) && ! class_exists( '\TablePress' ) && ! shortcode_exists( 'table' ) ) {
+		if ( get_option( 'tablex_tablepress_shortcode_compat', 1 ) && ! class_exists( '\TablePress' ) && ! shortcode_exists( 'table' ) ) {
 			add_shortcode( 'table', array( $this, 'tablepress_compat_shortcode' ) );
 		}
 	}
 
 	public function register_assets(): void {
-		$file = TABLIX_PATH . 'assets/frontend/tablix.css';
-		wp_register_style( 'tablix', TABLIX_URL . 'assets/frontend/tablix.css', array(), TABLIX_VERSION . '.' . ( is_readable( $file ) ? filemtime( $file ) : '0' ) );
+		$file = TABLEX_PATH . 'assets/frontend/tablex.css';
+		wp_register_style( 'tablex', TABLEX_URL . 'assets/frontend/tablex.css', array(), TABLEX_VERSION . '.' . ( is_readable( $file ) ? filemtime( $file ) : '0' ) );
 	}
 
 	/**
 	 * @param array<string, string>|string $atts
 	 */
-	public function tablix_shortcode( $atts ): string {
-		$atts = shortcode_atts( array( 'id' => 0 ), (array) $atts, 'tablix' );
-		wp_enqueue_style( 'tablix' );
+	public function tablex_shortcode( $atts ): string {
+		$atts = shortcode_atts( array( 'id' => 0 ), (array) $atts, 'tablex' );
+		wp_enqueue_style( 'tablex' );
 		return $this->renderer->render( absint( $atts['id'] ) );
 	}
 
@@ -63,7 +63,7 @@ final class ShortcodeController implements Controller {
 		if ( ! $link ) {
 			return '';
 		}
-		wp_enqueue_style( 'tablix' );
+		wp_enqueue_style( 'tablex' );
 		return $this->renderer->render( (int) $link->table_id );
 	}
 }
