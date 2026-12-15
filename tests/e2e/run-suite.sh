@@ -21,6 +21,7 @@ status=0
 echo "=== TablePress $TP_VER: seed";      wpc eval-file /tests/seed.php --user=admin          | tail -3 || status=1
 echo "=== TablePress $TP_VER: import";    out=$(wpc eval-file /tests/test-import.php --user=admin); echo "$out" | grep -E "FAIL|RESULT|warnings"; echo "$out" | grep -q "0 failed" || status=1
 echo "=== TablePress $TP_VER: sync";      out=$(wpc eval-file /tests/test-sync.php --user=admin);   echo "$out" | grep -E "FAIL|RESULT|Fatal|Error"; echo "$out" | grep -q "0 failed" || status=1
+echo "=== TablePress $TP_VER: editor";    out=$(wpc eval-file /tests/test-editor.php --user=admin); echo "$out" | grep -E "FAIL|RESULT|Fatal|Error|Warning|Deprecated"; echo "$out" | grep -q "0 failed" || status=1
 echo "=== TablePress $TP_VER: perf";      out=$(wpc eval-file /tests/test-perf.php --user=admin);   echo "$out" | grep -E "PASS|FAIL|RESULT|cached|Fatal|Error"; echo "$out" | grep -q "0 failed" || status=1
 wpc plugin deactivate tablepress | tail -1
 echo "=== TablePress $TP_VER: inactive";  out=$(wpc eval-file /tests/test-inactive.php --user=admin); echo "$out" | grep -E "FAIL|RESULT|version|Fatal|Error"; echo "$out" | grep -q "0 failed" || status=1

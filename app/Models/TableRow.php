@@ -91,6 +91,47 @@ final class TableRow extends Model {
 	}
 
 	/**
+	 * Stored row hashes, keyed by row_index (lets the editor write only changed rows).
+	 *
+	 * @return array<int, string>
+	 */
+	public static function hashes( int $table_id ): array {
+		global $wpdb;
+		$rows = $wpdb->get_results(
+			$wpdb->prepare( 'SELECT row_index, row_hash FROM ' . self::table_name() . ' WHERE table_id = %d', $table_id ), // phpcs:ignore WordPress.DB.PreparedSQL
+			ARRAY_A
+		);
+		$out  = array();
+		foreach ( (array) $rows as $row ) {
+			$out[ (int) $row['row_index'] ] = (string) $row['row_hash'];
+		}
+		return $out;
+	}
+
+	/**
+	 * Remove rows with row_index >= $from (table shrank).
+	 */
+	public static function delete_from( int $table_id, int $from ): void {
+		global $wpdb;
+		$result = $wpdb->query(
+			$wpdb->prepare( 'DELETE FROM ' . self::table_name() . ' WHERE table_id = %d AND row_index >= %d', $table_id, $from ) // phpcs:ignore WordPress.DB.PreparedSQL
+		);
+		Transaction::assert_ok( $result, 'trim rows' );
+	}
+
+	/**
+	 * Copy all rows of one table into another (duplicate).
+	 */
+	public static function copy_all( int $from_table_id, int $to_table_id ): void {
+		global $wpdb;
+		$t      = self::table_name();
+		$result = $wpdb->query(
+			$wpdb->prepare( "INSERT INTO {$t} (table_id,row_index,cells,row_hash) SELECT %d,row_index,cells,row_hash FROM {$t} WHERE table_id = %d", $to_table_id, $from_table_id ) // phpcs:ignore WordPress.DB.PreparedSQL
+		);
+		Transaction::assert_ok( $result, 'copy rows' );
+	}
+
+	/**
 	 * Move all rows from one table to another (used for staging → target swap).
 	 */
 	public static function reassign( int $from_table_id, int $to_table_id ): void {

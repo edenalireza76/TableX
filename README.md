@@ -112,7 +112,10 @@ assets/                    admin.js (vanilla)، css
 
 ## ۸. وضعیت آزمون
 
-تست End-to-End روی وردپرس واقعی و TablePress نسخه‌های 1.14، 2.4.4 و 3.5.1 اجرا شد و همه ۳۷۰ تست پاس شدند. جزئیات در [docs/AUDIT-REPORT.md](docs/AUDIT-REPORT.md) است.
+تست End-to-End روی وردپرس واقعی و TablePress نسخه‌های 1.14، 2.4.4 و 3.5.1 اجرا می‌شود. آخرین اجرا ۵۱۷ تست داشت و همه پاس شدند.
+
+- گزارش هسته: [docs/AUDIT-REPORT.md](docs/AUDIT-REPORT.md)
+- گزارش ویرایشگر: [docs/PHASE-1-EDITOR.md](docs/PHASE-1-EDITOR.md)
 
 اجرای تست‌ها (Docker لازم است):
 
@@ -121,11 +124,14 @@ tests/e2e/fetch-tablepress.sh
 tests/e2e/run-suite.sh 3.5.1
 ```
 
-## ۹. فازهای بعد (مشخصات این بخش‌ها هنوز دریافت نشده)
+## ۹. فازها
 
-- ویرایشگر جدول
-- موتور طراحی و Presetها
-- Sort، Search و Pagination سمت کلاینت
-- ویجت Elementor و بلاک Gutenberg
-- ماژول SEO (Schema و ساختار معنایی)
-- تست‌های PHPUnit
+- ✅ **هسته و انتقال TablePress**
+- ✅ **فاز ۱: Table Editor** — جزئیات در [docs/PHASE-1-EDITOR.md](docs/PHASE-1-EDITOR.md)
+- ⏳ **فاز ۲:** Design Studio و Customization
+- ⏳ **فاز ۳:** ویجت Elementor
+- ⏳ **فاز ۴:** بلاک Gutenberg
+- ⏳ **فاز ۵:** SEO Intelligence
+- ⏳ **فاز ۶:** Responsive Engine
+- ⏳ **فاز ۷:** Search، Sorting و Pagination
+- ⏳ **فاز ۸:** Performance، Minification و Security Hardening

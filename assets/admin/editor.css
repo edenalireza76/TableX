@@ -1,0 +1,37 @@
+/* All rules are scoped under #tablix-editor. */
+#tablix-editor .tx-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 16px 0 10px; }
+#tablix-editor .tx-title { flex: 1 1 320px; font-size: 20px; padding: 6px 10px; }
+#tablix-editor .tx-head code { cursor: copy; }
+#tablix-editor .tx-status { min-width: 160px; color: #646970; }
+#tablix-editor .tx-status-dirty { color: #996800; }
+#tablix-editor .tx-status-ok { color: #0a5c1d; }
+#tablix-editor .tx-status-warn { color: #996800; }
+#tablix-editor .tx-status-error { color: #b32d2e; font-weight: 600; }
+#tablix-editor .tx-toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+#tablix-editor .tx-group { display: inline-flex; gap: 3px; flex-wrap: wrap; }
+#tablix-editor .tx-layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 16px; align-items: start; }
+@media (max-width: 1100px) { #tablix-editor .tx-layout { grid-template-columns: 1fr; } }
+#tablix-editor .tx-grid-wrap { position: relative; overflow: auto; max-height: 70vh; background: #fff; border: 1px solid #c3c4c7; outline: none; }
+#tablix-editor .tx-grid-wrap:focus-within { box-shadow: 0 0 0 2px #2271b1; }
+#tablix-editor .tx-kbd { position: fixed; top: 0; left: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; resize: none; border: 0; padding: 0; }
+#tablix-editor .tx-grid { border-collapse: collapse; font-size: 13px; user-select: none; }
+#tablix-editor .tx-grid th, #tablix-editor .tx-grid td { border: 1px solid #dcdcde; padding: 4px 6px; min-width: 90px; max-width: 320px; height: 22px; vertical-align: top; white-space: pre-wrap; word-break: break-word; overflow: hidden; }
+#tablix-editor .tx-grid thead th { position: sticky; top: 0; z-index: 2; background: #f0f0f1; text-align: center; cursor: pointer; font-weight: 600; }
+#tablix-editor .tx-grid .tx-rowhead { position: sticky; inset-inline-start: 0; z-index: 1; background: #f0f0f1; min-width: 42px; text-align: center; cursor: pointer; color: #50575e; }
+#tablix-editor .tx-grid .tx-corner { inset-inline-start: 0; z-index: 3; min-width: 42px; }
+#tablix-editor .tx-grid td { cursor: cell; }
+#tablix-editor .tx-grid .tx-row-head td { background: #f6f7f7; font-weight: 600; }
+#tablix-editor .tx-grid .tx-row-foot td { background: #f6f7f7; font-style: italic; }
+#tablix-editor .tx-grid .tx-hidden-row td, #tablix-editor .tx-grid td.tx-hidden-col { background-image: repeating-linear-gradient(45deg, transparent 0 6px, rgba(0,0,0,.05) 6px 12px); color: #8c8f94; }
+#tablix-editor .tx-grid .tx-hidden-col.tx-colhead, #tablix-editor .tx-grid .tx-hidden-row .tx-rowhead { color: #b32d2e; }
+#tablix-editor .tx-grid td.tx-marker { color: #a7aaad; text-align: center; background: #fafafa; }
+#tablix-editor .tx-grid td.tx-html { font-family: Consolas, Monaco, monospace; font-size: 12px; color: #1d4e89; }
+#tablix-editor .tx-grid td.tx-sel { background-color: rgba(34, 113, 177, .12); }
+#tablix-editor .tx-grid td.tx-cursor { outline: 2px solid #2271b1; outline-offset: -2px; }
+#tablix-editor .tx-cell-editor { position: absolute; z-index: 5; font: 13px/1.4 inherit; padding: 4px 6px; border: 2px solid #2271b1; box-shadow: 0 4px 16px rgba(0,0,0,.18); resize: both; max-width: 600px; }
+#tablix-editor .tx-side { background: #fff; border: 1px solid #c3c4c7; padding: 4px 14px 14px; }
+#tablix-editor .tx-side h2 { font-size: 13px; text-transform: uppercase; color: #50575e; margin: 16px 0 6px; }
+#tablix-editor .tx-side label { display: block; margin: 6px 0; }
+#tablix-editor .tx-side label > input:not([type="checkbox"]), #tablix-editor .tx-side label > select, #tablix-editor .tx-side label > textarea { display: block; width: 100%; margin-top: 2px; }
+#tablix-editor .tx-side .tx-check { display: flex; gap: 6px; align-items: center; }
+#tablix-editor .tx-preview { overflow: auto; }

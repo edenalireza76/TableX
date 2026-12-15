@@ -9,6 +9,7 @@ defined( 'ABSPATH' ) || exit;
 ?>
 <div class="wrap tablix-admin" id="tablix-tables">
 	<h1 class="wp-heading-inline"><?php esc_html_e( 'Tablix Tables', 'tablix' ); ?></h1>
+	<a class="page-title-action" href="<?php echo esc_url( admin_url( 'admin.php?page=tablix-edit' ) ); ?>"><?php esc_html_e( 'Add New', 'tablix' ); ?></a>
 	<a class="page-title-action" href="<?php echo esc_url( admin_url( 'admin.php?page=tablix-import' ) ); ?>"><?php esc_html_e( 'Import from TablePress', 'tablix' ); ?></a>
 	<hr class="wp-header-end">
 

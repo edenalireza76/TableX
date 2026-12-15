@@ -326,6 +326,7 @@
 						src.textContent = '—';
 					}
 					var acts = el('td', { class: 'tablix-actions' });
+					acts.appendChild(el('a', { class: 'button button-small button-primary', href: cfg.editUrl + tb.id, text: 'Edit' }));
 					if (tb.source && tb.source.status !== 'orphaned') {
 						acts.appendChild(el('button', { type: 'button', class: 'button button-small', text: 'Sync now', onclick: function () { syncTable(tb.id).then(load); } }));
 					}
@@ -338,7 +339,7 @@
 					}));
 					tbody.appendChild(el('tr', {}, [
 						el('td', { text: String(tb.id) }),
-						el('td', { text: tb.title || '(untitled)' }),
+						el('td', {}, [el('a', { href: cfg.editUrl + tb.id, text: tb.title || '(untitled)' })]),
 						el('td', { text: tb.rows + ' × ' + tb.cols }),
 						el('td', {}, [el('code', { text: tb.shortcode })]),
 						src,

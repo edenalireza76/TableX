@@ -34,18 +34,61 @@ final class TableRenderer {
 				: '';
 		}
 
-		$cache_key = 'tablix_out_' . md5( $table_id . '|' . $table->updated_at . '|' . $table->content_checksum . '|' . TABLIX_VERSION );
-		$cached    = get_transient( $cache_key );
+		$settings = TableSetting::get_scope( $table_id, TableSetting::SCOPE_CONTENT );
+		$design   = TableSetting::get_scope( $table_id, TableSetting::SCOPE_DESIGN );
+
+		// The key covers everything that affects output, so any edit (content,
+		// texts, content or design settings) invalidates it — even within the same second.
+		$cache_key = 'tablix_out_' . md5(
+			implode(
+				'|',
+				array(
+					$table_id,
+					$table->updated_at,
+					$table->content_checksum,
+					md5( $table->title . "\0" . $table->description . "\0" . $table->caption ),
+					md5( (string) wp_json_encode( $settings ) ),
+					md5( (string) wp_json_encode( $design ) ),
+					TABLIX_VERSION,
+				)
+			)
+		);
+		$cached = get_transient( $cache_key );
 		if ( is_string( $cached ) ) {
 			return $cached;
 		}
 
-		$settings = TableSetting::get_scope( $table_id, TableSetting::SCOPE_CONTENT );
-		$design   = TableSetting::get_scope( $table_id, TableSetting::SCOPE_DESIGN );
-		$matrix   = TableRow::matrix( $table_id );
-
 		$has_shortcodes = false;
-		$grid           = $this->build_grid( $matrix, (array) ( $settings['visibility'] ?? array() ), $has_shortcodes );
+		$html           = $this->render_data(
+			array(
+				'id'          => $table_id,
+				'title'       => (string) $table->title,
+				'description' => (string) $table->description,
+				'caption'     => (string) $table->caption,
+				'rows'        => TableRow::matrix( $table_id ),
+				'settings'    => $settings,
+				'design'      => $design,
+			),
+			$has_shortcodes
+		);
+
+		$html = (string) apply_filters( 'tablix_table_html', $html, $table_id );
+		if ( ! $has_shortcodes ) {
+			set_transient( $cache_key, $html, DAY_IN_SECONDS );
+		}
+		return $html;
+	}
+
+	/**
+	 * The single rendering path for every context (shortcode, editor preview,
+	 * and later Elementor / Gutenberg). Takes plain data, no DB access.
+	 *
+	 * @param array<string, mixed> $data id, title, description, caption, rows, settings, design.
+	 */
+	public function render_data( array $data, bool &$has_shortcodes = false ): string {
+		$table_id = (int) ( $data['id'] ?? 0 );
+		$settings = (array) ( $data['settings'] ?? array() );
+		$grid     = $this->build_grid( (array) ( $data['rows'] ?? array() ), (array) ( $settings['visibility'] ?? array() ), $has_shortcodes );
 
 		$head_n = min( (int) ( $settings['header_rows'] ?? 1 ), count( $grid ) );
 		$foot_n = min( (int) ( $settings['footer_rows'] ?? 0 ), max( 0, count( $grid ) - $head_n ) );
@@ -63,15 +106,15 @@ final class TableRenderer {
 			}
 		}
 
-		$html = View::render(
+		return View::render(
 			'frontend/table',
 			array(
 				'id'          => $table_id,
-				'title'       => (string) $table->title,
-				'description' => (string) $table->description,
-				'caption'     => (string) $table->caption,
+				'title'       => (string) ( $data['title'] ?? '' ),
+				'description' => (string) ( $data['description'] ?? '' ),
+				'caption'     => (string) ( $data['caption'] ?? '' ),
 				'settings'    => $settings,
-				'design'      => $design,
+				'design'      => (array) ( $data['design'] ?? array() ),
 				'classes'     => array_unique( array_filter( $classes ) ),
 				'head'        => array_slice( $grid, 0, $head_n ),
 				'body'        => array_slice( $grid, $head_n, count( $grid ) - $head_n - $foot_n ),
@@ -84,12 +127,6 @@ final class TableRenderer {
 				),
 			)
 		);
-
-		$html = (string) apply_filters( 'tablix_table_html', $html, $table_id );
-		if ( ! $has_shortcodes ) {
-			set_transient( $cache_key, $html, DAY_IN_SECONDS );
-		}
-		return $html;
 	}
 
 	/**
@@ -155,6 +192,10 @@ final class TableRenderer {
 		 * editors are trusted with unfiltered HTML can widen this via the filter.
 		 */
 		$html = (string) apply_filters( 'tablix_cell_kses', wp_kses_post( $cell ), $cell );
+		// Same as TablePress' default "convert line breaks": keeps migrated tables looking identical.
+		if ( apply_filters( 'tablix_cell_convert_line_breaks', true ) ) {
+			$html = nl2br( $html );
+		}
 		if ( apply_filters( 'tablix_cell_shortcodes', true ) ) {
 			$html = do_shortcode( $html );
 		}

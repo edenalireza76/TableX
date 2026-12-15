@@ -25,6 +25,44 @@ final class TableRevision extends Model {
 		'created_at' => 'string',
 	);
 
+	/**
+	 * Keep only the newest N revisions of a table (filter `tablix_revisions_keep`).
+	 */
+	public static function prune( int $table_id ): void {
+		global $wpdb;
+		$keep = max( 1, (int) apply_filters( 'tablix_revisions_keep', 25, $table_id ) );
+		$t    = self::table_name();
+		$ids  = $wpdb->get_col( $wpdb->prepare( "SELECT id FROM {$t} WHERE table_id = %d ORDER BY id DESC LIMIT 1000 OFFSET %d", $table_id, $keep ) ); // phpcs:ignore WordPress.DB.PreparedSQL
+		if ( $ids ) {
+			self::delete_where( array( 'id' => array_map( 'intval', $ids ) ) );
+		}
+	}
+
+	/**
+	 * Revision list without the (potentially large) snapshot column.
+	 *
+	 * @return array<int, array<string, mixed>>
+	 */
+	public static function list_for( int $table_id ): array {
+		global $wpdb;
+		$t    = self::table_name();
+		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT id, reason, checksum, created_by, created_at, LENGTH(snapshot) AS bytes FROM {$t} WHERE table_id = %d ORDER BY id DESC", $table_id ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL
+		return array_map(
+			static function ( $r ) {
+				$user = get_userdata( (int) $r['created_by'] );
+				return array(
+					'id'         => (int) $r['id'],
+					'reason'     => (string) $r['reason'],
+					'checksum'   => (string) $r['checksum'],
+					'author'     => $user ? $user->display_name : '',
+					'created_at' => (string) $r['created_at'],
+					'bytes'      => (int) $r['bytes'],
+				);
+			},
+			(array) $rows
+		);
+	}
+
 	public static function snapshot( int $table_id, string $reason ): void {
 		if ( ! apply_filters( 'tablix_store_revisions', true, $table_id, $reason ) ) {
 			return;
@@ -37,6 +75,7 @@ final class TableRevision extends Model {
 		$data   = array(
 			'title'       => $table->title,
 			'description' => $table->description,
+			'caption'     => $table->caption,
 			'rows'        => $matrix,
 			'content'     => TableSetting::get_scope( $table_id, TableSetting::SCOPE_CONTENT ),
 			'source'      => TableSetting::get_scope( $table_id, TableSetting::SCOPE_SOURCE ),

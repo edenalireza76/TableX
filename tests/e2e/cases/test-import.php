@@ -80,6 +80,7 @@ foreach ( $model->load_all( false ) as $tp_id ) {
 		tx_ok( false !== strpos( $html, '🇮🇷' ), "$label emoji rendered" );
 		tx_ok( false !== strpos( $html, 'my-class' ), "$label extra css class" );
 		tx_ok( false !== strpos( $html, 'tablix-title' ), "$label title printed" );
+		tx_ok( false !== strpos( $html, "line1<br />\nline2<br />\r\nline3" ), "$label line breaks converted like TablePress" );
 	}
 	if ( 'Options table' === $src['name'] ) {
 		tx_ok( false === strpos( $html, 'hidden-col' ) && false === strpos( $html, 'hidden-row' ), "$label hidden row/col not rendered" );
