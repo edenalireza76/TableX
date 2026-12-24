@@ -37,7 +37,7 @@ final class ServiceContainer {
 			return $this->instances[ $id ];
 		}
 		if ( ! isset( $this->factories[ $id ] ) ) {
-			throw new \InvalidArgumentException( sprintf( 'TableX service "%s" is not registered.', $id ) );
+			throw new \InvalidArgumentException( esc_html( sprintf( 'TableX service "%s" is not registered.', $id ) ) );
 		}
 		$this->instances[ $id ] = ( $this->factories[ $id ] )( $this );
 		return $this->instances[ $id ];

@@ -14,6 +14,7 @@ namespace TableX\Integrations\Elementor;
 use Elementor\Controls_Manager;
 use Elementor\Widget_Base;
 use TableX\Services\Render\TableRenderer;
+use TableX\Support\Kses;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -68,6 +69,6 @@ class TablePressCompatWidget extends Widget_Base {
 		}
 		wp_enqueue_style( 'tablex' );
 		$renderer = self::$renderer ? self::$renderer : new TableRenderer();
-		echo $renderer->render( $id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- shared renderer escapes/sanitizes.
+		echo wp_kses( $renderer->render( $id ), Kses::table() );
 	}
 }

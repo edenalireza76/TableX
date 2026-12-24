@@ -37,7 +37,7 @@ final class Transaction {
 	public static function assert_ok( $result, string $context ): void {
 		global $wpdb;
 		if ( false === $result ) {
-			throw new \RuntimeException( sprintf( '%s: %s', $context, $wpdb->last_error ? $wpdb->last_error : 'database write failed' ) );
+			throw new \RuntimeException( esc_html( sprintf( '%s: %s', $context, $wpdb->last_error ? $wpdb->last_error : 'database write failed' ) ) );
 		}
 	}
 }

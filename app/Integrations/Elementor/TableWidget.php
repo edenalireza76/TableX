@@ -19,6 +19,7 @@ use TableX\Models\Table;
 use TableX\Services\Design\DesignSchema;
 use TableX\Services\Design\Presets;
 use TableX\Services\Render\TableRenderer;
+use TableX\Support\Kses;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -247,7 +248,7 @@ class TableWidget extends Widget_Base {
 				return;
 			}
 			$striped = $s['tbx_striped'] ?? '';
-			echo $renderer->render_data( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- shared renderer escapes/sanitizes.
+			$html = $renderer->render_data(
 				array(
 					'id'              => 0,
 					'dom_id'          => $dom_id,
@@ -262,6 +263,7 @@ class TableWidget extends Widget_Base {
 					'design_override' => $override,
 				)
 			);
+			echo wp_kses( $html, Kses::table() );
 			return;
 		}
 
@@ -280,7 +282,7 @@ class TableWidget extends Widget_Base {
 				? str_replace( ' tablex-striped', '', $html )
 				: preg_replace( '/class="tablex-table /', 'class="tablex-table tablex-striped ', $html, 1 );
 		}
-		echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- shared renderer escapes/sanitizes.
+		echo wp_kses( $html, Kses::table() );
 	}
 
 	private function placeholder( string $text ): void {

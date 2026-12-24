@@ -38,7 +38,7 @@ final class TableSetting extends Model {
 		global $wpdb;
 		$json = json_encode( $value ); // phpcs:ignore WordPress.WP.AlternativeFunctions.json_encode_json_encode
 		if ( false === $json ) {
-			throw new \RuntimeException( sprintf( 'Setting "%s" could not be encoded: %s', $key, json_last_error_msg() ) );
+			throw new \RuntimeException( esc_html( sprintf( 'Setting "%s" could not be encoded: %s', $key, json_last_error_msg() ) ) );
 		}
 		$sql    = 'INSERT INTO ' . self::table_name() . ' (table_id,scope,setting_key,setting_value) VALUES (%d,%s,%s,%s)'
 			. ' ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value)';

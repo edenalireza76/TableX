@@ -150,7 +150,7 @@ abstract class Model {
 	public static function delete_where( array $where ): int {
 		global $wpdb;
 		if ( ! $where ) {
-			throw new \InvalidArgumentException( 'Refusing to delete without conditions.' );
+			throw new \InvalidArgumentException( esc_html( 'Refusing to delete without conditions.' ) );
 		}
 		list( $sql_where, $params ) = static::build_where( $where );
 		$result                     = $wpdb->query( $wpdb->prepare( 'DELETE FROM ' . static::table_name() . $sql_where, $params ) ); // phpcs:ignore WordPress.DB.PreparedSQL
@@ -167,7 +167,7 @@ abstract class Model {
 		$params  = array();
 		foreach ( $where as $column => $value ) {
 			if ( ! isset( static::$columns[ $column ] ) ) {
-				throw new \InvalidArgumentException( sprintf( 'Unknown column "%s".', $column ) );
+				throw new \InvalidArgumentException( esc_html( sprintf( 'Unknown column "%s".', $column ) ) );
 			}
 			$format = 'int' === static::$columns[ $column ] ? '%d' : '%s';
 			if ( is_array( $value ) ) {

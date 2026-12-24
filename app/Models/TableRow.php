@@ -33,7 +33,7 @@ final class TableRow extends Model {
 	public static function encode_cells( array $cells ): string {
 		$json = json_encode( array_values( $cells ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.json_encode_json_encode -- wp_json_encode may alter invalid UTF-8; validation must see the real result.
 		if ( false === $json ) {
-			throw new \RuntimeException( 'Row cells could not be JSON-encoded (invalid UTF-8?): ' . json_last_error_msg() );
+			throw new \RuntimeException( esc_html( 'Row cells could not be JSON-encoded (invalid UTF-8?): ' . json_last_error_msg() ) );
 		}
 		return $json;
 	}

@@ -124,11 +124,11 @@ final class ImportManager {
 		try {
 			$adapter = $this->sources->get( (string) $job->source_type );
 			if ( ! $adapter ) {
-				throw new \RuntimeException( 'Source adapter is not available.' );
+				throw new \RuntimeException( esc_html( 'Source adapter is not available.' ) );
 			}
 			$source = $adapter->load( (string) $job->source_id );
 			if ( is_wp_error( $source ) ) {
-				throw new \RuntimeException( $source->get_error_message() );
+				throw new \RuntimeException( esc_html( $source->get_error_message() ) );
 			}
 
 			if ( 'init' !== $job->stage && $source->full_checksum() !== $job->source_checksum ) {
@@ -220,7 +220,7 @@ final class ImportManager {
 				$this->stage_finalize( $job, $source );
 				break;
 			default:
-				throw new \RuntimeException( 'Unknown job stage: ' . $job->stage );
+				throw new \RuntimeException( esc_html( 'Unknown job stage: ' . $job->stage ) );
 		}
 	}
 
@@ -380,11 +380,11 @@ final class ImportManager {
 
 				if ( ImportManager::MODE_IMPORT === $job->mode || ! $target_id || ! Table::find( $target_id ) ) {
 					if ( $link && ImportManager::MODE_IMPORT === $job->mode ) {
-						throw new \RuntimeException( 'Table was imported by another process; duplicate prevented.' );
+						throw new \RuntimeException( esc_html( 'Table was imported by another process; duplicate prevented.' ) );
 					}
 					$staging = Table::find( $staging_id );
 					if ( ! $staging ) {
-						throw new \RuntimeException( 'Staging table disappeared.' );
+						throw new \RuntimeException( esc_html( 'Staging table disappeared.' ) );
 					}
 					$staging->update(
 						array(

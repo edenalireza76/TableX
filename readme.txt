@@ -2,9 +2,9 @@
 Contributors: alirezamoghimian
 Tags: table, tables, responsive table, comparison table, tablepress
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.3.0
+Stable tag: 0.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -89,6 +89,10 @@ Only if you enable "Delete all TableX data when the plugin is deleted" in Settin
 
 == Changelog ==
 
+= 0.3.1 =
+* Escape all exception messages and Elementor widget output at the point of output (wp_kses with a table allowlist).
+* Tested up to WordPress 7.2.
+
 = 0.3.0 =
 * Renamed to TableX (Persian: جدولینو). Data from earlier development builds is migrated automatically.
 * New default style in the brand teal, plus new row layouts: floating rows, boxed cells, minimal lines.
@@ -103,6 +107,9 @@ Only if you enable "Delete all TableX data when the plugin is deleted" in Settin
 * Table editor and verified TablePress migration.
 
 == Upgrade Notice ==
+
+= 0.3.1 =
+Security hardening: output escaping. Recommended for all users.
 
 = 0.3.0 =
 The plugin is now called TableX. Existing tables and settings are migrated automatically on activation.

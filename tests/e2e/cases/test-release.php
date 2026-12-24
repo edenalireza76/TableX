@@ -59,6 +59,16 @@ tbx_ok( false !== strpos( $ex['snippet'], 'tbx-rows-floating' ) && false === str
 list( $st, $rt ) = tbx_rest( 'POST', '/tables/import-html', array( 'html' => $ex['snippet'] ) );
 tbx_eq( $t['data'], $rt['data'], 'HTML round trip keeps the data' );
 
+// Late escaping used by the Elementor widgets keeps the rendered table intact.
+$raw     = tbx_container()->get( 'renderer' )->render_table( $id, array( 'tokens' => array( 'font_family' => 'system', 'mobile_mode' => 'cards' ) ), 'tablex-el-esc' );
+$escaped = \TableX\Support\Kses::table_html( $raw );
+preg_match( '#<style>(.*?)</style>#s', $raw, $m1 );
+preg_match( '#<style>(.*?)</style>#s', $escaped, $m2 );
+tbx_ok( ! empty( $m1[1] ) && ( $m1[1] === ( $m2[1] ?? null ) ), 'kses: scoped <style> survives unchanged (incl. quoted font names, container query)' );
+tbx_ok( false !== strpos( $escaped, 'data-label="' ) && false !== strpos( $escaped, 'colspan="2"' ) && false !== strpos( $escaped, 'data-tablex=' ) && false !== strpos( $escaped, 'id="tablex-el-esc-wrapper"' ), 'kses: data-label, merges, data attributes and ids kept' );
+tbx_eq( substr_count( $raw, '<td' ), substr_count( $escaped, '<td' ), 'kses: every cell kept' );
+tbx_ok( false === strpos( \TableX\Support\Kses::table_html( '<table><tr><td onclick="x()">a<script>b</script></td></tr></table>' ), 'onclick' ), 'kses: event handlers and scripts removed' );
+
 // Row layouts render as classes.
 tbx_ok( false !== strpos( do_shortcode( "[tablex id=\"{$id}\"]" ), 'tbx-rows-floating' ), 'row layout class rendered' );
 
@@ -92,7 +102,7 @@ unload_textdomain( 'tablex' );
 load_plugin_textdomain( 'tablex', false, dirname( TABLEX_BASENAME ) . '/languages' );
 tbx_eq( 'همه جدول‌ها', __( 'All Tables', 'tablex' ), 'fa_IR: PHP string translated' );
 tbx_eq( 'جدولینو', _x( 'TableX', 'plugin name', 'tablex' ), 'fa_IR: plugin name is جدولینو' );
-tbx_eq( 'نسخه 0.3.0', sprintf( __( 'v%s', 'tablex' ), '0.3.0' ), 'fa_IR: version badge translated' );
+tbx_eq( 'نسخه 0.3.1', sprintf( __( 'v%s', 'tablex' ), '0.3.1' ), 'fa_IR: version badge translated' );
 $json = glob( TABLEX_PATH . 'languages/tablex-fa_IR-*.json' );
 tbx_ok( count( $json ) >= 4, 'fa_IR: JSON translations for admin scripts (' . count( $json ) . ')' );
 $js_msgs = array();
