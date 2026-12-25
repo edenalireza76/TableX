@@ -3,7 +3,7 @@
  * Plugin Name:       TableX
  * Plugin URI:        https://github.com/edenalireza76/TableX
  * Description:       Beautiful, responsive and SEO-friendly tables: a spreadsheet-style editor, a visual Design Studio, an Elementor widget, HTML/CSV import and export, and lossless TablePress migration.
- * Version:           0.3.1
+ * Version:           0.3.2
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            alirezamoghimian
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'TABLEX_VERSION', '0.3.1' );
+define( 'TABLEX_VERSION', '0.3.2' );
 define( 'TABLEX_DB_VERSION', 1 );
 define( 'TABLEX_FILE', __FILE__ );
 define( 'TABLEX_PATH', plugin_dir_path( __FILE__ ) );

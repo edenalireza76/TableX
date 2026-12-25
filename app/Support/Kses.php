@@ -1,8 +1,8 @@
 <?php
 /**
  * Allowed HTML for escaping rendered tables at output time (late escaping).
- * Post-content tags plus the table structure, data attributes and the scoped
- * <style> element that TableRenderer produces.
+ * Post-content tags plus the table structure and data attributes that
+ * TableRenderer produces (design variables travel in the wrapper's style attribute).
  *
  * @package TableX
  */
@@ -28,7 +28,6 @@ final class Kses {
 			'scope'      => true,
 		);
 		$extra   = array(
-			'style'   => array(),
 			'div'     => array( 'class' => true, 'id' => true, 'data-tablex' => true, 'dir' => true ),
 			'table'   => array( 'class' => true, 'id' => true ),
 			'caption' => array( 'class' => true ),

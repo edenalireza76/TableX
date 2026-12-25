@@ -75,9 +75,10 @@ final class ImportJob extends Model {
 		global $wpdb;
 		$now   = self::now();
 		$until = gmdate( 'Y-m-d H:i:s', time() + $seconds );
-		$rows  = $wpdb->query(
+		$rows  = $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- custom table.
 			$wpdb->prepare(
-				'UPDATE ' . self::table_name() . ' SET locked_until = %s WHERE id = %d AND (locked_until IS NULL OR locked_until < %s)', // phpcs:ignore WordPress.DB.PreparedSQL
+				'UPDATE %i SET locked_until = %s WHERE id = %d AND (locked_until IS NULL OR locked_until < %s)',
+				self::table_name(),
 				$until,
 				$this->id(),
 				$now
@@ -88,7 +89,7 @@ final class ImportJob extends Model {
 
 	public function release_lock(): void {
 		global $wpdb;
-		$wpdb->query( $wpdb->prepare( 'UPDATE ' . self::table_name() . ' SET locked_until = NULL WHERE id = %d', $this->id() ) ); // phpcs:ignore WordPress.DB.PreparedSQL
+		$wpdb->query( $wpdb->prepare( 'UPDATE %i SET locked_until = NULL WHERE id = %d', self::table_name(), $this->id() ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- custom table.
 	}
 
 	/** @return array<string, mixed> */

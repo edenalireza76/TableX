@@ -1,10 +1,10 @@
 === TableX ===
 Contributors: alirezamoghimian
-Tags: table, tables, responsive table, comparison table, tablepress
+Tags: table, tables, responsive table, comparison table, pricing table
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.3.1
+Stable tag: 0.3.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -89,6 +89,12 @@ Only if you enable "Delete all TableX data when the plugin is deleted" in Settin
 
 == Changelog ==
 
+= 0.3.2 =
+* No <style> elements are printed in page markup: per-table design values are CSS custom properties in the wrapper's style attribute, and custom CSS is added through wp_add_inline_style().
+* Every table cell is escaped at output time with wp_kses().
+* All database queries use $wpdb->prepare() with %i identifier placeholders.
+* Mobile card breakpoints are now a fixed set (480–1024 px) defined in the stylesheet.
+
 = 0.3.1 =
 * Escape all exception messages and Elementor widget output at the point of output (wp_kses with a table allowlist).
 * Tested up to WordPress 7.2.
@@ -107,6 +113,9 @@ Only if you enable "Delete all TableX data when the plugin is deleted" in Settin
 * Table editor and verified TablePress migration.
 
 == Upgrade Notice ==
+
+= 0.3.2 =
+Output escaping and database hardening. Recommended for all users.
 
 = 0.3.1 =
 Security hardening: output escaping. Recommended for all users.

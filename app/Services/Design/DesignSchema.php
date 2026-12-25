@@ -170,7 +170,19 @@ final class DesignSchema {
 							'cards'  => __( 'Stack rows as cards', 'tablex' ),
 						),
 					),
-					'breakpoint'      => array( 'type' => 'range', 'default' => 640, 'min' => 360, 'max' => 1024, 'step' => 10, 'unit' => 'px', 'label' => __( 'Breakpoint', 'tablex' ) ),
+					'breakpoint'      => array(
+						'type'    => 'select',
+						'default' => '640',
+						'label'   => __( 'Breakpoint', 'tablex' ),
+						'options' => array(
+							'480'  => '480 px',
+							'560'  => '560 px',
+							'640'  => '640 px',
+							'768'  => '768 px',
+							'900'  => '900 px',
+							'1024' => '1024 px',
+						),
+					),
 					'first_col_sticky' => array( 'type' => 'bool', 'default' => false, 'label' => __( 'Sticky first column when scrolling', 'tablex' ) ),
 				),
 			),
@@ -258,6 +270,7 @@ final class DesignSchema {
 	public static function sanitize_css( string $css ): string {
 		$css = str_replace( '<', '', wp_strip_all_tags( $css ) );
 		$css = preg_replace( '/@import[^;]*;?|expression\s*\(|javascript\s*:|behavior\s*:|-moz-binding/i', '', $css );
+		$css = str_replace( '>', ' ', (string) $css ); // Child combinator is not supported; treated as a descendant selector.
 		return trim( substr( (string) $css, 0, 20000 ) );
 	}
 }

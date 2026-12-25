@@ -17,6 +17,12 @@
 		if (i !== -1) { u = u.slice(0, i + 1) + u.slice(i + 1).replace(/\?/g, '&'); }
 		return u + (u.indexOf('?') === -1 ? '?' : '&') + '_locale=user';
 	}
+	/** Inject the custom CSS that came with a preview (custom CSS is never printed inside table markup). */
+	function previewCss(css) {
+		var tag = document.getElementById('tbx-preview-css');
+		if (!tag) { tag = document.createElement('style'); tag.id = 'tbx-preview-css'; document.head.appendChild(tag); }
+		tag.textContent = css || '';
+	}
 	function api(path, method, body) {
 		return fetch(restUrl(path), {
 			method: method || 'GET',
@@ -630,7 +636,8 @@
 		api('tables/' + cfg.tableId + '/preview', 'POST', payload()).then(function (r) {
 			if (!r.ok) { setStatus(r.data.message || __('Something went wrong. Reload the page and try again.', 'tablex'), 'error'); return; }
 			var box = el('div', { class: 'tbx-preview' });
-			box.innerHTML = r.data.html; // Server output of the shared renderer (cells filtered with wp_kses_post).
+			box.innerHTML = r.data.html; // Server output of the shared renderer (cells escaped with wp_kses).
+			previewCss(r.data.css);
 			openDialog(box);
 		});
 	}
@@ -742,7 +749,7 @@
 	var designStatus = ref('design-status');
 	var refreshPreview = D.debounce(function () {
 		api('tables/' + cfg.tableId + '/preview', 'POST', payload()).then(function (r) {
-			if (r.ok) { ref('design-preview').innerHTML = r.data.html; } // Shared renderer output (cells filtered with wp_kses_post).
+			if (r.ok) { ref('design-preview').innerHTML = r.data.html; previewCss(r.data.css); } // Shared renderer output (cells escaped with wp_kses).
 		});
 	}, 250);
 	var autosave = D.debounce(function () {

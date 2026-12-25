@@ -27,6 +27,29 @@ final class TableRenderer {
 
 	private const MARKERS = array( '#colspan#', '#rowspan#', '#span#' );
 
+	/** Custom CSS produced by the last render_data() call ('' if none). */
+	private string $last_custom_css = '';
+
+	public function last_custom_css(): string {
+		return $this->last_custom_css;
+	}
+
+	/**
+	 * Print a table's custom CSS through the WordPress style queue. Uses its own
+	 * late-enqueued handle so it is printed even when the main stylesheet was
+	 * already output in <head> (e.g. Elementor enqueues it early).
+	 */
+	public static function enqueue_custom_css( string $css ): void {
+		if ( '' === $css ) {
+			return;
+		}
+		if ( ! wp_style_is( 'tablex-custom', 'registered' ) ) {
+			wp_register_style( 'tablex-custom', false, array(), TABLEX_VERSION );
+		}
+		wp_enqueue_style( 'tablex-custom' );
+		wp_add_inline_style( 'tablex-custom', $css );
+	}
+
 	public function render( int $table_id ): string {
 		$table = Table::find( $table_id );
 		if ( ! $table || Table::STATUS_PUBLISHED !== $table->status ) {
@@ -58,8 +81,9 @@ final class TableRenderer {
 		);
 		$use_cache = (bool) get_option( 'tablex_render_cache', 1 );
 		$cached    = $use_cache ? get_transient( $cache_key ) : false;
-		if ( is_string( $cached ) ) {
-			return $cached;
+		if ( is_array( $cached ) && isset( $cached['html'] ) ) {
+			self::enqueue_custom_css( (string) ( $cached['css'] ?? '' ) );
+			return (string) $cached['html'];
 		}
 
 		$has_shortcodes = false;
@@ -77,8 +101,17 @@ final class TableRenderer {
 		);
 
 		$html = (string) apply_filters( 'tablex_table_html', $html, $table_id );
+		$css  = $this->last_custom_css;
+		self::enqueue_custom_css( $css );
 		if ( $use_cache && ! $has_shortcodes ) {
-			set_transient( $cache_key, $html, DAY_IN_SECONDS );
+			set_transient(
+				$cache_key,
+				array(
+					'html' => $html,
+					'css'  => $css,
+				),
+				DAY_IN_SECONDS
+			);
 		}
 		return $html;
 	}
@@ -94,7 +127,7 @@ final class TableRenderer {
 		if ( ! $table || Table::STATUS_PUBLISHED !== $table->status ) {
 			return '';
 		}
-		return (string) apply_filters(
+		$html = (string) apply_filters(
 			'tablex_table_html',
 			$this->render_data(
 				array(
@@ -111,6 +144,8 @@ final class TableRenderer {
 			),
 			$table_id
 		);
+		self::enqueue_custom_css( $this->last_custom_css );
+		return $html;
 	}
 
 	/**
@@ -146,6 +181,7 @@ final class TableRenderer {
 		$design = (array) ( $data['design'] ?? array() );
 		$tokens = DesignEngine::resolve( (array) ( $design['style'] ?? array() ), (array) ( $data['design_override'] ?? array() ) );
 		$scope  = $dom_id . '-wrapper';
+		$this->last_custom_css = DesignEngine::custom_css( $scope, $tokens );
 
 		// Column labels (from the last header row) for the stacked "cards" mobile layout.
 		$labels = array();
@@ -169,7 +205,7 @@ final class TableRenderer {
 				'id'          => $table_id,
 				'dom_id'      => $dom_id,
 				'scope'       => $scope,
-				'css'         => DesignEngine::css( $scope, $tokens ),
+				'style_attr'  => DesignEngine::vars( $tokens ),
 				'wrapper_classes' => DesignEngine::classes( $tokens ),
 				'title'       => (string) ( $data['title'] ?? '' ),
 				'description' => (string) ( $data['description'] ?? '' ),
@@ -248,12 +284,12 @@ final class TableRenderer {
 		return $grid;
 	}
 
+	/**
+	 * Cell content before output. Escaping happens at print time in the view
+	 * (wp_kses with Kses::table()), after shortcodes run.
+	 */
 	private function cell_html( string $cell ): string {
-		/**
-		 * Cell content is filtered with wp_kses_post by default. Sites whose
-		 * editors are trusted with unfiltered HTML can widen this via the filter.
-		 */
-		$html = (string) apply_filters( 'tablex_cell_kses', wp_kses_post( $cell ), $cell );
+		$html = $cell;
 		// Same as TablePress' default "convert line breaks": keeps migrated tables looking identical.
 		if ( apply_filters( 'tablex_cell_convert_line_breaks', (bool) get_option( 'tablex_convert_line_breaks', 1 ) ) ) {
 			$html = nl2br( $html );

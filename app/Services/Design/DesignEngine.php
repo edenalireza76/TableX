@@ -95,19 +95,26 @@ final class DesignEngine {
 		if ( 'uppercase' === $t['header_transform'] ) {
 			$c[] = 'tbx-upper';
 		}
+		if ( 'cards' === $t['mobile_mode'] ) {
+			$c[] = 'tbx-bp-' . ( in_array( (string) $t['breakpoint'], self::BREAKPOINTS, true ) ? $t['breakpoint'] : '640' );
+		}
 		return $c;
 	}
 
+	/** Breakpoints for the stacked "cards" layout (each has a container query in tablex.css). */
+	public const BREAKPOINTS = array( '480', '560', '640', '768', '900', '1024' );
+
 	/**
-	 * Scoped CSS: custom properties + breakpoint rules + custom CSS.
+	 * Design tokens as CSS custom properties, for the wrapper's style attribute.
+	 * No <style> element is printed: the stylesheet reads these variables.
 	 *
 	 * @param array<string, mixed> $t
 	 */
-	public static function css( string $scope, array $t ): string {
+	public static function vars( array $t ): string {
 		$fonts = array(
 			'inherit'   => 'inherit',
-			'system'    => 'system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif',
-			'serif'     => 'Georgia,"Times New Roman",serif',
+			'system'    => 'system-ui,-apple-system,Segoe UI,Tahoma,sans-serif',
+			'serif'     => 'Georgia,Times New Roman,serif',
 			'monospace' => 'ui-monospace,Menlo,Consolas,monospace',
 			'vazirmatn' => 'Vazirmatn,Vazir,Tahoma,sans-serif',
 		);
@@ -116,55 +123,47 @@ final class DesignEngine {
 			'center' => 'center',
 			'end'    => 'end',
 		);
-		$vars = array(
-			'--tbx-accent'     => $t['accent'],
-			'--tbx-head-bg'    => $t['header_bg'],
-			'--tbx-head-text'  => $t['header_text'],
-			'--tbx-body-bg'    => $t['body_bg'],
-			'--tbx-body-text'  => $t['body_text'],
-			'--tbx-stripe'     => $t['stripe_bg'],
-			'--tbx-hover'      => $t['hover_bg'],
-			'--tbx-border'     => $t['border_color'],
-			'--tbx-link'       => $t['link_color'],
-			'--tbx-font'       => $fonts[ $t['font_family'] ] ?? 'inherit',
-			'--tbx-size'       => $t['font_size'] . 'px',
-			'--tbx-head-size'  => $t['header_font_size'] . 'px',
+		$vars  = array(
+			'--tbx-accent'      => $t['accent'],
+			'--tbx-head-bg'     => $t['header_bg'],
+			'--tbx-head-text'   => $t['header_text'],
+			'--tbx-body-bg'     => $t['body_bg'],
+			'--tbx-body-text'   => $t['body_text'],
+			'--tbx-stripe'      => $t['stripe_bg'],
+			'--tbx-hover'       => $t['hover_bg'],
+			'--tbx-border'      => $t['border_color'],
+			'--tbx-link'        => $t['link_color'],
+			'--tbx-font'        => $fonts[ $t['font_family'] ] ?? 'inherit',
+			'--tbx-size'        => $t['font_size'] . 'px',
+			'--tbx-head-size'   => $t['header_font_size'] . 'px',
 			'--tbx-head-weight' => $t['header_weight'],
-			'--tbx-lh'         => (string) $t['line_height'],
-			'--tbx-align'      => $align[ $t['text_align'] ] ?? 'start',
-			'--tbx-head-align' => $align[ $t['header_align'] ] ?? 'start',
-			'--tbx-py'         => $t['cell_py'] . 'px',
-			'--tbx-px'         => $t['cell_px'] . 'px',
-			'--tbx-radius'     => $t['radius'] . 'px',
-			'--tbx-bw'         => $t['border_width'] . 'px',
-			'--tbx-max-h'      => (int) $t['max_height'] > 0 ? (int) $t['max_height'] . 'px' : 'none',
+			'--tbx-lh'          => (string) $t['line_height'],
+			'--tbx-align'       => $align[ $t['text_align'] ] ?? 'start',
+			'--tbx-head-align'  => $align[ $t['header_align'] ] ?? 'start',
+			'--tbx-py'          => $t['cell_py'] . 'px',
+			'--tbx-px'          => $t['cell_px'] . 'px',
+			'--tbx-radius'      => $t['radius'] . 'px',
+			'--tbx-bw'          => $t['border_width'] . 'px',
+			'--tbx-max-h'       => (int) $t['max_height'] > 0 ? (int) $t['max_height'] . 'px' : 'none',
 		);
-		$decl = '';
+		$decl  = array();
 		foreach ( $vars as $k => $v ) {
 			if ( '' !== (string) $v ) {
-				$decl .= $k . ':' . $v . ';';
+				$decl[] = $k . ':' . $v;
 			}
 		}
-		$sel = '#' . $scope;
-		$css = $sel . '{' . $decl . '}';
+		// No trailing ";" so the attribute is identical after wp_kses()/safecss_filter_attr().
+		return implode( ';', $decl );
+	}
 
-		if ( 'cards' === $t['mobile_mode'] ) {
-			$bp   = (int) $t['breakpoint'];
-			$card = $sel . ' .tablex-table,' . $sel . ' .tablex-table tbody,' . $sel . ' .tablex-table tr,' . $sel . ' .tablex-table td{display:block;width:100%;box-sizing:border-box}'
-				. $sel . ' .tablex-table thead{display:none}'
-				. $sel . ' .tablex-table tbody tr{margin:0 0 12px;border:var(--tbx-bw,1px) solid var(--tbx-border-c);border-radius:var(--tbx-radius,12px);overflow:hidden;background:var(--tbx-body-bg-c)}'
-				. $sel . ' .tablex-table td{display:flex;gap:12px;justify-content:space-between;align-items:baseline;border:0;border-bottom:1px solid var(--tbx-border-c);text-align:end;overflow-wrap:anywhere;min-width:0}'
-				. $sel . ' .tablex-table td:last-child{border-bottom:0}'
-				. $sel . ' .tablex-table td[data-label]::before{content:attr(data-label);font-weight:var(--tbx-head-weight,700);color:var(--tbx-accent-c);flex:0 0 40%;text-align:start}'
-				. $sel . ' .tablex-frame{box-shadow:none;border:0;background:transparent;overflow:visible}';
-			// Container query: reacts to the table's own width (works in sidebars, columns and previews).
-			$css .= '@container tablex (max-width:' . $bp . 'px){' . $card . '}';
-		}
-
-		$custom = (string) ( $t['custom_css'] ?? '' );
-		if ( '' !== $custom ) {
-			$css .= str_replace( 'selector', $sel, $custom );
-		}
-		return $css;
+	/**
+	 * The table's custom CSS with "selector" scoped to its wrapper ('' if none).
+	 * Printed through wp_add_inline_style() by the renderer, never inline.
+	 *
+	 * @param array<string, mixed> $t
+	 */
+	public static function custom_css( string $scope, array $t ): string {
+		$custom = trim( (string) ( $t['custom_css'] ?? '' ) );
+		return '' === $custom ? '' : str_replace( 'selector', '#' . $scope, $custom );
 	}
 }

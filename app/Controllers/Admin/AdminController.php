@@ -114,22 +114,22 @@ final class AdminController implements Controller {
 
 	public function settings_page(): void {
 		$this->guard();
-		echo View::render( 'admin/settings' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- template escapes its output.
+		View::display( 'admin/settings' );
 	}
 
 	public function editor_page(): void {
 		$this->guard();
-		echo View::render( 'admin/editor' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- template escapes its output.
+		View::display( 'admin/editor' );
 	}
 
 	public function tables_page(): void {
 		$this->guard();
-		echo View::render( 'admin/tables' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- template escapes its output.
+		View::display( 'admin/tables' );
 	}
 
 	public function import_page(): void {
 		$this->guard();
-		echo View::render( 'admin/import' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- template escapes its output.
+		View::display( 'admin/import' );
 	}
 
 	private function guard(): void {

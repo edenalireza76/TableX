@@ -40,9 +40,16 @@ final class TableSetting extends Model {
 		if ( false === $json ) {
 			throw new \RuntimeException( esc_html( sprintf( 'Setting "%s" could not be encoded: %s', $key, json_last_error_msg() ) ) );
 		}
-		$sql    = 'INSERT INTO ' . self::table_name() . ' (table_id,scope,setting_key,setting_value) VALUES (%d,%s,%s,%s)'
-			. ' ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value)';
-		$result = $wpdb->query( $wpdb->prepare( $sql, $table_id, $scope, $key, $json ) ); // phpcs:ignore WordPress.DB.PreparedSQL
+		$result = $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- custom table.
+			$wpdb->prepare(
+				'INSERT INTO %i (table_id,scope,setting_key,setting_value) VALUES (%d,%s,%s,%s) ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value)',
+				self::table_name(),
+				$table_id,
+				$scope,
+				$key,
+				$json
+			)
+		);
 		Transaction::assert_ok( $result, 'save setting ' . $key );
 	}
 

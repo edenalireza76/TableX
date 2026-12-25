@@ -41,13 +41,13 @@ final class LegacyMigration {
 			}
 			if ( $to === $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $to ) ) ) ) {
 				// A fresh, empty TableX table may exist from activation: replace it with the legacy data.
-				$rows = (int) $wpdb->get_var( "SELECT COUNT(*) FROM `{$to}`" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery
+				$rows = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i', $to ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- one-time migration of the plugin's own tables.
 				if ( $rows > 0 ) {
 					continue; // Never overwrite real TableX data.
 				}
-				$wpdb->query( "DROP TABLE `{$to}`" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange
+				$wpdb->query( $wpdb->prepare( 'DROP TABLE %i', $to ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- one-time migration of the plugin's own (empty) table.
 			}
-			$wpdb->query( "RENAME TABLE `{$from}` TO `{$to}`" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange
+			$wpdb->query( $wpdb->prepare( 'RENAME TABLE %i TO %i', $from, $to ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- one-time migration of the plugin's own tables.
 		}
 		foreach ( self::OPTIONS as $name ) {
 			$value = get_option( 'tablix_' . $name, null );

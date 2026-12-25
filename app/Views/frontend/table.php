@@ -1,12 +1,12 @@
 <?php
 /**
  * Front-end table template (used by every context: shortcode, editor preview,
- * Elementor). Cell HTML is pre-sanitized by TableRenderer; CSS is built and
- * scoped by DesignEngine.
+ * Elementor). Every cell is escaped here at print time (wp_kses + Kses::table());
+ * design tokens arrive as CSS custom properties in the wrapper's style attribute.
  *
  * Structure:
  *   .tablex-container (container query root)
- *     .tablex-wrapper#{scope}.tbx-*   (design classes + scoped <style>)
+ *     .tablex-wrapper#{scope}.tbx-*   (design classes + CSS variables in style="")
  *       title / description
  *       .tablex-frame                (radius, shadow, scroll, max-height)
  *         table.tablex-table
@@ -32,7 +32,7 @@ $tablex_render = static function ( array $rows, string $tag ) {
 				$cell['colspan'] > 1 ? ' colspan="' . (int) $cell['colspan'] . '"' : '',
 				$cell['rowspan'] > 1 ? ' rowspan="' . (int) $cell['rowspan'] . '"' : '',
 				( 'td' === $tag && '' !== $cell['label'] ) ? ' data-label="' . esc_attr( $cell['label'] ) . '"' : '',
-				$cell['html'] // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- sanitized by TableRenderer::cell_html().
+				wp_kses( $cell['html'], \TableX\Support\Kses::table() )
 			);
 		}
 		echo '</tr>';
@@ -44,8 +44,7 @@ if ( ! empty( $tablex_s['scroll_x'] ) ) {
 }
 ?>
 <div class="tablex-container">
-<div class="<?php echo esc_attr( implode( ' ', $tablex_wrap ) ); ?>" id="<?php echo esc_attr( $view['scope'] ); ?>" data-tablex="<?php echo esc_attr( (string) wp_json_encode( $view['features'] ) ); ?>">
-	<style><?php echo $view['css']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from sanitized tokens; custom CSS stripped of markup. ?></style>
+<div class="<?php echo esc_attr( implode( ' ', $tablex_wrap ) ); ?>" id="<?php echo esc_attr( $view['scope'] ); ?>" style="<?php echo esc_attr( $view['style_attr'] ); ?>" data-tablex="<?php echo esc_attr( (string) wp_json_encode( $view['features'] ) ); ?>">
 	<?php if ( $tablex_title && 'above' === $tablex_t_pos ) : ?>
 		<h2 class="tablex-title"><?php echo esc_html( $view['title'] ); ?></h2>
 	<?php endif; ?>

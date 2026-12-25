@@ -8,7 +8,7 @@
 defined( 'ABSPATH' ) || exit;
 ?>
 <div class="wrap tablex-admin" id="tablex-import">
-	<?php echo \TableX\Core\View::render( 'admin/partials/header', array( 'current' => 'import' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- partial escapes its output. ?>
+	<?php \TableX\Core\View::display( 'admin/partials/header', array( 'current' => 'import' ) ); ?>
 	<h1><?php esc_html_e( 'Import from TablePress', 'tablex' ); ?></h1>
 	<p class="description"><?php esc_html_e( 'TablePress data is only read, never modified. Every table is copied to a hidden staging area, validated cell by cell, and only then published.', 'tablex' ); ?></p>
 

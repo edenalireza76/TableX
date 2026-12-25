@@ -125,8 +125,7 @@ final class DesignController extends RestController {
 			array( 'Gamma', '4.9 ★', '$39', '<a href="#">' . esc_html__( 'View', 'tablex' ) . '</a>' ),
 			array( 'Delta', '4.2 ★', '$9', '<a href="#">' . esc_html__( 'View', 'tablex' ) . '</a>' ),
 		);
-		return array(
-			'html' => $this->renderer->render_data(
+		$html = $this->renderer->render_data(
 				array(
 					'id'       => 0,
 					'dom_id'   => 'tbx-sample',
@@ -134,7 +133,10 @@ final class DesignController extends RestController {
 					'settings' => array( 'header_rows' => 1, 'striped_rows' => true, 'row_hover' => true ),
 					'design'   => array( 'style' => $design ),
 				)
-			),
+		);
+		return array(
+			'html' => $html,
+			'css'  => $this->renderer->last_custom_css(),
 		);
 	}
 

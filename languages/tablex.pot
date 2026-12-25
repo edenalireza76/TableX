@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: TableX 0.3.1\n"
+"Project-Id-Version: TableX 0.3.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/tablex\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-24T09:37:58+00:00\n"
+"POT-Creation-Date: 2026-12-25T09:36:07+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: tablex\n"
@@ -163,18 +163,18 @@ msgstr ""
 msgid "View"
 msgstr ""
 
-#: app/Controllers/Api/DesignController.php:145
-#: app/Controllers/Api/DesignController.php:159
+#: app/Controllers/Api/DesignController.php:147
+#: app/Controllers/Api/DesignController.php:161
 #: app/Controllers/Api/TablesController.php:119
-#: app/Services/Editor/TableEditor.php:384
+#: app/Services/Editor/TableEditor.php:394
 msgid "Table not found."
 msgstr ""
 
-#: app/Controllers/Api/DesignController.php:178
+#: app/Controllers/Api/DesignController.php:180
 msgid "My preset"
 msgstr ""
 
-#: app/Controllers/Api/DesignController.php:190
+#: app/Controllers/Api/DesignController.php:192
 msgid "Preset not found."
 msgstr ""
 
@@ -602,19 +602,19 @@ msgstr ""
 msgid "Stack rows as cards"
 msgstr ""
 
-#: app/Services/Design/DesignSchema.php:173
+#: app/Services/Design/DesignSchema.php:176
 msgid "Breakpoint"
 msgstr ""
 
-#: app/Services/Design/DesignSchema.php:174
+#: app/Services/Design/DesignSchema.php:186
 msgid "Sticky first column when scrolling"
 msgstr ""
 
-#: app/Services/Design/DesignSchema.php:178
+#: app/Services/Design/DesignSchema.php:190
 msgid "Custom CSS"
 msgstr ""
 
-#: app/Services/Design/DesignSchema.php:180
+#: app/Services/Design/DesignSchema.php:192
 msgid "CSS (use \"selector\" for this table)"
 msgstr ""
 
@@ -655,7 +655,7 @@ msgid "Sunset"
 msgstr ""
 
 #: app/Services/Design/Presets.php:62
-#: assets/admin/editor.js:86
+#: assets/admin/editor.js:92
 msgid "Comparison"
 msgstr ""
 
@@ -683,29 +683,29 @@ msgstr ""
 msgid "TablePress Classic"
 msgstr ""
 
-#: app/Services/Editor/TableEditor.php:98
+#: app/Services/Editor/TableEditor.php:103
 msgid "Untitled table"
 msgstr ""
 
-#: app/Services/Editor/TableEditor.php:137
+#: app/Services/Editor/TableEditor.php:142
 msgid "This table was changed by someone else (or by a sync) since you opened it. Reload to see the latest version."
 msgstr ""
 
 #. translators: %s: table title
-#: app/Services/Editor/TableEditor.php:202
+#: app/Services/Editor/TableEditor.php:207
 #, php-format
 msgid "%s (copy)"
 msgstr ""
 
-#: app/Services/Editor/TableEditor.php:240
+#: app/Services/Editor/TableEditor.php:245
 msgid "Revision not found."
 msgstr ""
 
-#: app/Services/Editor/TableEditor.php:244
+#: app/Services/Editor/TableEditor.php:249
 msgid "Revision data is unreadable."
 msgstr ""
 
-#: app/Services/Editor/TableEditor.php:417
+#: app/Services/Editor/TableEditor.php:427
 msgid "Table data must be a non-empty list of rows."
 msgstr ""
 
@@ -897,7 +897,7 @@ msgid "Preview"
 msgstr ""
 
 #: app/Views/admin/editor.php:108
-#: assets/admin/editor.js:662
+#: assets/admin/editor.js:669
 msgid "Revisions"
 msgstr ""
 
@@ -906,7 +906,7 @@ msgid "Export CSV"
 msgstr ""
 
 #: app/Views/admin/editor.php:110
-#: assets/admin/editor.js:680
+#: assets/admin/editor.js:687
 msgid "Export HTML"
 msgstr ""
 
@@ -1061,7 +1061,7 @@ msgstr ""
 
 #: app/Views/admin/import.php:48
 #: app/Views/admin/tables.php:22
-#: assets/admin/editor.js:641
+#: assets/admin/editor.js:648
 msgid "Size"
 msgstr ""
 
@@ -1213,7 +1213,7 @@ msgid "About TableX"
 msgstr ""
 
 #. translators: %s: author name
-#: app/Views/admin/settings.php:112
+#: app/Views/admin/settings.php:113
 #, php-format
 msgid "Made by %s."
 msgstr ""
@@ -1303,17 +1303,17 @@ msgstr ""
 #: assets/admin/admin.js:215
 #: assets/admin/admin.js:320
 #: assets/admin/admin.js:338
-#: assets/admin/editor.js:155
-#: assets/admin/editor.js:191
-#: assets/admin/editor.js:631
-#: assets/admin/editor.js:639
-#: assets/admin/editor.js:653
-#: assets/admin/editor.js:667
-#: assets/admin/editor.js:675
-#: assets/admin/editor.js:709
-#: assets/admin/editor.js:751
-#: assets/admin/editor.js:759
-#: assets/admin/editor.js:777
+#: assets/admin/editor.js:161
+#: assets/admin/editor.js:197
+#: assets/admin/editor.js:637
+#: assets/admin/editor.js:646
+#: assets/admin/editor.js:660
+#: assets/admin/editor.js:674
+#: assets/admin/editor.js:682
+#: assets/admin/editor.js:716
+#: assets/admin/editor.js:758
+#: assets/admin/editor.js:766
+#: assets/admin/editor.js:784
 msgid "Something went wrong. Reload the page and try again."
 msgstr ""
 
@@ -1399,303 +1399,303 @@ msgstr ""
 msgid "Customize"
 msgstr ""
 
-#: assets/admin/editor.js:85
+#: assets/admin/editor.js:91
 msgid "Blank table"
 msgstr ""
 
-#: assets/admin/editor.js:85
+#: assets/admin/editor.js:91
 msgid "Start empty with any size"
 msgstr ""
 
-#: assets/admin/editor.js:86
+#: assets/admin/editor.js:92
 msgid "Compare products or services"
 msgstr ""
 
-#: assets/admin/editor.js:87
+#: assets/admin/editor.js:93
 msgid "Pricing"
 msgstr ""
 
-#: assets/admin/editor.js:87
+#: assets/admin/editor.js:93
 msgid "Plans, prices and features"
 msgstr ""
 
-#: assets/admin/editor.js:88
+#: assets/admin/editor.js:94
 msgid "Specifications"
 msgstr ""
 
-#: assets/admin/editor.js:88
+#: assets/admin/editor.js:94
 msgid "Two-column spec sheet"
 msgstr ""
 
-#: assets/admin/editor.js:89
+#: assets/admin/editor.js:95
 msgid "Schedule"
 msgstr ""
 
-#: assets/admin/editor.js:89
+#: assets/admin/editor.js:95
 msgid "Weekly timetable"
 msgstr ""
 
-#: assets/admin/editor.js:90
+#: assets/admin/editor.js:96
 msgid "Import CSV"
 msgstr ""
 
-#: assets/admin/editor.js:90
+#: assets/admin/editor.js:96
 msgid "UTF-8 CSV or TSV file"
 msgstr ""
 
-#: assets/admin/editor.js:91
+#: assets/admin/editor.js:97
 msgid "Paste from Excel"
 msgstr ""
 
-#: assets/admin/editor.js:91
+#: assets/admin/editor.js:97
 msgid "Paste cells from Excel or Sheets"
 msgstr ""
 
-#: assets/admin/editor.js:92
+#: assets/admin/editor.js:98
 msgid "From HTML"
 msgstr ""
 
-#: assets/admin/editor.js:92
+#: assets/admin/editor.js:98
 msgid "Paste the code of an HTML table"
 msgstr ""
 
-#: assets/admin/editor.js:101
+#: assets/admin/editor.js:107
 msgid "Rows"
 msgstr ""
 
-#: assets/admin/editor.js:102
+#: assets/admin/editor.js:108
 msgid "Columns"
 msgstr ""
 
 #. translators: %1$d: rows, %2$d: columns
-#: assets/admin/editor.js:116
+#: assets/admin/editor.js:122
 #, js-format
 msgid "%1$d rows × %2$d columns"
 msgstr ""
 
-#: assets/admin/editor.js:123
+#: assets/admin/editor.js:129
 msgid "<table><thead><tr><th>…</th></tr></thead><tbody><tr><td>…</td></tr></tbody></table>"
 msgstr ""
 
-#: assets/admin/editor.js:125
+#: assets/admin/editor.js:131
 msgid "Copy cells in Excel / Google Sheets and paste here (Ctrl+V)"
 msgstr ""
 
-#: assets/admin/editor.js:170
+#: assets/admin/editor.js:176
 msgid "Choose a CSV file first."
 msgstr ""
 
-#: assets/admin/editor.js:176
+#: assets/admin/editor.js:182
 msgid "Paste some cells first."
 msgstr ""
 
-#: assets/admin/editor.js:182
+#: assets/admin/editor.js:188
 msgid "Creating…"
 msgstr ""
 
-#: assets/admin/editor.js:186
-#: assets/admin/settings.js:117
+#: assets/admin/editor.js:192
+#: assets/admin/settings.js:123
 msgid "Paste HTML that contains a <table> element."
 msgstr ""
 
-#: assets/admin/editor.js:227
+#: assets/admin/editor.js:233
 msgid "● unsaved changes"
 msgstr ""
 
-#: assets/admin/editor.js:288
+#: assets/admin/editor.js:294
 msgid "A table needs at least one row."
 msgstr ""
 
-#: assets/admin/editor.js:305
+#: assets/admin/editor.js:311
 msgid "A table needs at least one column."
 msgstr ""
 
-#: assets/admin/editor.js:338
+#: assets/admin/editor.js:344
 msgid "Merging keeps only the top-left cell content. Continue?"
 msgstr ""
 
 #. translators: %d: maximum number of cells
-#: assets/admin/editor.js:545
+#: assets/admin/editor.js:551
 #, js-format
 msgid "Pasting would exceed the editor limit of %d cells."
 msgstr ""
 
 #. translators: %1$d: rows, %2$d: columns
-#: assets/admin/editor.js:553
+#: assets/admin/editor.js:559
 #, js-format
 msgid "Pasted %1$d × %2$d (unsaved)"
 msgstr ""
 
-#: assets/admin/editor.js:575
+#: assets/admin/editor.js:581
 msgid "Shortcode copied"
 msgstr ""
 
 #. translators: %1$s: source plugin, %2$s: source table ID, %3$s: sync mode, %4$s: link status
-#: assets/admin/editor.js:588
+#: assets/admin/editor.js:594
 #, js-format
 msgid "Linked to %1$s table #%2$s (sync: %3$s, %4$s). Edits made here are detected as a conflict at the next sync; you will be asked which version to keep."
 msgstr ""
 
 #. translators: %d: number of cells
-#: assets/admin/editor.js:592
+#: assets/admin/editor.js:598
 #, js-format
 msgid "Large table (%d cells): editing may be slow."
 msgstr ""
 
-#: assets/admin/editor.js:602
-#: assets/admin/editor.js:749
-#: assets/admin/settings.js:32
+#: assets/admin/editor.js:608
+#: assets/admin/editor.js:756
+#: assets/admin/settings.js:38
 msgid "Saving…"
 msgstr ""
 
-#: assets/admin/editor.js:605
+#: assets/admin/editor.js:611
 msgid "Conflict: changed elsewhere"
 msgstr ""
 
 #. translators: %d: HTTP status code
-#: assets/admin/editor.js:610
+#: assets/admin/editor.js:616
 #, js-format
 msgid "Error %d"
 msgstr ""
 
 #. translators: %s: time
-#: assets/admin/editor.js:617
+#: assets/admin/editor.js:623
 #, js-format
 msgid "Saved at %s"
 msgstr ""
 
-#: assets/admin/editor.js:618
+#: assets/admin/editor.js:624
 msgid "Saved. Some HTML was removed by the security filter."
 msgstr ""
 
-#: assets/admin/editor.js:641
+#: assets/admin/editor.js:648
 msgid "Date (UTC)"
 msgstr ""
 
-#: assets/admin/editor.js:641
+#: assets/admin/editor.js:648
 msgid "Reason"
 msgstr ""
 
-#: assets/admin/editor.js:641
+#: assets/admin/editor.js:648
 msgid "Author"
 msgstr ""
 
-#: assets/admin/editor.js:643
+#: assets/admin/editor.js:650
 msgid "No revisions yet. A revision is stored before every save and sync."
 msgstr ""
 
-#: assets/admin/editor.js:649
+#: assets/admin/editor.js:656
 msgid "Restore"
 msgstr ""
 
-#: assets/admin/editor.js:651
+#: assets/admin/editor.js:658
 msgid "You have unsaved changes that will be discarded. Continue?"
 msgstr ""
 
-#: assets/admin/editor.js:655
+#: assets/admin/editor.js:662
 msgid "Revision restored (the previous state was saved as a revision)"
 msgstr ""
 
-#: assets/admin/editor.js:670
-#: assets/admin/editor.js:703
+#: assets/admin/editor.js:677
+#: assets/admin/editor.js:710
 msgid "Exported the last saved version (save first to include unsaved changes)"
 msgstr ""
 
-#: assets/admin/editor.js:681
+#: assets/admin/editor.js:688
 msgid "Copy the code below into any page or email, or download a standalone HTML file that includes the styles."
 msgstr ""
 
-#: assets/admin/editor.js:685
+#: assets/admin/editor.js:692
 msgid "Copy code"
 msgstr ""
 
-#: assets/admin/editor.js:688
+#: assets/admin/editor.js:695
 msgid "Copied"
 msgstr ""
 
-#: assets/admin/editor.js:694
+#: assets/admin/editor.js:701
 msgid "Download .html"
 msgstr ""
 
-#: assets/admin/editor.js:707
+#: assets/admin/editor.js:714
 msgid "Duplicate the last saved version? Unsaved changes are not included."
 msgstr ""
 
-#: assets/admin/editor.js:751
+#: assets/admin/editor.js:758
 msgid "Design saved"
 msgstr ""
 
-#: assets/admin/editor.js:775
+#: assets/admin/editor.js:782
 msgid "Loading…"
 msgstr ""
 
-#: assets/admin/settings.js:33
+#: assets/admin/settings.js:39
 msgid "Settings saved"
 msgstr ""
 
-#: assets/admin/settings.js:33
+#: assets/admin/settings.js:39
 msgid "Could not save. Reload the page and try again."
 msgstr ""
 
-#: assets/admin/settings.js:58
+#: assets/admin/settings.js:64
 msgid "Version"
 msgstr ""
 
-#: assets/admin/settings.js:59
+#: assets/admin/settings.js:65
 msgid "Database version"
 msgstr ""
 
-#: assets/admin/settings.js:60
+#: assets/admin/settings.js:66
 msgid "WordPress"
 msgstr ""
 
-#: assets/admin/settings.js:61
+#: assets/admin/settings.js:67
 msgid "PHP"
 msgstr ""
 
-#: assets/admin/settings.js:62
+#: assets/admin/settings.js:68
 msgid "Tables"
 msgstr ""
 
-#: assets/admin/settings.js:63
+#: assets/admin/settings.js:69
 msgid "TablePress"
 msgstr ""
 
-#: assets/admin/settings.js:63
+#: assets/admin/settings.js:69
 msgid "Active"
 msgstr ""
 
-#: assets/admin/settings.js:63
-#: assets/admin/settings.js:64
+#: assets/admin/settings.js:69
+#: assets/admin/settings.js:70
 msgid "Not active"
 msgstr ""
 
-#: assets/admin/settings.js:64
+#: assets/admin/settings.js:70
 msgid "Elementor"
 msgstr ""
 
-#: assets/admin/settings.js:64
+#: assets/admin/settings.js:70
 msgid "Active (TableX widget available)"
 msgstr ""
 
-#: assets/admin/settings.js:73
+#: assets/admin/settings.js:79
 msgid "Could not load settings."
 msgstr ""
 
 #. translators: %d: number of cache entries
-#: assets/admin/settings.js:112
+#: assets/admin/settings.js:118
 #, js-format
 msgid "Cache cleared (%d entries removed)."
 msgstr ""
 
-#: assets/admin/settings.js:112
+#: assets/admin/settings.js:118
 msgid "Could not clear the cache."
 msgstr ""
 
-#: assets/admin/settings.js:119
+#: assets/admin/settings.js:125
 msgid "Creating table…"
 msgstr ""
 
-#: assets/admin/settings.js:122
+#: assets/admin/settings.js:128
 msgid "Could not create the table."
 msgstr ""

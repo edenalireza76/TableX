@@ -100,7 +100,10 @@ final class EditorController extends RestController {
 	/** @return mixed */
 	public function preview( \WP_REST_Request $request ) {
 		$html = $this->editor->preview( (int) $request['id'], $this->payload( $request ) );
-		return is_wp_error( $html ) ? $html : array( 'html' => $html );
+		return is_wp_error( $html ) ? $html : array(
+			'html' => $html,
+			'css'  => $this->editor->last_custom_css(),
+		);
 	}
 
 	/** @return mixed */

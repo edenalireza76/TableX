@@ -66,9 +66,10 @@ final class TableRow extends Model {
 			$params[]       = self::encode_cells( $cells );
 			$params[]       = CanonicalSerializer::row_hash( $cells );
 		}
-		$sql    = 'INSERT INTO ' . self::table_name() . ' (table_id,row_index,cells,row_hash) VALUES ' . implode( ',', $placeholders )
+		$sql    = 'INSERT INTO %i (table_id,row_index,cells,row_hash) VALUES ' . implode( ',', $placeholders )
 			. ' ON DUPLICATE KEY UPDATE cells = VALUES(cells), row_hash = VALUES(row_hash)';
-		$result = $wpdb->query( $wpdb->prepare( $sql, $params ) ); // phpcs:ignore WordPress.DB.PreparedSQL
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery -- $sql holds only fixed SQL and %i/%d/%s placeholders; custom table.
+		$result = $wpdb->query( $wpdb->prepare( $sql, array_merge( array( self::table_name() ), $params ) ) );
 		Transaction::assert_ok( $result, 'upsert rows' );
 	}
 
@@ -79,8 +80,8 @@ final class TableRow extends Model {
 	 */
 	public static function matrix( int $table_id ): array {
 		global $wpdb;
-		$rows   = $wpdb->get_results(
-			$wpdb->prepare( 'SELECT row_index, cells FROM ' . self::table_name() . ' WHERE table_id = %d ORDER BY row_index ASC', $table_id ), // phpcs:ignore WordPress.DB.PreparedSQL
+		$rows   = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- custom table.
+			$wpdb->prepare( 'SELECT row_index, cells FROM %i WHERE table_id = %d ORDER BY row_index ASC', self::table_name(), $table_id ),
 			ARRAY_A
 		);
 		$matrix = array();
@@ -97,8 +98,8 @@ final class TableRow extends Model {
 	 */
 	public static function hashes( int $table_id ): array {
 		global $wpdb;
-		$rows = $wpdb->get_results(
-			$wpdb->prepare( 'SELECT row_index, row_hash FROM ' . self::table_name() . ' WHERE table_id = %d', $table_id ), // phpcs:ignore WordPress.DB.PreparedSQL
+		$rows = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- custom table.
+			$wpdb->prepare( 'SELECT row_index, row_hash FROM %i WHERE table_id = %d', self::table_name(), $table_id ),
 			ARRAY_A
 		);
 		$out  = array();
@@ -113,8 +114,8 @@ final class TableRow extends Model {
 	 */
 	public static function delete_from( int $table_id, int $from ): void {
 		global $wpdb;
-		$result = $wpdb->query(
-			$wpdb->prepare( 'DELETE FROM ' . self::table_name() . ' WHERE table_id = %d AND row_index >= %d', $table_id, $from ) // phpcs:ignore WordPress.DB.PreparedSQL
+		$result = $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- custom table.
+			$wpdb->prepare( 'DELETE FROM %i WHERE table_id = %d AND row_index >= %d', self::table_name(), $table_id, $from )
 		);
 		Transaction::assert_ok( $result, 'trim rows' );
 	}
@@ -125,8 +126,8 @@ final class TableRow extends Model {
 	public static function copy_all( int $from_table_id, int $to_table_id ): void {
 		global $wpdb;
 		$t      = self::table_name();
-		$result = $wpdb->query(
-			$wpdb->prepare( "INSERT INTO {$t} (table_id,row_index,cells,row_hash) SELECT %d,row_index,cells,row_hash FROM {$t} WHERE table_id = %d", $to_table_id, $from_table_id ) // phpcs:ignore WordPress.DB.PreparedSQL
+		$result = $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- custom table.
+			$wpdb->prepare( 'INSERT INTO %i (table_id,row_index,cells,row_hash) SELECT %d,row_index,cells,row_hash FROM %i WHERE table_id = %d', $t, $to_table_id, $t, $from_table_id )
 		);
 		Transaction::assert_ok( $result, 'copy rows' );
 	}

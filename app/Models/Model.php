@@ -80,17 +80,20 @@ abstract class Model {
 		global $wpdb;
 		list( $sql_where, $params ) = static::build_where( $where );
 
-		if ( ! preg_match( '/^[a-z_]+ (ASC|DESC)$/', $order ) ) {
-			$order = 'id ASC';
-		}
-		$sql = 'SELECT * FROM ' . static::table_name() . $sql_where . ' ORDER BY ' . $order;
+		// ORDER BY column (whitelisted, passed as %i) and a fixed direction keyword.
+		$parts     = explode( ' ', $order );
+		$order_col = isset( static::$columns[ $parts[0] ] ) ? $parts[0] : 'id';
+		$order_dir = isset( $parts[1] ) && 'DESC' === $parts[1] ? 'DESC' : 'ASC';
+
+		$sql    = 'SELECT * FROM %i' . $sql_where . ' ORDER BY %i ' . $order_dir;
+		$params = array_merge( array( static::table_name() ), $params, array( $order_col ) );
 		if ( $limit > 0 ) {
 			$sql     .= ' LIMIT %d OFFSET %d';
 			$params[] = $limit;
 			$params[] = $offset;
 		}
-		$query = $params ? $wpdb->prepare( $sql, $params ) : $sql; // phpcs:ignore WordPress.DB.PreparedSQL
-		$rows  = $wpdb->get_results( $query, ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery -- $sql holds only fixed SQL and %i/%d/%s placeholders; custom table.
+		$rows = $wpdb->get_results( $wpdb->prepare( $sql, $params ), ARRAY_A );
 
 		return array_map(
 			static function ( $row ) {
@@ -106,8 +109,9 @@ abstract class Model {
 	public static function count( array $where = array() ): int {
 		global $wpdb;
 		list( $sql_where, $params ) = static::build_where( $where );
-		$sql = 'SELECT COUNT(*) FROM ' . static::table_name() . $sql_where;
-		return (int) $wpdb->get_var( $params ? $wpdb->prepare( $sql, $params ) : $sql ); // phpcs:ignore WordPress.DB.PreparedSQL
+		$sql                        = 'SELECT COUNT(*) FROM %i' . $sql_where;
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery -- $sql holds only fixed SQL and placeholders; custom table.
+		return (int) $wpdb->get_var( $wpdb->prepare( $sql, array_merge( array( static::table_name() ), $params ) ) );
 	}
 
 	/**
@@ -117,7 +121,7 @@ abstract class Model {
 	public static function create( array $data ) {
 		global $wpdb;
 		$data   = static::only_columns( $data );
-		$result = $wpdb->insert( static::table_name(), $data, static::formats( $data ) );
+		$result = $wpdb->insert( static::table_name(), $data, static::formats( $data ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- custom table.
 		Transaction::assert_ok( $result, 'insert ' . static::$table );
 		$data['id'] = (int) $wpdb->insert_id;
 		return new static( $data );
@@ -135,7 +139,7 @@ abstract class Model {
 		if ( ! $changes ) {
 			return;
 		}
-		$result = $wpdb->update( static::table_name(), $changes, array( 'id' => $this->id() ), static::formats( $changes ), array( '%d' ) );
+		$result = $wpdb->update( static::table_name(), $changes, array( 'id' => $this->id() ), static::formats( $changes ), array( '%d' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- custom table.
 		Transaction::assert_ok( $result, 'update ' . static::$table );
 		$this->attributes = array_merge( $this->attributes, $changes );
 	}
@@ -153,12 +157,17 @@ abstract class Model {
 			throw new \InvalidArgumentException( esc_html( 'Refusing to delete without conditions.' ) );
 		}
 		list( $sql_where, $params ) = static::build_where( $where );
-		$result                     = $wpdb->query( $wpdb->prepare( 'DELETE FROM ' . static::table_name() . $sql_where, $params ) ); // phpcs:ignore WordPress.DB.PreparedSQL
+		$sql                        = 'DELETE FROM %i' . $sql_where;
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery -- $sql holds only fixed SQL and placeholders; custom table.
+		$result = $wpdb->query( $wpdb->prepare( $sql, array_merge( array( static::table_name() ), $params ) ) );
 		Transaction::assert_ok( $result, 'delete ' . static::$table );
 		return (int) $result;
 	}
 
 	/**
+	 * WHERE clause from fixed fragments and placeholders: columns (whitelisted)
+	 * are passed as %i, values as %d / %s.
+	 *
 	 * @param array<string, mixed> $where
 	 * @return array{0:string,1:array<int,mixed>}
 	 */
@@ -175,14 +184,17 @@ abstract class Model {
 					$clauses[] = '1=0';
 					continue;
 				}
-				$clauses[] = "`{$column}` IN (" . implode( ',', array_fill( 0, count( $value ), $format ) ) . ')';
+				$clauses[] = '%i IN (' . implode( ',', array_fill( 0, count( $value ), $format ) ) . ')';
+				$params[]  = $column;
 				foreach ( $value as $v ) {
 					$params[] = $v;
 				}
 			} elseif ( null === $value ) {
-				$clauses[] = "`{$column}` IS NULL";
+				$clauses[] = '%i IS NULL';
+				$params[]  = $column;
 			} else {
-				$clauses[] = "`{$column}` = {$format}";
+				$clauses[] = '%i = ' . $format;
+				$params[]  = $column;
 				$params[]  = $value;
 			}
 		}

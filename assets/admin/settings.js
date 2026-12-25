@@ -15,6 +15,12 @@
 		if (i !== -1) { u = u.slice(0, i + 1) + u.slice(i + 1).replace(/\?/g, '&'); }
 		return u + (u.indexOf('?') === -1 ? '?' : '&') + '_locale=user';
 	}
+	/** Inject the custom CSS that came with a preview (custom CSS is never printed inside table markup). */
+	function previewCss(css) {
+		var tag = document.getElementById('tbx-preview-css');
+		if (!tag) { tag = document.createElement('style'); tag.id = 'tbx-preview-css'; document.head.appendChild(tag); }
+		tag.textContent = css || '';
+	}
 	function api(path, method, body) {
 		return fetch(restUrl(path), {
 			method: method || 'GET', credentials: 'same-origin',
@@ -48,7 +54,7 @@
 	/* Default design */
 	var design = null;
 	var preview = D.debounce(function () {
-		api('design/sample', 'POST', { design: design }).then(function (r) { if (r.ok) { ref('preview').innerHTML = r.data.html; } }); // Output of the shared renderer.
+		api('design/sample', 'POST', { design: design }).then(function (r) { if (r.ok) { ref('preview').innerHTML = r.data.html; previewCss(r.data.css); } }); // Output of the shared renderer.
 	}, 200);
 
 	function renderSystem(sys) {

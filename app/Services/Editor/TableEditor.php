@@ -31,6 +31,11 @@ final class TableEditor {
 		$this->renderer = $renderer;
 	}
 
+	/** Custom CSS of the last preview (returned to the admin UI, which injects it). */
+	public function last_custom_css(): string {
+		return $this->renderer->last_custom_css();
+	}
+
 	public static function max_cells(): int {
 		return max( 1, (int) apply_filters( 'tablex_editor_max_cells', 250000 ) );
 	}
@@ -323,6 +328,11 @@ final class TableEditor {
 			return $table;
 		}
 		$snippet = $this->renderer->render_table( $id, array(), 'tablex-export-' . $id );
+		$custom  = $this->renderer->last_custom_css();
+		if ( '' !== $custom ) {
+			$snippet = '<style>' . $custom . '</style>' . "
+" . $snippet;
+		}
 		$css     = (string) file_get_contents( TABLEX_PATH . 'assets/frontend/tablex.css' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local plugin file.
 		$dir     = is_rtl() ? 'rtl' : 'ltr';
 		$doc     = implode(

@@ -32,7 +32,7 @@ final class TableRevision extends Model {
 		global $wpdb;
 		$keep = max( 1, (int) apply_filters( 'tablex_revisions_keep', (int) get_option( 'tablex_revisions_keep', 25 ), $table_id ) );
 		$t    = self::table_name();
-		$ids  = $wpdb->get_col( $wpdb->prepare( "SELECT id FROM {$t} WHERE table_id = %d ORDER BY id DESC LIMIT 1000 OFFSET %d", $table_id, $keep ) ); // phpcs:ignore WordPress.DB.PreparedSQL
+		$ids  = $wpdb->get_col( $wpdb->prepare( 'SELECT id FROM %i WHERE table_id = %d ORDER BY id DESC LIMIT 1000 OFFSET %d', $t, $table_id, $keep ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- custom table.
 		if ( $ids ) {
 			self::delete_where( array( 'id' => array_map( 'intval', $ids ) ) );
 		}
@@ -46,7 +46,7 @@ final class TableRevision extends Model {
 	public static function list_for( int $table_id ): array {
 		global $wpdb;
 		$t    = self::table_name();
-		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT id, reason, checksum, created_by, created_at, LENGTH(snapshot) AS bytes FROM {$t} WHERE table_id = %d ORDER BY id DESC", $table_id ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL
+		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT id, reason, checksum, created_by, created_at, LENGTH(snapshot) AS bytes FROM %i WHERE table_id = %d ORDER BY id DESC', $t, $table_id ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- custom table.
 		return array_map(
 			static function ( $r ) {
 				$user = get_userdata( (int) $r['created_by'] );

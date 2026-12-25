@@ -18,13 +18,13 @@ final class Transaction {
 	 */
 	public static function run( callable $callback ) {
 		global $wpdb;
-		$wpdb->query( 'START TRANSACTION' );
+		$wpdb->query( 'START TRANSACTION' ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- transaction control for the plugin's own tables.
 		try {
 			$result = $callback();
-			$wpdb->query( 'COMMIT' );
+			$wpdb->query( 'COMMIT' ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- transaction control.
 			return $result;
 		} catch ( \Throwable $e ) {
-			$wpdb->query( 'ROLLBACK' );
+			$wpdb->query( 'ROLLBACK' ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- transaction control.
 			throw $e;
 		}
 	}

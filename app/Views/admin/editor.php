@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
 $tablex_id = isset( $_GET['table'] ) ? absint( $_GET['table'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only.
 ?>
 <div class="wrap tablex-admin tbx-editor-wrap" id="tablex-editor" data-table="<?php echo (int) $tablex_id; ?>">
-	<?php echo \TableX\Core\View::render( 'admin/partials/header', array( 'current' => 'edit' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- partial escapes its output. ?>
+	<?php \TableX\Core\View::display( 'admin/partials/header', array( 'current' => 'edit' ) ); ?>
 <?php if ( ! $tablex_id ) : ?>
 	<h1 class="screen-reader-text"><?php esc_html_e( 'Add New Table', 'tablex' ); ?></h1>
 	<hr class="wp-header-end">

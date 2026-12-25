@@ -123,3 +123,59 @@
 @media (prefers-reduced-motion: reduce) {
 	.tablex-wrapper .tablex-table th, .tablex-wrapper .tablex-table td { transition: none; }
 }
+
+/* Stacked cards on small containers (breakpoint chosen per table: .tbx-bp-*). Container queries react to the table's own width. */
+@container tablex (max-width: 480px) {
+	.tablex-wrapper.tbx-m-cards.tbx-bp-480 .tablex-table, .tablex-wrapper.tbx-m-cards.tbx-bp-480 .tablex-table tbody, .tablex-wrapper.tbx-m-cards.tbx-bp-480 .tablex-table tr, .tablex-wrapper.tbx-m-cards.tbx-bp-480 .tablex-table td { display: block; width: 100%; box-sizing: border-box; }
+	.tablex-wrapper.tbx-m-cards.tbx-bp-480 .tablex-table thead { display: none; }
+	.tablex-wrapper.tbx-m-cards.tbx-bp-480 .tablex-table tbody tr { margin: 0 0 12px; border: var(--tbx-bw, 1px) solid var(--tbx-border-c); border-radius: var(--tbx-radius, 12px); overflow: hidden; background: var(--tbx-body-bg-c); }
+	.tablex-wrapper.tbx-m-cards.tbx-bp-480 .tablex-table td { display: flex; gap: 12px; justify-content: space-between; align-items: baseline; border: 0; border-bottom: 1px solid var(--tbx-border-c); text-align: end; overflow-wrap: anywhere; min-width: 0; }
+	.tablex-wrapper.tbx-m-cards.tbx-bp-480 .tablex-table td:last-child { border-bottom: 0; }
+	.tablex-wrapper.tbx-m-cards.tbx-bp-480 .tablex-table td[data-label]::before { content: attr(data-label); font-weight: var(--tbx-head-weight, 700); color: var(--tbx-accent-c); flex: 0 0 40%; text-align: start; }
+	.tablex-wrapper.tbx-m-cards.tbx-bp-480 .tablex-frame { box-shadow: none; border: 0; background: transparent; overflow: visible; }
+}
+@container tablex (max-width: 560px) {
+	.tablex-wrapper.tbx-m-cards.tbx-bp-560 .tablex-table, .tablex-wrapper.tbx-m-cards.tbx-bp-560 .tablex-table tbody, .tablex-wrapper.tbx-m-cards.tbx-bp-560 .tablex-table tr, .tablex-wrapper.tbx-m-cards.tbx-bp-560 .tablex-table td { display: block; width: 100%; box-sizing: border-box; }
+	.tablex-wrapper.tbx-m-cards.tbx-bp-560 .tablex-table thead { display: none; }
+	.tablex-wrapper.tbx-m-cards.tbx-bp-560 .tablex-table tbody tr { margin: 0 0 12px; border: var(--tbx-bw, 1px) solid var(--tbx-border-c); border-radius: var(--tbx-radius, 12px); overflow: hidden; background: var(--tbx-body-bg-c); }
+	.tablex-wrapper.tbx-m-cards.tbx-bp-560 .tablex-table td { display: flex; gap: 12px; justify-content: space-between; align-items: baseline; border: 0; border-bottom: 1px solid var(--tbx-border-c); text-align: end; overflow-wrap: anywhere; min-width: 0; }
+	.tablex-wrapper.tbx-m-cards.tbx-bp-560 .tablex-table td:last-child { border-bottom: 0; }
+	.tablex-wrapper.tbx-m-cards.tbx-bp-560 .tablex-table td[data-label]::before { content: attr(data-label); font-weight: var(--tbx-head-weight, 700); color: var(--tbx-accent-c); flex: 0 0 40%; text-align: start; }
+	.tablex-wrapper.tbx-m-cards.tbx-bp-560 .tablex-frame { box-shadow: none; border: 0; background: transparent; overflow: visible; }
+}
+@container tablex (max-width: 640px) {
+	.tablex-wrapper.tbx-m-cards.tbx-bp-640 .tablex-table, .tablex-wrapper.tbx-m-cards.tbx-bp-640 .tablex-table tbody, .tablex-wrapper.tbx-m-cards.tbx-bp-640 .tablex-table tr, .tablex-wrapper.tbx-m-cards.tbx-bp-640 .tablex-table td { display: block; width: 100%; box-sizing: border-box; }
+	.tablex-wrapper.tbx-m-cards.tbx-bp-640 .tablex-table thead { display: none; }
+	.tablex-wrapper.tbx-m-cards.tbx-bp-640 .tablex-table tbody tr { margin: 0 0 12px; border: var(--tbx-bw, 1px) solid var(--tbx-border-c); border-radius: var(--tbx-radius, 12px); overflow: hidden; background: var(--tbx-body-bg-c); }
+	.tablex-wrapper.tbx-m-cards.tbx-bp-640 .tablex-table td { display: flex; gap: 12px; justify-content: space-between; align-items: baseline; border: 0; border-bottom: 1px solid var(--tbx-border-c); text-align: end; overflow-wrap: anywhere; min-width: 0; }
+	.tablex-wrapper.tbx-m-cards.tbx-bp-640 .tablex-table td:last-child { border-bottom: 0; }
+	.tablex-wrapper.tbx-m-cards.tbx-bp-640 .tablex-table td[data-label]::before { content: attr(data-label); font-weight: var(--tbx-head-weight, 700); color: var(--tbx-accent-c); flex: 0 0 40%; text-align: start; }
+	.tablex-wrapper.tbx-m-cards.tbx-bp-640 .tablex-frame { box-shadow: none; border: 0; background: transparent; overflow: visible; }
+}
+@container tablex (max-width: 768px) {
+	.tablex-wrapper.tbx-m-cards.tbx-bp-768 .tablex-table, .tablex-wrapper.tbx-m-cards.tbx-bp-768 .tablex-table tbody, .tablex-wrapper.tbx-m-cards.tbx-bp-768 .tablex-table tr, .tablex-wrapper.tbx-m-cards.tbx-bp-768 .tablex-table td { display: block; width: 100%; box-sizing: border-box; }
+	.tablex-wrapper.tbx-m-cards.tbx-bp-768 .tablex-table thead { display: none; }
+	.tablex-wrapper.tbx-m-cards.tbx-bp-768 .tablex-table tbody tr { margin: 0 0 12px; border: var(--tbx-bw, 1px) solid var(--tbx-border-c); border-radius: var(--tbx-radius, 12px); overflow: hidden; background: var(--tbx-body-bg-c); }
+	.tablex-wrapper.tbx-m-cards.tbx-bp-768 .tablex-table td { display: flex; gap: 12px; justify-content: space-between; align-items: baseline; border: 0; border-bottom: 1px solid var(--tbx-border-c); text-align: end; overflow-wrap: anywhere; min-width: 0; }
+	.tablex-wrapper.tbx-m-cards.tbx-bp-768 .tablex-table td:last-child { border-bottom: 0; }
+	.tablex-wrapper.tbx-m-cards.tbx-bp-768 .tablex-table td[data-label]::before { content: attr(data-label); font-weight: var(--tbx-head-weight, 700); color: var(--tbx-accent-c); flex: 0 0 40%; text-align: start; }
+	.tablex-wrapper.tbx-m-cards.tbx-bp-768 .tablex-frame { box-shadow: none; border: 0; background: transparent; overflow: visible; }
+}
+@container tablex (max-width: 900px) {
+	.tablex-wrapper.tbx-m-cards.tbx-bp-900 .tablex-table, .tablex-wrapper.tbx-m-cards.tbx-bp-900 .tablex-table tbody, .tablex-wrapper.tbx-m-cards.tbx-bp-900 .tablex-table tr, .tablex-wrapper.tbx-m-cards.tbx-bp-900 .tablex-table td { display: block; width: 100%; box-sizing: border-box; }
+	.tablex-wrapper.tbx-m-cards.tbx-bp-900 .tablex-table thead { display: none; }
+	.tablex-wrapper.tbx-m-cards.tbx-bp-900 .tablex-table tbody tr { margin: 0 0 12px; border: var(--tbx-bw, 1px) solid var(--tbx-border-c); border-radius: var(--tbx-radius, 12px); overflow: hidden; background: var(--tbx-body-bg-c); }
+	.tablex-wrapper.tbx-m-cards.tbx-bp-900 .tablex-table td { display: flex; gap: 12px; justify-content: space-between; align-items: baseline; border: 0; border-bottom: 1px solid var(--tbx-border-c); text-align: end; overflow-wrap: anywhere; min-width: 0; }
+	.tablex-wrapper.tbx-m-cards.tbx-bp-900 .tablex-table td:last-child { border-bottom: 0; }
+	.tablex-wrapper.tbx-m-cards.tbx-bp-900 .tablex-table td[data-label]::before { content: attr(data-label); font-weight: var(--tbx-head-weight, 700); color: var(--tbx-accent-c); flex: 0 0 40%; text-align: start; }
+	.tablex-wrapper.tbx-m-cards.tbx-bp-900 .tablex-frame { box-shadow: none; border: 0; background: transparent; overflow: visible; }
+}
+@container tablex (max-width: 1024px) {
+	.tablex-wrapper.tbx-m-cards.tbx-bp-1024 .tablex-table, .tablex-wrapper.tbx-m-cards.tbx-bp-1024 .tablex-table tbody, .tablex-wrapper.tbx-m-cards.tbx-bp-1024 .tablex-table tr, .tablex-wrapper.tbx-m-cards.tbx-bp-1024 .tablex-table td { display: block; width: 100%; box-sizing: border-box; }
+	.tablex-wrapper.tbx-m-cards.tbx-bp-1024 .tablex-table thead { display: none; }
+	.tablex-wrapper.tbx-m-cards.tbx-bp-1024 .tablex-table tbody tr { margin: 0 0 12px; border: var(--tbx-bw, 1px) solid var(--tbx-border-c); border-radius: var(--tbx-radius, 12px); overflow: hidden; background: var(--tbx-body-bg-c); }
+	.tablex-wrapper.tbx-m-cards.tbx-bp-1024 .tablex-table td { display: flex; gap: 12px; justify-content: space-between; align-items: baseline; border: 0; border-bottom: 1px solid var(--tbx-border-c); text-align: end; overflow-wrap: anywhere; min-width: 0; }
+	.tablex-wrapper.tbx-m-cards.tbx-bp-1024 .tablex-table td:last-child { border-bottom: 0; }
+	.tablex-wrapper.tbx-m-cards.tbx-bp-1024 .tablex-table td[data-label]::before { content: attr(data-label); font-weight: var(--tbx-head-weight, 700); color: var(--tbx-accent-c); flex: 0 0 40%; text-align: start; }
+	.tablex-wrapper.tbx-m-cards.tbx-bp-1024 .tablex-frame { box-shadow: none; border: 0; background: transparent; overflow: visible; }
+}

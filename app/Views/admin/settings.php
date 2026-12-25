@@ -8,7 +8,7 @@
 defined( 'ABSPATH' ) || exit;
 ?>
 <div class="wrap tablex-admin tbx-settings-wrap" id="tablex-settings">
-	<?php echo \TableX\Core\View::render( 'admin/partials/header', array( 'current' => 'settings' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- partial escapes its output. ?>
+	<?php \TableX\Core\View::display( 'admin/partials/header', array( 'current' => 'settings' ) ); ?>
 	<h1 class="screen-reader-text"><?php esc_html_e( 'Settings', 'tablex' ); ?></h1>
 	<hr class="wp-header-end">
 
@@ -107,10 +107,12 @@ defined( 'ABSPATH' ) || exit;
 			<dl class="tbx-facts" data-ref="system"></dl>
 			<p class="tbx-note">
 				<?php
-				printf(
-					/* translators: %s: author name */
-					esc_html__( 'Made by %s.', 'tablex' ),
-					'<a href="https://alirezamoghimian.ir" target="_blank" rel="noopener">alirezamoghimian</a>' // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static markup.
+				echo wp_kses_post(
+					sprintf(
+						/* translators: %s: author name */
+						esc_html__( 'Made by %s.', 'tablex' ),
+						'<a href="https://alirezamoghimian.ir" target="_blank" rel="noopener">alirezamoghimian</a>'
+					)
 				);
 				?>
 			</p>

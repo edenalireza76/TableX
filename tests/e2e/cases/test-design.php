@@ -36,7 +36,8 @@ $id = (int) $t['id'];
 list( $st, $d ) = tbx_rest( 'GET', "/tables/{$id}/design" );
 tbx_eq( 'ocean', $d['style']['preset'], 'create with preset stores style' );
 $html = do_shortcode( "[tablex id=\"{$id}\"]" );
-tbx_ok( false !== strpos( $html, "#tablex-{$id}-wrapper{" ) && false !== strpos( $html, '--tbx-accent:#0284c7' ), 'render: scoped CSS variables from preset' );
+tbx_ok( false !== strpos( $html, 'id="tablex-' . $id . '-wrapper"' ) && 1 === preg_match( '/style="[^"]*--tbx-accent:#0284c7/', $html ), 'render: CSS variables from preset in the wrapper style attribute' );
+tbx_ok( false === strpos( $html, '<style' ), 'render: no <style> element printed in the markup' );
 tbx_ok( false !== strpos( $html, 'tbx-preset-ocean' ) && false !== strpos( $html, 'tablex-container' ) && false !== strpos( $html, 'tablex-frame' ), 'render: design classes and structure' );
 
 // Update design: tokens sanitized, cache invalidated immediately.
@@ -52,9 +53,9 @@ list( $st, $u ) = tbx_rest(
 			'header_style' => 'solid',
 			'bogus'        => 'x',
 			'mobile_mode'  => 'cards',
-			'breakpoint'   => 500,
+			'breakpoint'   => '480',
 			'sticky_header' => 'yes',
-			'custom_css'   => 'selector td{color:#123} </style><script>alert(1)</script> @import url(evil.css);',
+			'custom_css'   => 'selector td{color:#123} selector > tr{color:red} </style><script>alert(1)</script> @import url(evil.css);',
 		),
 	)
 );
@@ -69,8 +70,10 @@ tbx_ok( false === strpos( $css, '<' ) && false === stripos( $css, 'script>' ) &&
 
 $html2 = do_shortcode( "[tablex id=\"{$id}\"]" );
 tbx_ok( false !== strpos( $html2, '--tbx-accent:#ff0000' ) && false !== strpos( $html2, 'tbx-head-solid' ) && false !== strpos( $html2, 'tbx-sticky' ), 'render reflects design change immediately (cache invalidated)' );
-tbx_ok( false !== strpos( $html2, "#tablex-{$id}-wrapper td{color:#123}" ), 'custom CSS scoped via "selector"' );
-tbx_ok( false !== strpos( $html2, '@container tablex (max-width:500px)' ), 'cards mode: container query at breakpoint' );
+$queued = implode( '', (array) wp_styles()->get_data( 'tablex-custom', 'after' ) );
+tbx_ok( wp_style_is( 'tablex-custom', 'enqueued' ) && false !== strpos( $queued, "#tablex-{$id}-wrapper td{color:#123}" ), 'custom CSS scoped via "selector" and queued with wp_add_inline_style' );
+tbx_ok( false === strpos( $queued, '>' ) && false === strpos( $html2, 'color:#123' ), 'custom CSS: no child combinator, not printed inside the markup' );
+tbx_ok( false !== strpos( $html2, 'tbx-m-cards' ) && false !== strpos( $html2, 'tbx-bp-480' ), 'cards mode: breakpoint class' );
 tbx_ok( false !== strpos( $html2, 'data-label="Price"' ), 'cards mode: data-label from header row' );
 tbx_ok( false === strpos( $html2, '<script' ), 'no script in output' );
 
